@@ -1,0 +1,29 @@
+{
+  "name": "primus-insights",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "lint": "eslint . --ext .ts,.tsx",
+    "score:local": "node scripts/run-score-local.mjs"
+  },
+  "dependencies": {
+    "@clickhouse/client": "1.6.0",
+    "@vercel/kv": "3.0.0",
+    "next": "15.5.4",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "stripe": "19.1.0",
+    "zod": "4.1.12"
+  },
+  "devDependencies": {
+    "@types/node": "20.11.30",
+    "@types/react": "19.0.3",
+    "@types/react-dom": "19.0.2",
+    "eslint": "9.37.0",
+    "eslint-config-next": "15.5.4",
+    "typescript": "5.9.3"
+  }
+}
