@@ -266,3 +266,4 @@ ClickHouse query failed, using SAMPLE data: Error: CLICKHOUSE_URL missing
 **Ready to deploy?** Run the commands above and you'll have Primus Insights live at **primusinsights.com** in minutes! 🚀
 
 © 2025 Primus Systems
+# deploy ping 2025-10-16T16:16:20-07:00
