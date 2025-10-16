@@ -1,0 +1,13 @@
+name: Refresh Primus Scores
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call secured cron endpoint
+        run: |
+          curl -sS -H "authorization: Bearer ${{ secrets.PRIMUS_INTERNAL_TOKEN }}" \
+            https://primusinsights.com/api/cron/score | tee /dev/stderr

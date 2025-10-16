@@ -1,25 +1,15 @@
-// Mock KV for local development without Vercel KV credentials
-const localCache = new Map<string, any>();
+import { kv } from '@vercel/kv';
 
-// Check if we're in a Vercel environment with KV configured
-const hasVercelKV = process.env.KV_REST_API_URL && process.env.KV_REST_API_TOKEN;
-
-let kv: any;
-if (hasVercelKV) {
-  // Use real Vercel KV if available
-  const vercelKV = require('@vercel/kv');
-  kv = vercelKV.kv;
-} else {
-  // Use mock for local development
-  kv = {
-    get: async (key: string) => localCache.get(key) || null,
-    set: async (key: string, value: any, options?: any) => {
-      localCache.set(key, value);
-      return 'OK';
-    }
-  };
+/** Get a value from KV and cast to the desired type. */
+export async function kvGet<T>(key: string): Promise<T | null> {
+  const v = await kv.get(key);
+  return (v as T) ?? null;
 }
 
-export const kvGet = async <T>(key: string) => (await kv.get<T>(key)) || null;
-export const kvSet = async (key: string, value: any, ttlSec?: number) =>
-  ttlSec ? kv.set(key, value, { ex: ttlSec }) : kv.set(key, value);
+/** Set a value in KV with optional TTL (seconds). */
+export async function kvSet(key: string, value: unknown, ttlSec?: number) {
+  if (ttlSec) {
+    return kv.set(key, value, { ex: ttlSec });
+  }
+  return kv.set(key, value);
+}

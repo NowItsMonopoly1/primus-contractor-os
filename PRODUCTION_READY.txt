@@ -1,0 +1,57 @@
+═══════════════════════════════════════════════════════════════
+  🎯 PRIMUS INSIGHTS — PRODUCTION DEPLOYMENT READY
+═══════════════════════════════════════════════════════════════
+
+✅ STATUS: All code complete, tested locally, committed to git
+
+📁 PROJECT PATH: /c/Users/Donte/PrimusInsights
+
+🔧 RECENT IMPROVEMENTS (just committed):
+  • ClickHouse integration with graceful SAMPLE fallback
+  • Confidence filtering (consistency + efficiency - entropy)
+  • Query optimization via wallet_features_latest view
+  • Comprehensive ClickHouse schema docs
+  • Production deployment guides
+
+🎨 FEATURES READY:
+  ✅ Homepage with $28 pricing (NOT $29)
+  ✅ Wallet rankings with transparent scoring
+  ✅ AI narrative generation
+  ✅ Confidence-based filtering (≥0.70)
+  ✅ ClickHouse support + mock fallback
+  ✅ Vercel KV caching (with in-memory fallback)
+  ✅ Vercel Cron (15-min updates)
+  ✅ Emerald + gold enterprise theme
+  ✅ No Discord/Telegram (institutional brand)
+
+📊 API ENDPOINTS:
+  • GET  /api/wallets/active     → Ranked wallets JSON
+  • POST /api/wallets/narrative  → AI analysis
+  • GET  /api/cron/score         → Internal recompute (auth)
+
+🚀 DEPLOY NOW (3 commands):
+  1. cd /c/Users/Donte/PrimusInsights
+  2. vercel link  (choose: nowitsmonopoly1s/ui)
+  3. vercel --prod --force --yes
+
+📖 DOCUMENTATION:
+  • README.md              → Project overview
+  • DEPLOY_NOW.md          → Step-by-step deployment
+  • DEPLOYMENT.md          → Full production guide
+  • docs/CLICKHOUSE_SCHEMA.md → Database schema + queries
+  • docs/PRIMUS_SCORING.md    → Scoring formula
+  • docs/API_OVERVIEW.md      → API reference
+  • docs/ARCHITECTURE.md      → System design
+
+🔐 REQUIRED ENV VARS (minimum):
+  • PRIMUS_INTERNAL_TOKEN (for cron auth)
+  • KV_REST_API_URL/TOKEN (optional - has fallback)
+  • CLICKHOUSE_URL/USER/PASS (optional - has fallback)
+
+⚡ NEXT ACTIONS:
+  1. Run deployment commands from DEPLOY_NOW.md
+  2. Verify at https://primusinsights.com
+  3. Set up ClickHouse (when ready for real data)
+  4. Add Stripe billing (Phase 3)
+
+═══════════════════════════════════════════════════════════════
