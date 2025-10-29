@@ -16,6 +16,8 @@ html,body{margin:0;background:linear-gradient(180deg,var(--bg),var(--bg2) 40%,va
 .kpi{border:1px solid var(--border);border-radius:12px;padding:12px;background:rgba(22,163,74,.08)}
 .kpi small{opacity:.8}
 .kpi div{font-weight:700;font-size:20px;margin-top:4px}
+.kpi-label{font-size:12px;opacity:0.7;margin-bottom:4px}
+.kpi-value{font-weight:700;font-size:20px}
 .btn{display:inline-block;padding:10px 14px;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,.04)}
 .btn.primary{background:linear-gradient(135deg,var(--green),var(--gold));color:#07120E;font-weight:800;border:none}
 .footer{color:var(--muted);text-align:center;margin:40px 0}
@@ -23,3 +25,52 @@ html,body{margin:0;background:linear-gradient(180deg,var(--bg),var(--bg2) 40%,va
 table{width:100%;border-collapse:separate;border-spacing:0}
 th,td{border-bottom:1px solid var(--border);padding:10px 12px}
 th{position:sticky;top:0;background:rgba(0,0,0,.05)}
+
+/* Bloomberg Design System Colors */
+--terminal-green: #00FF41;
+--terminal-light-green: #33FF66;
+--terminal-dark-green: #00CC33;
+--background-primary: #0A0E14;
+--background-secondary: #0F1419;
+--background-tertiary: #1A1F26;
+--background-panel: #141920;
+--text-primary: #E6EDF3;
+--text-secondary: #8B949E;
+--text-tertiary: #6E7681;
+--text-accent: #00FF41;
+--data-positive: #00FF41;
+--data-negative: #FF4444;
+--data-neutral: #FFA500;
+--data-info: #58A6FF;
+--messari-purple: #6366F1;
+--messari-blue: #3B82F6;
+--messari-cyan: #06B6D4;
+--messari-pink: #EC4899;
+--status-success: #00FF41;
+--status-warning: #FFA500;
+--status-error: #FF4444;
+--status-info: #58A6FF;
+
+/* Typography */
+--font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+--font-sans: 'Inter', 'SF Pro Display', -apple-system, sans-serif;
+--font-display: 'Chakra Petch', 'Orbitron', sans-serif;
+
+/* Spacing */
+--spacing-xs: 0.5rem;
+--spacing-sm: 1rem;
+--spacing-md: 1.5rem;
+--spacing-lg: 2rem;
+--spacing-xl: 3rem;
+--spacing-2xl: 4rem;
+
+/* Effects */
+--border-radius-sm: 0.25rem;
+--border-radius-md: 0.5rem;
+--border-radius-lg: 0.75rem;
+--border-radius-xl: 1rem;
+--shadow-sm: 0 1px 2px 0 rgba(0, 255, 65, 0.05);
+--shadow-md: 0 4px 6px -1px rgba(0, 255, 65, 0.1);
+--shadow-lg: 0 10px 15px -3px rgba(0, 255, 65, 0.15);
+--shadow-glow: 0 0 20px rgba(0, 255, 65, 0.3);
+--shadow-terminal-glow: 0 0 30px rgba(0, 255, 65, 0.4), inset 0 0 20px rgba(0, 255, 65, 0.1);

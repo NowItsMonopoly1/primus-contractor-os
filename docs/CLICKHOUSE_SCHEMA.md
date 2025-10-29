@@ -219,4 +219,127 @@ TRUNCATE TABLE wallet_features_24h;
 
 ---
 
+## Trading Indicators Tables
+
+### 3. funding_rates
+
+Stores funding rates from Solana perpetual DEXs (Drift, Mango Markets, Zeta Markets).
+
+```sql
+CREATE TABLE IF NOT EXISTS funding_rates (
+  exchange String,
+  symbol String,
+  rate Float64,
+  timestamp DateTime DEFAULT now(),
+  predicted_rate Float64
+)
+ENGINE = MergeTree
+ORDER BY (exchange, symbol, timestamp)
+TTL timestamp + INTERVAL 30 DAY;
+```
+
+**Field Definitions:**
+
+- `exchange`: Exchange name ('drift', 'mango', 'zeta')
+- `symbol`: Trading pair (e.g., 'SOL-PERP', 'BTC-PERP')
+- `rate`: Current funding rate (as decimal, e.g., 0.0015 = 0.15%)
+- `timestamp`: Time of rate capture
+- `predicted_rate`: ML-predicted next funding rate
+
+**Usage:** Query this table to display funding rate trends and calculate market sentiment.
+
+---
+
+### 4. whale_activity
+
+Tracks large wallet transactions for whale monitoring.
+
+```sql
+CREATE TABLE IF NOT EXISTS whale_activity (
+  wallet String,
+  tx_signature String,
+  timestamp DateTime DEFAULT now(),
+  action String,  -- 'buy', 'sell', 'provide_liquidity', 'remove_liquidity'
+  amount_usd Float64,
+  token String,
+  venue String
+)
+ENGINE = MergeTree
+ORDER BY (wallet, timestamp)
+PARTITION BY toYYYYMM(timestamp)
+TTL timestamp + INTERVAL 90 DAY;
+```
+
+**Field Definitions:**
+
+- `wallet`: Wallet address
+- `tx_signature`: Transaction signature on Solana
+- `timestamp`: Transaction time
+- `action`: Type of activity
+- `amount_usd`: USD value of transaction
+- `token`: Token symbol (e.g., 'SOL', 'USDC')
+- `venue`: DEX or protocol used (e.g., 'JUP', 'Raydium')
+
+**Usage:** Track whale behavior patterns and aggregate long/short ratios.
+
+---
+
+### 5. polymarket_events
+
+Stores prediction market data for Solana ecosystem events.
+
+```sql
+CREATE TABLE IF NOT EXISTS polymarket_events (
+  event_id String,
+  title String,
+  category String,
+  yes_price Float64,
+  volume_24h Float64,
+  timestamp DateTime DEFAULT now()
+)
+ENGINE = MergeTree
+ORDER BY (event_id, timestamp)
+TTL timestamp + INTERVAL 90 DAY;
+```
+
+**Field Definitions:**
+
+- `event_id`: Unique event identifier
+- `title`: Event description
+- `category`: Event category (e.g., 'crypto', 'politics')
+- `yes_price`: Current YES probability (0-1)
+- `volume_24h`: 24-hour trading volume
+- `timestamp`: Time of data capture
+
+**Usage:** Analyze market sentiment and track prediction accuracy.
+
+---
+
+### 6. index_performance
+
+Stores performance metrics for various blockchain indices.
+
+```sql
+CREATE TABLE IF NOT EXISTS index_performance (
+  index_name String,
+  value Float64,
+  timestamp DateTime DEFAULT now(),
+  constituent_count UInt16
+)
+ENGINE = MergeTree
+ORDER BY (index_name, timestamp)
+TTL timestamp + INTERVAL 90 DAY;
+```
+
+**Field Definitions:**
+
+- `index_name`: Index identifier (e.g., 'SOL', 'ETH', 'SOLANA_DEFI')
+- `value`: Current index value
+- `timestamp`: Time of calculation
+- `constituent_count`: Number of assets in index
+
+**Usage:** Compare Solana ecosystem performance against other L1s and indices.
+
+---
+
 © 2025 Primus Systems

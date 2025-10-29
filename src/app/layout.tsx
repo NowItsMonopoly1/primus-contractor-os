@@ -17,6 +17,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div style={{display:'flex',gap:10}}>
               <a className="btn" href="/wallets">Wallets</a>
               <a className="btn" href="/analytics">Analytics</a>
+              <a className="btn" href="/pricing">Pricing</a>
             </div>
           </nav>
           {children}
