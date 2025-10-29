@@ -4,9 +4,13 @@ import { useEffect, useState } from 'react';
 import { fetchWhaleActivity, type WhaleActivity } from '@/src/lib/indicatorsApi';
 import WhaleActivityChart from './WhaleActivityChart';
 
-export default function WhaleTrackerCard() {
-  const [activities, setActivities] = useState<WhaleActivity[]>([]);
-  const [loading, setLoading] = useState(true);
+type Props = {
+  initialData?: WhaleActivity[];
+};
+
+export default function WhaleTrackerCard({ initialData = [] }: Props) {
+  const [activities, setActivities] = useState<WhaleActivity[]>(initialData);
+  const [loading, setLoading] = useState(initialData.length === 0);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {

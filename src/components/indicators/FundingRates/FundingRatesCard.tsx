@@ -56,15 +56,32 @@ function reducer(state: State, action: Action): State {
   }
 }
 
-export default function FundingRatesCard() {
-  const [state, dispatch] = useReducer(reducer, initialState);
+type Props = {
+  initialData?: FundingRate[];
+};
+
+export default function FundingRatesCard({ initialData = [] }: Props) {
+  const [state, dispatch] = useReducer(reducer, {
+    ...initialState,
+    fundingRates: initialData,
+    loading: initialData.length === 0,
+  });
 
   useEffect(() => {
-    console.log('[FundingRates] useEffect triggered for exchange:', state.selectedExchange);
+    console.log('[FundingRates] useEffect triggered - initialData:', initialData.length, 'exchange:', state.selectedExchange);
+
+    // If we have initial data and it's the first render, just use it
+    if (initialData.length > 0 && state.fundingRates.length === 0) {
+      console.log('[FundingRates] Using initial server data');
+      dispatch({ type: 'FETCH_SUCCESS', payload: initialData });
+      return;
+    }
+
+    // Otherwise fetch fresh data
     const loadData = async () => {
       try {
         dispatch({ type: 'FETCH_START' });
-        console.log('[FundingRates] Fetching data...');
+        console.log('[FundingRates] Fetching fresh data...');
         const data = await fetchFundingRates(
           state.selectedExchange === 'all' ? undefined : state.selectedExchange
         );
@@ -79,10 +96,14 @@ export default function FundingRatesCard() {
       }
     };
 
-    loadData();
+    // Only auto-refresh if we're changing exchanges or need to update
+    if (initialData.length === 0 || state.selectedExchange !== 'all') {
+      loadData();
+    }
+
     const interval = setInterval(loadData, 60000); // Refresh every minute
     return () => clearInterval(interval);
-  }, [state.selectedExchange]);
+  }, [state.selectedExchange, initialData]);
 
   const exchanges = ['all', 'drift', 'mango', 'zeta'];
 

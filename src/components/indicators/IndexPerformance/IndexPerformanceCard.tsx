@@ -4,9 +4,13 @@ import { useEffect, useState } from 'react';
 import { fetchIndexPerformance, type IndexPerformance } from '@/src/lib/indicatorsApi';
 import IndexChart from './IndexChart';
 
-export default function IndexPerformanceCard() {
-  const [indices, setIndices] = useState<IndexPerformance[]>([]);
-  const [loading, setLoading] = useState(true);
+type Props = {
+  initialData?: IndexPerformance[];
+};
+
+export default function IndexPerformanceCard({ initialData = [] }: Props) {
+  const [indices, setIndices] = useState<IndexPerformance[]>(initialData);
+  const [loading, setLoading] = useState(initialData.length === 0);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {

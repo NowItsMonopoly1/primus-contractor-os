@@ -4,9 +4,13 @@ import { useEffect, useState } from 'react';
 import { fetchPolymarketData, type PolymarketEvent } from '@/src/lib/indicatorsApi';
 import PredictionChart from './PredictionChart';
 
-export default function PolymarketCard() {
-  const [events, setEvents] = useState<PolymarketEvent[]>([]);
-  const [loading, setLoading] = useState(true);
+type Props = {
+  initialData?: PolymarketEvent[];
+};
+
+export default function PolymarketCard({ initialData = [] }: Props) {
+  const [events, setEvents] = useState<PolymarketEvent[]>(initialData);
+  const [loading, setLoading] = useState(initialData.length === 0);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
