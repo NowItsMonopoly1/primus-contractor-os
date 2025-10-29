@@ -71,6 +71,10 @@ export default function FundingRatesCard() {
         </select>
       </div>
 
+      <div className="text-xs opacity-50 mb-2" style={{ fontFamily: 'monospace' }}>
+        DEBUG: loading={String(loading)} error={String(!!error)} rates={fundingRates.length} render#{renderCount}
+      </div>
+
       {loading && (
         <div className="text-center py-8 opacity-70">Loading funding rates...</div>
       )}
@@ -81,7 +85,13 @@ export default function FundingRatesCard() {
         </div>
       )}
 
-      {!loading && !error && (
+      {!loading && !error && fundingRates.length === 0 && (
+        <div className="text-center py-8" style={{ color: '#FFD700' }}>
+          ⚠️ No data: API returned successfully but funding rates array is empty
+        </div>
+      )}
+
+      {!loading && !error && fundingRates.length > 0 && (
         <>
           <div className="grid grid-cols-3 gap-4 mb-6">
             <div className="kpi">
