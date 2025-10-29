@@ -9,6 +9,7 @@ export default function FundingRatesCard() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [selectedExchange, setSelectedExchange] = useState<string>('all');
+  const [renderCount, setRenderCount] = useState(0);
 
   useEffect(() => {
     const loadData = async () => {
@@ -19,11 +20,13 @@ export default function FundingRatesCard() {
         const data = await fetchFundingRates(selectedExchange === 'all' ? undefined : selectedExchange);
         console.log('[FundingRates] Received data:', data?.length, 'items');
         setFundingRates(data);
+        setRenderCount(prev => prev + 1); // Force re-render
       } catch (err) {
         console.error('[FundingRates] Error:', err);
         setError(err instanceof Error ? err.message : 'Failed to load funding rates');
       } finally {
         setLoading(false);
+        console.log('[FundingRates] Setting loading to false');
       }
     };
 
@@ -41,6 +44,8 @@ export default function FundingRatesCard() {
 
   const sentiment = avgRate > 0.002 ? 'Bullish' : avgRate < -0.001 ? 'Bearish' : 'Neutral';
   const sentimentClass = avgRate > 0.002 ? 'data-positive' : avgRate < -0.001 ? 'data-negative' : 'data-neutral';
+
+  console.log('[FundingRates] Render #' + renderCount + ' - loading:', loading, 'rates:', fundingRates.length, 'error:', error);
 
   return (
     <div className="card">

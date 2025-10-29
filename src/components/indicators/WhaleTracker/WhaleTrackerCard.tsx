@@ -12,14 +12,19 @@ export default function WhaleTrackerCard() {
   useEffect(() => {
     const loadData = async () => {
       try {
+        console.log('[WhaleTracker] Starting data fetch, current loading:', loading);
         setLoading(true);
         setError(null);
         const data = await fetchWhaleActivity(undefined, 20);
+        console.log('[WhaleTracker] Received data:', data?.length, 'activities');
         setActivities(data);
+        console.log('[WhaleTracker] State updated, setting loading to false');
       } catch (err) {
+        console.error('[WhaleTracker] Error:', err);
         setError(err instanceof Error ? err.message : 'Failed to load whale activity');
       } finally {
         setLoading(false);
+        console.log('[WhaleTracker] Loading state set to false');
       }
     };
 

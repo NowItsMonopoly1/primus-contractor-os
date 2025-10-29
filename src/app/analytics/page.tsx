@@ -10,8 +10,11 @@ import IndexPerformanceCard from '@/src/components/indicators/IndexPerformance/I
 export default function Analytics() {
   const [solPrice, setSolPrice] = useState(142.35);
   const [solChange, setSolChange] = useState(3.45);
+  const [debugMount, setDebugMount] = useState(false);
 
   useEffect(() => {
+    console.log('[Analytics] Component mounted, starting price ticker');
+    setDebugMount(true);
     // Simulate live price updates
     const interval = setInterval(() => {
       setSolPrice((prev) => prev + (Math.random() - 0.5) * 0.5);
@@ -19,6 +22,8 @@ export default function Analytics() {
     }, 3000);
     return () => clearInterval(interval);
   }, []);
+
+  console.log('[Analytics] Render - debugMount:', debugMount, 'price:', solPrice);
 
   return (
     <main style={{ minHeight: '100vh' }}>
