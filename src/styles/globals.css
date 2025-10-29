@@ -1,76 +1,364 @@
+/* Import Rajdhani font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
 :root{
-  --bg:#07120E; --bg2:#091912; --panel:#0D1E17;
-  --text:#F4F7F5; --muted:#A9B8AF;
-  --gold:#D4AF37; --gold2:#F5C542; --green:#16A34A;
-  --border:rgba(255,255,255,.08); --radius:14px;
+  /* Solana Brand Colors */
+  --solana-purple: #9945FF;
+  --solana-green: #14F195;
+  --solana-cyan: #00D4FF;
+  --solana-dark-purple: #7533E0;
+  --solana-light-purple: #B665FF;
+
+  /* Backgrounds - Deep Space Black */
+  --bg: #000000;
+  --bg2: #0A0A0F;
+  --panel: #1A1F2E;
+  --panel-hover: #242938;
+
+  /* Text */
+  --text: #FFFFFF;
+  --text-secondary: #B0B0B0;
+  --text-muted: #6E6E7E;
+
+  /* Data Colors */
+  --data-positive: #14F195;
+  --data-negative: #FF4D4F;
+  --data-neutral: #FFB800;
+
+  /* Borders */
+  --border: rgba(153, 69, 255, 0.2);
+  --border-active: rgba(153, 69, 255, 0.6);
+
+  /* Gradients */
+  --gradient-solana: linear-gradient(135deg, #9945FF 0%, #14F195 100%);
+  --gradient-solana-reverse: linear-gradient(135deg, #14F195 0%, #9945FF 100%);
+  --gradient-dark: linear-gradient(180deg, #000000 0%, #1A1F2E 100%);
+
+  /* Shadows */
+  --shadow-purple: 0 4px 20px rgba(153, 69, 255, 0.3);
+  --shadow-green: 0 4px 20px rgba(20, 241, 149, 0.3);
+  --shadow-glow: 0 0 30px rgba(153, 69, 255, 0.5);
+
+  /* Spacing */
+  --spacing-xs: 8px;
+  --spacing-sm: 16px;
+  --spacing-md: 24px;
+  --spacing-lg: 48px;
+  --spacing-xl: 80px;
+
+  /* Border Radius - Angular */
+  --radius: 4px;
+  --radius-lg: 8px;
 }
-*{box-sizing:border-box}
-html,body{margin:0;background:linear-gradient(180deg,var(--bg),var(--bg2) 40%,var(--bg) 100%);color:var(--text);font-family:system-ui,Segoe UI,Roboto}
-.container{max-width:1080px;margin:0 auto;padding:24px}
-.nav{display:flex;justify-content:space-between;align-items:center;margin:8px 0 18px}
-.logo{display:flex;gap:10px;align-items:center;font-weight:800}
-.badge{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--gold),var(--green));display:grid;place-items:center;color:#032012;font-weight:900}
-.card{border:1px solid var(--border);border-radius:14px;background:rgba(255,255,255,.02);padding:16px}
-.grid{display:grid;gap:14px}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.kpi{border:1px solid var(--border);border-radius:12px;padding:12px;background:rgba(22,163,74,.08)}
-.kpi small{opacity:.8}
-.kpi div{font-weight:700;font-size:20px;margin-top:4px}
-.kpi-label{font-size:12px;opacity:0.7;margin-bottom:4px}
-.kpi-value{font-weight:700;font-size:20px}
-.btn{display:inline-block;padding:10px 14px;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,.04)}
-.btn.primary{background:linear-gradient(135deg,var(--green),var(--gold));color:#07120E;font-weight:800;border:none}
-.footer{color:var(--muted);text-align:center;margin:40px 0}
-.hero h1{font-size:40px;line-height:1.1;margin:10px 0;background:linear-gradient(135deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
-table{width:100%;border-collapse:separate;border-spacing:0}
-th,td{border-bottom:1px solid var(--border);padding:10px 12px}
-th{position:sticky;top:0;background:rgba(0,0,0,.05)}
+/* Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-/* Bloomberg Design System Colors */
---terminal-green: #00FF41;
---terminal-light-green: #33FF66;
---terminal-dark-green: #00CC33;
---background-primary: #0A0E14;
---background-secondary: #0F1419;
---background-tertiary: #1A1F26;
---background-panel: #141920;
---text-primary: #E6EDF3;
---text-secondary: #8B949E;
---text-tertiary: #6E7681;
---text-accent: #00FF41;
---data-positive: #00FF41;
---data-negative: #FF4444;
---data-neutral: #FFA500;
---data-info: #58A6FF;
---messari-purple: #6366F1;
---messari-blue: #3B82F6;
---messari-cyan: #06B6D4;
---messari-pink: #EC4899;
---status-success: #00FF41;
---status-warning: #FFA500;
---status-error: #FF4444;
---status-info: #58A6FF;
+html, body {
+  margin: 0;
+  background: var(--gradient-dark);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
 
-/* Typography */
---font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
---font-sans: 'Inter', 'SF Pro Display', -apple-system, sans-serif;
---font-display: 'Chakra Petch', 'Orbitron', sans-serif;
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
 
-/* Spacing */
---spacing-xs: 0.5rem;
---spacing-sm: 1rem;
---spacing-md: 1.5rem;
---spacing-lg: 2rem;
---spacing-xl: 3rem;
---spacing-2xl: 4rem;
+/* Layout */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--spacing-md);
+}
 
-/* Effects */
---border-radius-sm: 0.25rem;
---border-radius-md: 0.5rem;
---border-radius-lg: 0.75rem;
---border-radius-xl: 1rem;
---shadow-sm: 0 1px 2px 0 rgba(0, 255, 65, 0.05);
---shadow-md: 0 4px 6px -1px rgba(0, 255, 65, 0.1);
---shadow-lg: 0 10px 15px -3px rgba(0, 255, 65, 0.15);
---shadow-glow: 0 0 20px rgba(0, 255, 65, 0.3);
---shadow-terminal-glow: 0 0 30px rgba(0, 255, 65, 0.4), inset 0 0 20px rgba(0, 255, 65, 0.1);
+/* Navigation */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-sm) 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: var(--spacing-md);
+}
+
+.logo {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+}
+
+.badge {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius);
+  background: var(--gradient-solana);
+  display: grid;
+  place-items:center;
+  color: var(--bg);
+  font-weight: 900;
+  font-size: 20px;
+  box-shadow: var(--shadow-purple);
+}
+
+/* Cards - Angular with Gradient Borders */
+.card {
+  position: relative;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  padding: var(--spacing-md);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient-solana);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.card:hover {
+  border-color: var(--border-active);
+  box-shadow: var(--shadow-purple);
+  transform: translateY(-2px);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+/* Grid */
+.grid {
+  display: grid;
+  gap: var(--spacing-md);
+}
+
+/* KPIs */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-sm);
+}
+
+.kpi {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--spacing-sm);
+  background: rgba(153, 69, 255, 0.05);
+  transition: all 0.2s;
+}
+
+.kpi:hover {
+  background: rgba(153, 69, 255, 0.1);
+  border-color: var(--border-active);
+}
+
+.kpi-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+}
+
+.kpi-value {
+  font-weight: 700;
+  font-size: 28px;
+  font-family: 'Rajdhani', sans-serif;
+  background: var(--gradient-solana);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-decoration: none;
+}
+
+.btn:hover {
+  border-color: var(--solana-purple);
+  box-shadow: var(--shadow-purple);
+  transform: translateY(-2px);
+}
+
+.btn.primary {
+  background: var(--gradient-solana);
+  border: none;
+  color: var(--bg);
+  font-weight: 700;
+}
+
+.btn.primary:hover {
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-2px) scale(1.02);
+}
+
+/* Hero */
+.hero {
+  text-align: center;
+  padding: var(--spacing-xl) 0;
+  margin-bottom: var(--spacing-lg);
+}
+
+.hero h1 {
+  font-size: 64px;
+  line-height: 1.1;
+  margin-bottom: var(--spacing-md);
+  background: var(--gradient-solana);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-shift 3s ease infinite;
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Footer */
+.footer {
+  color: var(--text-muted);
+  text-align: center;
+  margin: var(--spacing-xl) 0 var(--spacing-md);
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--border);
+}
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+th, td {
+  border-bottom: 1px solid var(--border);
+  padding: 12px;
+  text-align: left;
+}
+
+th {
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--text-secondary);
+}
+
+tr:hover td {
+  background: rgba(153, 69, 255, 0.05);
+}
+
+/* Data Color Utilities */
+.data-positive {
+  color: var(--data-positive);
+}
+
+.data-negative {
+  color: var(--data-negative);
+}
+
+.data-neutral {
+  color: var(--data-neutral);
+}
+
+/* Pulse Animation for FOMO alerts */
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(20, 241, 149, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(20, 241, 149, 0);
+  }
+}
+
+.pulse {
+  animation: pulse 2s infinite;
+}
+
+.pulse-purple {
+  animation: pulse-purple 2s infinite;
+}
+
+@keyframes pulse-purple {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(153, 69, 255, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(153, 69, 255, 0);
+  }
+}
+
+/* Angular Clip Path for Solana Vibe */
+.angular-clip {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+}
+
+/* Gradient Text */
+.gradient-text {
+  background: var(--gradient-solana);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glow Effect */
+.glow {
+  box-shadow: var(--shadow-glow);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 36px;
+  }
+
+  .kpis {
+    grid-template-columns: 1fr;
+  }
+
+  .container {
+    padding: var(--spacing-sm);
+  }
+
+  .nav {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+}

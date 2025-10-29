@@ -18,31 +18,31 @@ export default function FundingRatesChart({ data }: Props) {
     <div className="w-full h-64">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={chartData}>
-          <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.1)" />
+          <CartesianGrid strokeDasharray="3 3" stroke="rgba(153, 69, 255, 0.1)" />
           <XAxis
             dataKey="name"
-            tick={{ fill: 'rgba(255,255,255,0.7)', fontSize: 11 }}
-            stroke="rgba(255,255,255,0.3)"
+            tick={{ fill: '#B0B0B0', fontSize: 11, fontFamily: 'Rajdhani, sans-serif' }}
+            stroke="rgba(153, 69, 255, 0.3)"
           />
           <YAxis
-            tick={{ fill: 'rgba(255,255,255,0.7)', fontSize: 12 }}
-            stroke="rgba(255,255,255,0.3)"
-            label={{ value: 'Rate (%)', angle: -90, position: 'insideLeft', fill: 'rgba(255,255,255,0.7)' }}
+            tick={{ fill: '#B0B0B0', fontSize: 12, fontFamily: 'Rajdhani, sans-serif' }}
+            stroke="rgba(153, 69, 255, 0.3)"
+            label={{ value: 'Rate (%)', angle: -90, position: 'insideLeft', fill: '#B0B0B0' }}
           />
           <Tooltip
             contentStyle={{
-              backgroundColor: 'rgba(13, 30, 23, 0.95)',
-              border: '1px solid rgba(0, 255, 65, 0.3)',
+              backgroundColor: '#1A1F2E',
+              border: '2px solid #9945FF',
               borderRadius: '4px',
             }}
-            labelStyle={{ color: '#00FF41' }}
+            labelStyle={{ color: '#9945FF', fontFamily: 'Rajdhani, sans-serif', fontWeight: 600 }}
             formatter={(value: number) => [`${value.toFixed(4)}%`, 'Rate']}
           />
           <Bar dataKey="rate" radius={[4, 4, 0, 0]}>
             {chartData.map((entry, index) => (
               <Cell
                 key={`cell-${index}`}
-                fill={entry.rate > 0 ? '#00FF41' : entry.rate < 0 ? '#FF4444' : '#888888'}
+                fill={entry.rate > 0 ? '#14F195' : entry.rate < 0 ? '#FF4D4F' : '#9945FF'}
               />
             ))}
           </Bar>
