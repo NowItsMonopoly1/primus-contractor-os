@@ -15,9 +15,12 @@ export default function FundingRatesCard() {
       try {
         setLoading(true);
         setError(null);
+        console.log('[FundingRates] Fetching data for exchange:', selectedExchange);
         const data = await fetchFundingRates(selectedExchange === 'all' ? undefined : selectedExchange);
+        console.log('[FundingRates] Received data:', data?.length, 'items');
         setFundingRates(data);
       } catch (err) {
+        console.error('[FundingRates] Error:', err);
         setError(err instanceof Error ? err.message : 'Failed to load funding rates');
       } finally {
         setLoading(false);

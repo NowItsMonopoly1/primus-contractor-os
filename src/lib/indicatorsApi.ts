@@ -44,12 +44,21 @@ export async function fetchFundingRates(exchange?: string): Promise<FundingRate[
   const params = new URLSearchParams();
   if (exchange) params.set('exchange', exchange);
 
-  const res = await fetch(`/api/indicators/funding-rates?${params.toString()}`, {
+  const url = `/api/indicators/funding-rates?${params.toString()}`;
+  console.log('[indicatorsApi] Fetching funding rates from:', url);
+
+  const res = await fetch(url, {
     cache: 'no-store'
   });
 
-  if (!res.ok) throw new Error('Failed to fetch funding rates');
+  console.log('[indicatorsApi] Response status:', res.status, res.statusText);
+  if (!res.ok) {
+    const errorText = await res.text();
+    console.error('[indicatorsApi] Error response:', errorText);
+    throw new Error(`Failed to fetch funding rates: ${res.status} ${errorText}`);
+  }
   const data = await res.json();
+  console.log('[indicatorsApi] Parsed data:', data);
   return data.fundingRates || [];
 }
 
@@ -60,12 +69,21 @@ export async function fetchWhaleActivity(wallet?: string, limit = 50): Promise<W
   const params = new URLSearchParams({ limit: limit.toString() });
   if (wallet) params.set('wallet', wallet);
 
-  const res = await fetch(`/api/indicators/whale-tracker?${params.toString()}`, {
+  const url = `/api/indicators/whale-tracker?${params.toString()}`;
+  console.log('[indicatorsApi] Fetching whale activity from:', url);
+
+  const res = await fetch(url, {
     cache: 'no-store'
   });
 
-  if (!res.ok) throw new Error('Failed to fetch whale activity');
+  console.log('[indicatorsApi] Whale response status:', res.status);
+  if (!res.ok) {
+    const errorText = await res.text();
+    console.error('[indicatorsApi] Whale error:', errorText);
+    throw new Error(`Failed to fetch whale activity: ${res.status}`);
+  }
   const data = await res.json();
+  console.log('[indicatorsApi] Whale data:', data?.activities?.length, 'activities');
   return data.activities || [];
 }
 
@@ -76,12 +94,21 @@ export async function fetchPolymarketData(category?: string): Promise<Polymarket
   const params = new URLSearchParams();
   if (category) params.set('category', category);
 
-  const res = await fetch(`/api/indicators/polymarket?${params.toString()}`, {
+  const url = `/api/indicators/polymarket?${params.toString()}`;
+  console.log('[indicatorsApi] Fetching polymarket from:', url);
+
+  const res = await fetch(url, {
     cache: 'no-store'
   });
 
-  if (!res.ok) throw new Error('Failed to fetch Polymarket data');
+  console.log('[indicatorsApi] Polymarket response status:', res.status);
+  if (!res.ok) {
+    const errorText = await res.text();
+    console.error('[indicatorsApi] Polymarket error:', errorText);
+    throw new Error(`Failed to fetch Polymarket data: ${res.status}`);
+  }
   const data = await res.json();
+  console.log('[indicatorsApi] Polymarket data:', data?.events?.length, 'events');
   return data.events || [];
 }
 
@@ -92,11 +119,20 @@ export async function fetchIndexPerformance(indexName?: string): Promise<IndexPe
   const params = new URLSearchParams();
   if (indexName) params.set('index', indexName);
 
-  const res = await fetch(`/api/indicators/index-performance?${params.toString()}`, {
+  const url = `/api/indicators/index-performance?${params.toString()}`;
+  console.log('[indicatorsApi] Fetching index performance from:', url);
+
+  const res = await fetch(url, {
     cache: 'no-store'
   });
 
-  if (!res.ok) throw new Error('Failed to fetch index performance');
+  console.log('[indicatorsApi] Index response status:', res.status);
+  if (!res.ok) {
+    const errorText = await res.text();
+    console.error('[indicatorsApi] Index error:', errorText);
+    throw new Error(`Failed to fetch index performance: ${res.status}`);
+  }
   const data = await res.json();
+  console.log('[indicatorsApi] Index data:', data?.indices?.length, 'indices');
   return data.indices || [];
 }
