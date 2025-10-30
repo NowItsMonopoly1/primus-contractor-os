@@ -6,6 +6,7 @@ import FundingRatesCard from '@/src/components/indicators/FundingRates/FundingRa
 import WhaleTrackerCard from '@/src/components/indicators/WhaleTracker/WhaleTrackerCard';
 import PolymarketCard from '@/src/components/indicators/Polymarket/PolymarketCard';
 import IndexPerformanceCard from '@/src/components/indicators/IndexPerformance/IndexPerformanceCard';
+import LiveSolPrice from '@/src/components/LiveSolPrice';
 import type { FundingRate, WhaleActivity, PolymarketEvent, IndexPerformance } from '@/src/lib/indicatorsApi';
 
 type Props = {
@@ -21,8 +22,6 @@ export default function AnalyticsClient({
   initialPolymarketData,
   initialIndexPerformance,
 }: Props) {
-  const [solPrice, setSolPrice] = useState(142.35);
-  const [solChange, setSolChange] = useState(3.45);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -33,13 +32,6 @@ export default function AnalyticsClient({
       indexPerformance: initialIndexPerformance.length,
     });
     setMounted(true);
-
-    // Simulate live price updates
-    const interval = setInterval(() => {
-      setSolPrice((prev) => prev + (Math.random() - 0.5) * 0.5);
-      setSolChange((prev) => prev + (Math.random() - 0.5) * 0.1);
-    }, 3000);
-    return () => clearInterval(interval);
   }, [initialFundingRates, initialWhaleActivity, initialPolymarketData, initialIndexPerformance]);
 
   console.log('[AnalyticsClient] Rendering - mounted:', mounted);
@@ -69,38 +61,7 @@ export default function AnalyticsClient({
             Unlock Solana Alpha Faster Than a TPS Spike
           </h1>
 
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '24px',
-              marginBottom: '24px',
-            }}
-          >
-            <div
-              style={{
-                background: 'rgba(0,0,0,0.3)',
-                padding: '12px 24px',
-                borderRadius: 'var(--radius)',
-                backdropFilter: 'blur(10px)',
-              }}
-            >
-              <div style={{ fontSize: '14px', opacity: 0.9, marginBottom: '4px' }}>Live SOL Price</div>
-              <div style={{ fontSize: '32px', fontWeight: 700, fontFamily: 'Rajdhani, sans-serif' }}>
-                ${solPrice.toFixed(2)}
-                <span
-                  style={{
-                    fontSize: '18px',
-                    marginLeft: '12px',
-                    color: solChange > 0 ? '#14F195' : '#FF4D4F',
-                  }}
-                >
-                  {solChange > 0 ? '▲' : '▼'} {Math.abs(solChange).toFixed(2)}%
-                </span>
-              </div>
-            </div>
-          </div>
+          <LiveSolPrice />
 
           <p
             style={{
