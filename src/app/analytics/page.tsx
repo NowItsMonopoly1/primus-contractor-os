@@ -189,9 +189,13 @@ async function getIndexPerformance() {
   return indices;
 }
 
-// Server Component - fetches data on the server
+/**
+ * Server Component - Pre-renders analytics page with data
+ * This ensures all indicators load instantly with no hydration issues
+ * Data is generated server-side and passed as props to client components
+ */
 export default async function Analytics() {
-  console.log('[Analytics Server] Fetching initial data directly...');
+  console.log('[Analytics Server] Generating initial data for SSR...');
 
   // Fetch all data in parallel on the server (directly, not via HTTP)
   const [fundingRates, whaleActivity, polymarketData, indexPerformance] = await Promise.all([
