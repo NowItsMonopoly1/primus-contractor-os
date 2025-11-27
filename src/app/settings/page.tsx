@@ -9,26 +9,31 @@ const sections = [
     id: 'profile',
     label: 'Profile',
     desc: 'Name, email, organization, and notification preferences.',
+    href: '/settings',
   },
   {
-    id: 'wallets',
-    label: 'Wallets',
-    desc: 'Connected wallets and read-only permissions.',
+    id: 'team',
+    label: 'Team',
+    desc: 'Invite team members and manage access controls.',
+    href: '/settings/team',
   },
   {
     id: 'api',
     label: 'API Keys',
     desc: 'Programmatic access to Primus indicators and AI signals.',
+    href: '/settings/api-keys',
   },
   {
     id: 'billing',
     label: 'Billing',
     desc: 'Subscription tier, invoices, and payment methods.',
+    href: '/settings',
   },
   {
     id: 'layout',
     label: 'Layout & Theme',
     desc: 'Save terminal layouts and configure light/dark variations.',
+    href: '/settings',
   },
 ];
 
@@ -70,26 +75,21 @@ export default function SettingsPage() {
       <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <nav className="md:col-span-1 space-y-1 border border-zinc-800 rounded-lg p-3 bg-zinc-950/70">
           {sections.map((s) => (
-            <button
+            <Link
               key={s.id}
-              className="w-full text-left text-xs px-3 py-2 rounded-md text-zinc-300 hover:text-white hover:bg-zinc-800/70 transition-colors"
-              type="button"
+              href={s.href}
+              className="block w-full text-left text-xs px-3 py-2 rounded-md text-zinc-300 hover:text-white hover:bg-zinc-800/70 transition-colors"
             >
               {s.label}
-            </button>
+            </Link>
           ))}
         </nav>
 
         <div className="md:col-span-2 border border-zinc-800 rounded-lg p-4 bg-zinc-950/70">
-          <h2 className="text-sm font-semibold text-zinc-100 mb-2">Coming soon</h2>
+          <h2 className="text-sm font-semibold text-zinc-100 mb-2">Overview</h2>
           <p className="text-xs text-zinc-400 mb-3">
-            This page will host full account management: team seats, 2FA, API key rotation, and
-            saved layouts for your /pro terminal. For now, your subscription and access are managed
-            directly through your payment provider and onboarding contact.
-          </p>
-          <p className="text-[11px] text-zinc-500">
-            If you need immediate changes to billing or access, contact support via the link in the
-            /pro terminal.
+            Primus Pro now includes team accounts, API keys, and institutional-grade access
+            controls. Navigate using the sidebar to configure your environment.
           </p>
 
           {/* Preview of features */}
@@ -103,7 +103,7 @@ export default function SettingsPage() {
                 </div>
                 <div className="flex justify-between text-xs">
                   <span className="text-zinc-400">Email:</span>
-                  <span className="text-zinc-200">user@institution.com</span>
+                  <span className="text-zinc-200">trader@primusinsights.com</span>
                 </div>
                 <div className="flex justify-between text-xs">
                   <span className="text-zinc-400">Plan:</span>
@@ -115,14 +115,20 @@ export default function SettingsPage() {
             <div className="p-4 bg-black border border-zinc-800 rounded-lg">
               <h3 className="text-xs font-semibold text-zinc-200 mb-2">Quick Actions</h3>
               <div className="space-y-2">
-                <button className="w-full text-left text-xs px-3 py-2 rounded bg-[#FF3366]/10 text-[#FF3366] hover:bg-[#FF3366]/20 transition">
+                <Link
+                  href="/settings/api-keys"
+                  className="block w-full text-left text-xs px-3 py-2 rounded bg-[#FF3366]/10 text-[#FF3366] hover:bg-[#FF3366]/20 transition"
+                >
                   Generate API Key
-                </button>
+                </Link>
+                <Link
+                  href="/settings/team"
+                  className="block w-full text-left text-xs px-3 py-2 rounded bg-zinc-800/50 text-zinc-300 hover:bg-zinc-800 transition"
+                >
+                  Manage Team Access
+                </Link>
                 <button className="w-full text-left text-xs px-3 py-2 rounded bg-zinc-800/50 text-zinc-300 hover:bg-zinc-800 transition">
                   Export Account Data
-                </button>
-                <button className="w-full text-left text-xs px-3 py-2 rounded bg-zinc-800/50 text-zinc-300 hover:bg-zinc-800 transition">
-                  Manage Team Access
                 </button>
               </div>
             </div>
