@@ -7,6 +7,7 @@ import WhaleTrackerCard from '@/src/components/indicators/WhaleTracker/WhaleTrac
 import PolymarketCard from '@/src/components/indicators/Polymarket/PolymarketCard';
 import IndexPerformanceCard from '@/src/components/indicators/IndexPerformance/IndexPerformanceCard';
 import LiveSolPrice from '@/src/components/LiveSolPrice';
+import CollapsiblePanel from '@/src/components/CollapsiblePanel';
 import type { FundingRate, WhaleActivity, PolymarketEvent, IndexPerformance } from '@/src/lib/indicatorsApi';
 
 type Props = {
@@ -110,15 +111,25 @@ export default function AnalyticsClient({
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(500px, 1fr))',
               gap: '24px',
               marginBottom: '48px',
             }}
           >
-            <FundingRatesCard initialData={initialFundingRates} />
-            <WhaleTrackerCard initialData={initialWhaleActivity} />
-            <PolymarketCard initialData={initialPolymarketData} />
-            <IndexPerformanceCard initialData={initialIndexPerformance} />
+            <CollapsiblePanel title="📊 Solana Perpetual DEX Funding Rates" defaultOpen={true}>
+              <FundingRatesCard initialData={initialFundingRates} />
+            </CollapsiblePanel>
+
+            <CollapsiblePanel title="🐋 Whale Activity Tracker" defaultOpen={true}>
+              <WhaleTrackerCard initialData={initialWhaleActivity} />
+            </CollapsiblePanel>
+
+            <CollapsiblePanel title="🎲 Polymarket Prediction Markets" defaultOpen={false}>
+              <PolymarketCard initialData={initialPolymarketData} />
+            </CollapsiblePanel>
+
+            <CollapsiblePanel title="📈 Index Performance Dashboard" defaultOpen={false}>
+              <IndexPerformanceCard initialData={initialIndexPerformance} />
+            </CollapsiblePanel>
           </div>
         </motion.div>
 
