@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Activity } from 'lucide-react';
+import Link from 'next/link';
 
 type SolPrice = {
   price: number;
@@ -44,6 +45,19 @@ export default function TopBarPro({ onConnectWallet, isConnected }: TopBarProPro
     <div className="topbar">
       <div className="flex items-center gap-8">
         <div className="logo">PRIMUS INSIGHTS™</div>
+
+        {/* Navigation Links */}
+        <nav className="flex items-center gap-4">
+          <Link href="/pro" className="text-xs text-[--text-muted] hover:text-[--text] transition">
+            Terminal
+          </Link>
+          <Link href="/reports" className="text-xs text-[--text-muted] hover:text-[--text] transition">
+            Reports
+          </Link>
+          <Link href="/settings" className="text-xs text-[--text-muted] hover:text-[--text] transition">
+            Settings
+          </Link>
+        </nav>
 
         {/* Live SOL Price */}
         <div className="flex items-center gap-3 text-sm">

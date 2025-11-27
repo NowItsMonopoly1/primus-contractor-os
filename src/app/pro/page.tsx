@@ -8,6 +8,7 @@ import SmartMoneyTracker from '@/src/components/pro/panels/SmartMoneyTracker';
 import FundingEdge from '@/src/components/pro/panels/FundingEdge';
 import LiquidationCascades from '@/src/components/pro/panels/LiquidationCascades';
 import AIAlphaSignal from '@/src/components/pro/panels/AIAlphaSignal';
+import AINarrativeFeed from '@/src/components/pro/AINarrativeFeed';
 import { Download, Zap } from 'lucide-react';
 
 export default function ProTerminal() {
@@ -29,25 +30,37 @@ export default function ProTerminal() {
       {!isConnected && <PaywallOverlay onConnect={handleConnectWallet} />}
 
       <main className="main-content">
-        {/* Smart Money Tracker */}
-        <CollapsiblePanel title="SMART MONEY TRACKER" isPro defaultOpen={true}>
-          <SmartMoneyTracker />
-        </CollapsiblePanel>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          {/* Left column: Main panels (8 cols on large screens) */}
+          <div className="lg:col-span-8 space-y-4">
+            {/* Smart Money Tracker */}
+            <CollapsiblePanel title="SMART MONEY TRACKER" isPro defaultOpen={true}>
+              <SmartMoneyTracker />
+            </CollapsiblePanel>
 
-        {/* Funding Edge */}
-        <CollapsiblePanel title="FUNDING EDGE" isPro defaultOpen={true}>
-          <FundingEdge />
-        </CollapsiblePanel>
+            {/* Funding Edge */}
+            <CollapsiblePanel title="FUNDING EDGE" isPro defaultOpen={true}>
+              <FundingEdge />
+            </CollapsiblePanel>
 
-        {/* Liquidation Cascades */}
-        <CollapsiblePanel title="LIQUIDATION CASCADES" isPro defaultOpen={true}>
-          <LiquidationCascades />
-        </CollapsiblePanel>
+            {/* Liquidation Cascades */}
+            <CollapsiblePanel title="LIQUIDATION CASCADES" isPro defaultOpen={true}>
+              <LiquidationCascades />
+            </CollapsiblePanel>
 
-        {/* AI Alpha Signal */}
-        <CollapsiblePanel title="AI ALPHA SIGNAL" isPro defaultOpen={true}>
-          <AIAlphaSignal />
-        </CollapsiblePanel>
+            {/* AI Alpha Signal */}
+            <CollapsiblePanel title="AI ALPHA SIGNAL" isPro defaultOpen={true}>
+              <AIAlphaSignal />
+            </CollapsiblePanel>
+          </div>
+
+          {/* Right column: AI Narrative Feed (4 cols on large screens) */}
+          <div className="lg:col-span-4">
+            <div className="lg:sticky lg:top-20">
+              <AINarrativeFeed />
+            </div>
+          </div>
+        </div>
       </main>
 
       {/* Bottom Fixed Bar */}
