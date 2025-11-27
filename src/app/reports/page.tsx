@@ -6,6 +6,8 @@ export const metadata = {
   title: 'Reports | Primus Insights',
 };
 
+export const dynamic = 'force-dynamic';
+
 export default function ReportsPage() {
   return (
     <main className="min-h-screen bg-[#0D1117] text-white px-6 md:px-10 py-8">
@@ -51,7 +53,7 @@ export default function ReportsPage() {
           <ReportCard
             title="Weekly Smart Money Digest"
             description="Top whale flows, net positioning shifts, and entity-level behavior across labeled funds and exchanges."
-            href="/api/indicators/whale-tracker"
+            href="/api/reports/weekly"
             badge="Whales"
           />
           <ReportCard

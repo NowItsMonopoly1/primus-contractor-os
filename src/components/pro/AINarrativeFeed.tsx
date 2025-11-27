@@ -1,38 +1,32 @@
-'use client';
+// src/components/pro/AINarrativeFeed.tsx
 
-import { getMockNarratives } from '@/src/lib/ai/narratives';
+import { getLiveNarratives } from '@/src/lib/ai/narratives';
 
-export default function AINarrativeFeed() {
-  const narratives = getMockNarratives();
+export const dynamic = 'force-dynamic'; // ensure fresh data on each load
+
+export default async function AINarrativeFeed() {
+  const narratives = await getLiveNarratives();
 
   return (
-    <div className="bg-black border border-red-600 rounded-xl p-4 space-y-3">
+    <aside className="bg-black border border-red-600 rounded-xl p-4 space-y-3 sticky top-20 max-h-[420px]">
       <h3 className="text-red-400 text-sm font-semibold tracking-wide uppercase">
         AI Narratives
       </h3>
       <p className="text-xs text-zinc-400">
-        Why this setup matters – synthesized from whales, funding, liquidations and AI confidence.
+        Live synthesis across whales, funding, liquidations and AI signals – built
+        for risk meetings and intraday context.
       </p>
-      <div className="space-y-3 max-h-[420px] overflow-y-auto pr-1">
+      <div className="space-y-3 overflow-y-auto pr-1 max-h-[320px]">
         {narratives.map((n) => (
           <article
             key={n.id}
             className="bg-zinc-950/70 border border-zinc-800 rounded-lg px-3 py-2"
           >
             <div className="flex items-center justify-between gap-2 mb-1">
-              <h4 className="text-xs font-semibold text-zinc-100">{n.title}</h4>
-              <span
-                className={[
-                  'inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium',
-                  n.severity === 'danger' && 'bg-red-600/20 text-red-400',
-                  n.severity === 'warning' && 'bg-amber-500/20 text-amber-300',
-                  n.severity === 'info' && 'bg-emerald-500/15 text-emerald-300',
-                ]
-                  .filter(Boolean)
-                  .join(' ')}
-              >
-                {n.severity.toUpperCase()}
-              </span>
+              <h4 className="text-xs font-semibold text-zinc-100">
+                {n.title}
+              </h4>
+              <SeverityBadge severity={n.severity} />
             </div>
             <p className="text-[11px] leading-snug text-zinc-300">{n.body}</p>
             {n.tags.length > 0 && (
@@ -50,6 +44,25 @@ export default function AINarrativeFeed() {
           </article>
         ))}
       </div>
-    </div>
+    </aside>
+  );
+}
+
+function SeverityBadge({ severity }: { severity: 'info' | 'warning' | 'danger' }) {
+  const base =
+    'inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium';
+
+  if (severity === 'danger') {
+    return (
+      <span className={`${base} bg-red-600/20 text-red-400`}>DANGER</span>
+    );
+  }
+  if (severity === 'warning') {
+    return (
+      <span className={`${base} bg-amber-500/20 text-amber-300`}>WARNING</span>
+    );
+  }
+  return (
+    <span className={`${base} bg-sky-500/20 text-sky-300`}>INFO</span>
   );
 }

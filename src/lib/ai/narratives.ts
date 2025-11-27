@@ -147,3 +147,109 @@ function fmtUsd(v: number): string {
   if (v >= 1_000) return (v / 1_000).toFixed(1) + 'K';
   return v.toFixed(0);
 }
+
+// --- LIVE DATA INTEGRATION -----------------------------------------
+
+const NOOP_SNAPSHOT: IndicatorSnapshot = {
+  asset: "SOL",
+  price: 0,
+  priceChange24h: 0,
+  whaleNetflowUsd24h: 0,
+  fundingApr: 0,
+  liquidationsClusterUsd: 0,
+  aiConfidence: 0,
+};
+
+/**
+ * Fetches live indicators from existing API routes and builds
+ * a snapshot for the narrative engine.
+ *
+ * NOTE: Adjust the field mappings to match your actual API responses.
+ */
+export async function getLiveIndicatorSnapshot(): Promise<IndicatorSnapshot> {
+  try {
+    const [priceRes, fundingRes, whalesRes, liqRes] = await Promise.all([
+      fetch(`${process.env.NEXT_PUBLIC_BASE_URL ?? ""}/api/indicators/sol-price`, {
+        cache: "no-store",
+      }),
+      fetch(
+        `${process.env.NEXT_PUBLIC_BASE_URL ?? ""}/api/indicators/funding-rates`,
+        { cache: "no-store" }
+      ),
+      fetch(
+        `${process.env.NEXT_PUBLIC_BASE_URL ?? ""}/api/indicators/whale-tracker`,
+        { cache: "no-store" }
+      ),
+      fetch(
+        `${process.env.NEXT_PUBLIC_BASE_URL ?? ""}/api/indicators/index-performance`,
+        { cache: "no-store" }
+      ),
+    ]);
+
+    if (!priceRes.ok || !fundingRes.ok || !whalesRes.ok || !liqRes.ok) {
+      console.warn("[Primus AI] One or more indicator endpoints returned non-200.");
+      return NOOP_SNAPSHOT;
+    }
+
+    const [priceJson, fundingJson, whalesJson, liqJson] = await Promise.all([
+      priceRes.json(),
+      fundingRes.json(),
+      whalesRes.json(),
+      liqRes.json(),
+    ]);
+
+    // ⚠️ ASSUMED SHAPES – tweak these mappings to your real responses.
+    const asset = priceJson.asset ?? "SOL";
+    const price = Number(priceJson.price ?? priceJson.last ?? 0);
+    const priceChange24h = Number(priceJson.change24h ?? priceJson.change ?? 0);
+
+    const fundingApr = Number(
+      fundingJson.apr ??
+        fundingJson.currentApr ??
+        fundingJson.current?.apr ??
+        0
+    );
+
+    const whaleNetflowUsd24h = Number(
+      whalesJson.netflowUsd24h ??
+        whalesJson.netflow_usd_24h ??
+        whalesJson.summary?.netflowUsd24h ??
+        0
+    );
+
+    const liquidationsClusterUsd = Number(
+      liqJson.liquidationsClusterUsd ??
+        liqJson.totalLiqUsd ??
+        liqJson.clusters?.[0]?.notionalUsd ??
+        0
+    );
+
+    const aiConfidence = Number(
+      priceJson.aiConfidence ??
+        priceJson.ai_confidence ??
+        fundingJson.aiConfidence ??
+        0
+    );
+
+    return {
+      asset,
+      price,
+      priceChange24h,
+      whaleNetflowUsd24h,
+      fundingApr,
+      liquidationsClusterUsd,
+      aiConfidence,
+    };
+  } catch (err) {
+    console.error("[Primus AI] Failed to fetch live indicators:", err);
+    return NOOP_SNAPSHOT;
+  }
+}
+
+/**
+ * Public helper used by UI + reports to get live narratives.
+ */
+export async function getLiveNarratives(): Promise<Narrative[]> {
+  const snap = await getLiveIndicatorSnapshot();
+  return buildNarrativesFromSnapshot(snap);
+}
