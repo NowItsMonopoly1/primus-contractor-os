@@ -36,8 +36,15 @@ const revenueData = [
 
 // --- COMPONENTS ---
 
-const Panel = ({ title, children, className = '', accent = 'neutral' }: any) => {
-  const borders = {
+type PanelProps = {
+  title: string;
+  children: React.ReactNode;
+  className?: string;
+  accent?: 'neutral' | 'red' | 'cyan';
+};
+
+const Panel = ({ title, children, className = '', accent = 'neutral' }: PanelProps) => {
+  const borders: Record<'neutral' | 'red' | 'cyan', string> = {
     neutral: 'border-[var(--pro-border)]',
     red: 'border-[rgba(255,51,102,0.4)] shadow-[0_0_20px_-10px_rgba(255,51,102,0.3)]',
     cyan: 'border-[rgba(0,212,255,0.4)] shadow-[0_0_20px_-10px_rgba(0,212,255,0.2)]'
