@@ -1,169 +1,162 @@
 'use client';
 
+import { ArrowRight, Activity, TrendingUp, Layers, Zap } from 'lucide-react';
 import Link from 'next/link';
-import { ArrowRight, BarChart3, ShieldCheck, Zap, TrendingDown } from 'lucide-react';
-import MarketTable from '@/src/components/landing/MarketTable';
-
-// --- SUB-COMPONENTS ---
-
-// 1. The Scrolling Ticker
-const Ticker = () => {
-  const items = [
-    { s: 'SOL', p: '185.42', c: '+4.2%' },
-    { s: 'BTC', p: '94,210', c: '+1.1%' },
-    { s: 'ETH', p: '3,410', c: '-0.4%' },
-    { s: 'JUP', p: '1.12', c: '+12%' },
-    { s: 'BONK', p: '0.000041', c: '-5%' },
-    { s: 'PYTH', p: '0.42', c: '+2%' },
-    { s: 'WIF', p: '3.10', c: '+8%' },
-  ];
-
-  return (
-    <div className="w-full bg-[#0B0E11] border-b border-[#2D333B] overflow-hidden h-8 flex items-center">
-      <div className="animate-ticker flex whitespace-nowrap gap-8">
-        {[...items, ...items, ...items].map((item, i) => (
-          <div key={i} className="flex gap-2 font-mono text-xs items-center">
-            <span className="text-[#8B949E] font-bold">{item.s}</span>
-            <span className="text-white">{item.p}</span>
-            <span className={item.c.includes('+') ? 'text-[#00E396]' : 'text-[#FF4560]'}>{item.c}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-};
-
-// --- MAIN PAGE ---
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[var(--bg-dark)] flex flex-col font-sans">
+    <div className="min-h-screen relative overflow-hidden selection:bg-cyan-500/30 selection:text-cyan-200 bg-[#020408]">
 
-      {/* 1. TOP TICKER */}
-      <Ticker />
+      {/* GLOBAL PREMIUM FX */}
+      <div className="noise-bg" />
+      <div className="ambient-light" />
 
-      {/* 2. NAVBAR */}
-      <nav className="border-b border-[#2D333B] bg-[#0D1117]/80 backdrop-blur-md sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-6 h-6 bg-[var(--brand-primus)] rounded-sm"></div>
-            <span className="font-bold text-lg tracking-tight text-white">PRIMUS<span className="text-[var(--text-muted)]">INSIGHTS</span></span>
-          </div>
-          <div className="hidden md:flex gap-6 text-sm font-medium text-[var(--text-muted)]">
-            <Link href="/research" className="hover:text-white transition">Research</Link>
-            <Link href="/pricing" className="hover:text-white transition">Pricing</Link>
-            <Link href="/dashboards" className="hover:text-white transition">Dashboards</Link>
-          </div>
-          <div className="flex gap-3">
-             <Link href="/entities" className="px-4 py-2 text-sm text-white font-medium hover:text-[var(--brand-primus)]">Entities</Link>
-             <Link href="/pro" className="px-4 py-2 bg-[var(--brand-primus)] text-black text-sm font-bold rounded-sm hover:bg-[#4CE4FF] transition">
-               LAUNCH APP
-             </Link>
-          </div>
+      {/* NAVBAR */}
+      <nav className="relative z-20 flex items-center justify-between px-6 py-6 max-w-7xl mx-auto">
+        <div className="flex items-center gap-2">
+          <div className="w-6 h-6 bg-gradient-to-tr from-cyan-500 to-blue-600 rounded-sm" />
+          <span className="font-medium text-lg tracking-tight text-white">PRIMUS</span>
+        </div>
+        <div className="flex gap-4">
+          <Link href="/research" className="text-sm text-slate-400 hover:text-white transition-colors font-medium">
+            Research
+          </Link>
+          <Link href="/pricing" className="text-sm text-slate-400 hover:text-white transition-colors font-medium">
+            Pricing
+          </Link>
+          <Link href="/pro" className="group relative px-6 py-2 bg-white text-black text-sm font-bold rounded-sm overflow-hidden hover-lift">
+            <div className="relative z-10 flex items-center gap-2">
+              LAUNCH TERMINAL <ArrowRight size={14} strokeWidth={1.5} className="group-hover:translate-x-1 transition-transform" />
+            </div>
+          </Link>
         </div>
       </nav>
 
-      {/* 3. HERO SECTION */}
-      <main className="flex-1 relative">
-        {/* Financial Grid Background */}
-        <div className="absolute inset-0 financial-grid pointer-events-none opacity-40"></div>
+      {/* HERO CONTENT */}
+      <main className="relative z-10 pt-20 px-4 text-center">
 
-        <div className="max-w-7xl mx-auto px-4 pt-16 pb-24 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        {/* 1. LIVE STATUS BADGE */}
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-cyan-500/20 bg-cyan-900/10 text-cyan-400 text-xs font-mono mb-8 backdrop-blur-md">
+          <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse-subtle" />
+          SYSTEM LIVE: SOLANA BLOCK 239,102,441
+        </div>
 
-            {/* Left Column: Value Prop */}
-            <div className="space-y-8">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--border-dim)] bg-[#161B22] text-xs font-mono text-[var(--text-muted)]">
-                <span className="w-2 h-2 rounded-full bg-[var(--brand-primus)]"></span>
-                V2.4 LIVE: SOLANA WHALE TRACKING ENABLED
-              </div>
+        {/* 2. HEADLINE (Elegant, Medium Weight) */}
+        <h1 className="text-5xl md:text-7xl font-medium tracking-tight text-white mb-6 leading-[1.1]">
+          See the market <br/>
+          <span className="text-transparent bg-clip-text bg-gradient-to-b from-white to-white/40">
+            before it moves.
+          </span>
+        </h1>
 
-              <h1 className="text-5xl md:text-6xl font-bold tracking-tight text-white leading-[1.1]">
-                The Financial <br />
-                Terminal for <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--brand-primus)] to-blue-600">
-                  Solana Alpha
-                </span>
-              </h1>
+        <p className="text-lg text-slate-400 max-w-2xl mx-auto mb-12 leading-relaxed font-normal">
+          The first institutional-grade terminal for Solana. <br/>
+          Whale synthesis, liquidation heatmaps, and P&L attribution in real-time.
+        </p>
 
-              <p className="text-lg text-[var(--text-muted)] max-w-lg leading-relaxed">
-                Aggregated P&L, liquidation heatmaps, and whale intelligence in one institutional-grade interface.
-                Stop using 5 different tools to track one ecosystem.
-              </p>
+        {/* 3. THE VISUAL - PREMIUM DASHBOARD MOCKUP */}
+        <div className="max-w-6xl mx-auto relative group mb-20">
 
-              <div className="flex flex-wrap gap-4">
-                <Link href="/pro" className="px-8 py-3.5 bg-white text-black font-bold rounded-sm hover:bg-gray-100 transition flex items-center gap-2">
-                  START FREE TRIAL <ArrowRight size={16} />
-                </Link>
-                <Link href="/research" className="px-8 py-3.5 border border-[var(--border-dim)] bg-[#161B22] text-white font-medium rounded-sm hover:border-[var(--brand-primus)] transition">
-                  VIEW LIVE DEMO
-                </Link>
-              </div>
+          {/* Glow behind the dashboard */}
+          <div className="absolute -inset-1 bg-gradient-to-r from-cyan-500/20 to-blue-600/20 rounded-xl blur-2xl opacity-20 group-hover:opacity-40 transition-opacity duration-1000" />
 
-              <div className="flex items-center gap-6 pt-4 text-xs text-[var(--text-muted)] font-mono">
-                <div className="flex items-center gap-2">
-                  <ShieldCheck size={14} className="text-green-500" /> SOC2 COMPLIANT
-                </div>
-                <div className="flex items-center gap-2">
-                  <Zap size={14} className="text-yellow-500" /> &lt; 50MS LATENCY
-                </div>
-                <div className="flex items-center gap-2">
-                  <BarChart3 size={14} className="text-[var(--brand-primus)]" /> INSTITUTIONAL DATA
-                </div>
-              </div>
-            </div>
+          {/* The Dashboard Mockup */}
+          <div className="glass-card hover-lift rounded-xl p-1 md:p-2">
+             <div className="bg-[#0B101B] rounded-lg overflow-hidden border border-white/5">
 
-            {/* Right Column: The "Token Terminal" Style Table (The Hook) */}
-            <div className="relative">
-               {/* Glow Effect behind table */}
-               <div className="absolute inset-0 bg-[var(--brand-primus)] blur-[100px] opacity-10 pointer-events-none"></div>
-
-               <MarketTable />
-
-               {/* Floating "Alpha" Card */}
-               <div className="absolute -bottom-6 -right-6 bg-[#161B22] border border-[var(--border-dim)] p-4 rounded shadow-xl hidden md:block animate-pulse">
-                 <div className="flex items-center gap-3 mb-2">
-                   <div className="bg-red-500/10 p-1.5 rounded text-red-500">
-                     <TrendingDown size={16} />
+                {/* Mockup Header */}
+                <div className="h-10 border-b border-white/5 bg-[#0F1522] flex items-center px-4 gap-4">
+                   <div className="flex gap-1.5">
+                      <div className="w-2.5 h-2.5 rounded-full bg-red-500/20 border border-red-500/50" />
+                      <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/20 border border-yellow-500/50" />
+                      <div className="w-2.5 h-2.5 rounded-full bg-green-500/20 border border-green-500/50" />
                    </div>
-                   <div>
-                     <div className="text-[10px] text-[var(--text-muted)] uppercase font-bold">Risk Alert</div>
-                     <div className="text-xs text-white font-bold">High Liq Cascade</div>
-                   </div>
-                 </div>
-                 <div className="text-xs font-mono text-[var(--text-muted)]">
-                   $211M Shorts at $172.50
-                 </div>
-               </div>
-            </div>
+                   <div className="h-5 w-64 bg-white/5 rounded-sm" />
+                </div>
 
+                {/* Mockup Grid */}
+                <div className="grid grid-cols-12 gap-px bg-white/5 p-px h-[400px] md:h-[600px]">
+
+                   {/* Left Sidebar */}
+                   <div className="col-span-2 bg-[#0B101B] p-4 hidden md:block">
+                      <div className="space-y-4">
+                         {[1,2,3,4].map(i => (
+                            <div key={i} className="h-8 w-full bg-white/5 rounded-sm animate-pulse-subtle" style={{animationDelay: `${i * 0.1}s`}} />
+                         ))}
+                      </div>
+                   </div>
+
+                   {/* Main Chart Area */}
+                   <div className="col-span-12 md:col-span-7 bg-[#0B101B] p-6 relative overflow-hidden">
+                      {/* Grid Lines */}
+                      <div className="absolute inset-0" style={{
+                        backgroundImage: 'linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)',
+                        backgroundSize: '40px 40px'
+                      }} />
+
+                      <div className="relative z-10">
+                         <div className="text-label mb-2">SOL/USD PERPETUAL</div>
+                         <div className="text-4xl font-mono-tight text-white mb-4">
+                           $185.42 <span className="text-lg text-emerald-400">+4.2%</span>
+                         </div>
+
+                         {/* CSS Chart Visualization */}
+                         <div className="w-full h-64 flex items-end gap-1">
+                            {[40, 60, 45, 70, 65, 85, 80, 95, 100, 90, 110, 105, 120].map((h, i) => (
+                               <div
+                                 key={i}
+                                 style={{ height: `${h}%` }}
+                                 className="flex-1 bg-gradient-to-t from-cyan-500/20 to-cyan-500/80 rounded-t-sm hover:from-cyan-500/30 hover:to-cyan-500/90 transition-all"
+                               />
+                            ))}
+                         </div>
+                      </div>
+                   </div>
+
+                   {/* Right Data Column */}
+                   <div className="col-span-12 md:col-span-3 bg-[#0B101B] p-4">
+                      <div className="text-label mb-4">LIVE ORDER FLOW</div>
+                      <div className="space-y-2">
+                         {[1,2,3,4,5,6,7].map(i => (
+                            <div key={i} className="flex justify-between text-xs font-mono-tight">
+                               <span className="text-white">82.44</span>
+                               <span className={i % 2 === 0 ? "text-emerald-400" : "text-red-400"}>{i * 124}0</span>
+                            </div>
+                         ))}
+                      </div>
+                   </div>
+
+                </div>
+             </div>
           </div>
         </div>
+
+        {/* 4. TRUST METRICS */}
+        <div className="max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center mb-20">
+          <div>
+            <div className="text-3xl font-mono-tight text-white mb-1">$42B+</div>
+            <div className="text-label">VOLUME TRACKED</div>
+          </div>
+          <div>
+            <div className="text-3xl font-mono-tight text-white mb-1">1.2M+</div>
+            <div className="text-label">LABELED ENTITIES</div>
+          </div>
+          <div>
+            <div className="text-3xl font-mono-tight text-white mb-1">&lt;50ms</div>
+            <div className="text-label">DATA LATENCY</div>
+          </div>
+          <div>
+            <div className="text-3xl font-mono-tight text-white mb-1">487</div>
+            <div className="text-label">PRO TRADERS</div>
+          </div>
+        </div>
+
       </main>
 
-      {/* 4. SOCIAL PROOF / METRICS */}
-      <section className="border-t border-[var(--border-dim)] bg-[#0B0E11]">
-        <div className="max-w-7xl mx-auto px-4 py-12">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            <div>
-              <div className="text-3xl font-bold text-white font-mono mb-1">$42B+</div>
-              <div className="text-xs text-[var(--text-muted)] uppercase tracking-widest">Volume Tracked</div>
-            </div>
-            <div>
-              <div className="text-3xl font-bold text-white font-mono mb-1">1.2M+</div>
-              <div className="text-xs text-[var(--text-muted)] uppercase tracking-widest">Labeled Entities</div>
-            </div>
-             <div>
-              <div className="text-3xl font-bold text-white font-mono mb-1">50ms</div>
-              <div className="text-xs text-[var(--text-muted)] uppercase tracking-widest">Data Latency</div>
-            </div>
-             <div>
-              <div className="text-3xl font-bold text-white font-mono mb-1">487</div>
-              <div className="text-xs text-[var(--text-muted)] uppercase tracking-widest">Pro Traders</div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* FOOTER */}
+      <footer className="relative z-10 border-t border-white/5 py-8 text-center text-slate-500 text-sm">
+        <p>&copy; 2025 Primus Systems LLC. Not financial advice.</p>
+      </footer>
     </div>
   );
 }

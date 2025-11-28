@@ -1,150 +1,95 @@
-# PRIMUS INSIGHTS: MASTER ARCHITECTURE & CONTEXT
-**Project Goal:** Institutional Solana Intelligence Platform (Token Terminal financial rigor + Arkham entity visualization).
-**Tech Stack:** Next.js 15 (App Router), Tailwind CSS, Framer Motion, Recharts, Lucide React.
-**Current State:** Implementing "Bloomberg/Terminal" aesthetic. Removing all "Neon/Sci-Fi" elements.
+# PRIMUS INSIGHTS: MASTER VISUAL ARCHITECTURE
+**Objective:** Create a Tier-1 Institutional Financial Terminal (Competitors: Arkham, Nansen, Token Terminal).
+**Design Philosophy:** "Liquid Intelligence." Dark, deep, data-dense, with fluid interactions. No "Sci-Fi" cheese. Pure financial elegance.
 
 ---
 
-## 1. DESIGN SYSTEM (Source of Truth)
-**Do not deviate from these values.**
+## 1. THE "TIER 1" DESIGN SYSTEM
 
-### A. Color Palette (CSS Variables)
+### A. Color Palette (Sophisticated Dark)
+Instead of flat blacks, we use "Void Blues" and "Gunmetal Greys" for richness.
+
 - **Backgrounds:**
-  - `--bg-dark: #0B0E11` (Deepest Void - Main BG)
-  - `--bg-panel: #151A21` (Panel BG - Cards/Nav)
-  - `--bg-terminal: #0D1117` (Terminal Black - Tables)
-- **Borders:**
-  - `--border-dim: #2D333B` (Subtle divider)
-  - `--border-card: #30363D` (Card border)
-- **Typography:**
-  - `--text-main: #E6EDF3` (Primary - High Contrast)
-  - `--text-muted: #8B949E` (Secondary - Labels/Metadata)
-- **Financial Indicators:**
-  - `--trade-up: #00E396` (Positive/Up - Finance Green)
-  - `--trade-down: #FF4560` (Negative/Down - Finance Red)
-  - `--brand-primus: #00D4FF` (Primus Brand/Alpha - Cyan)
-  - `--brand-sol: #9945FF` (Solana Brand - Purple)
+  - `#020408`: Deepest void (Main Page).
+  - `#0B101B`: Secondary void (Cards/Panels).
+  - `bg-gradient-to-b from-[#161B26] to-[#0B101B]`: Interactive surfaces.
+- **Borders (The Secret Sauce):**
+  - We NEVER use solid grey borders.
+  - We use **Gradient Borders**: `border-image: linear-gradient(to bottom, rgba(255,255,255,0.1), rgba(255,255,255,0.02))`
+- **Accents (Neon but Controlled):**
+  - **Signal Cyan:** `#00F0FF` (Used for "Alpha" / active states).
+  - **Risk Red:** `#FF2E50` (Used for "Liquidations" / danger).
+  - **Profit Green:** `#00E396` (Used for P&L).
+  - **Text Muted:** `#64748B` (Slate-500).
 
-### B. Typography
-- **Primary Font:** `Inter` (UI elements, headers, nav).
-- **Data Font:** `JetBrains Mono` (ALL numbers, tickers, tables, prices).
-- **Sizing:** Dense. 12px for table data, 14px for body, 24px for headers.
+### B. Typography (JetBrains + Inter)
+- **Numbers:** `font-mono` (JetBrains Mono). Tracking `-0.02em`. tabular-nums.
+- **Headers:** `font-sans` (Inter). Weight `500` (Medium) - never `700` (Bold) unless critical. High-end tools use lighter weights.
+- **Labels:** Uppercase, tracking `widest`, text size `10px`, color `#64748B`.
 
-### C. Visual FX
-- **No Images:** No abstract backgrounds.
-- **Financial Grid:** Subtle CSS grid pattern only.
-- **Glass:** `backdrop-blur-md` with `bg-[#0D1117]/80` for Nav and Overlays.
+### C. Visual Effects (The Makeover)
+1. **Noise Texture:** A subtle film grain overlay on the background (opacity 2%) to remove the "flat digital" look.
+2. **Mesh Gradients:** Backgrounds have very subtle, slow-moving radial blobs of deep blue/cyan to create "atmosphere."
+3. **Glassmorphism:** `backdrop-filter: blur(12px)` + `bg-black/40` + `border-white/5`.
 
 ---
 
-## 2. FILE STRUCTURE & CRITICAL FILES
+## 2. COMPONENT SPECS (Strict Rules)
 
-### A. `src/app/layout.tsx` (Root Shell)
-Must include:
-- `Inter` and `JetBrains_Mono` imports from `next/font/google`.
-- Import `../styles/globals.css`.
-- `metadata` for SEO.
+### Component: `GlassCard`
+- **Structure:** `div` with `relative overflow-hidden rounded-xl border border-white/5 bg-[#0B101B]/50 backdrop-blur-sm`.
+- **Inner Glow:** An absolute pseudo-element with a radial gradient at the top center `from-white/5 to-transparent` to simulate overhead lighting.
 
-### B. `src/styles/globals.css` (The Reset)
-Must contain exactly:
-```css
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+### Component: `MarketTable` (The centerpiece)
+- **Rows:** `h-14` (56px).
+- **Hover:** `group-hover:bg-white/[0.02]`.
+- **Sparklines:** `recharts` AreaChart.
+  - **Gradient:** Fill with vertical gradient opacity 0.4 -> 0.
+  - **Stroke:** 1.5px width.
+- **Tickers:** Logo (Left) + Ticker (Grey) + Name (White).
 
-:root {
-  --bg-dark: #0B0E11;
-  --bg-panel: #151A21;
-  --bg-terminal: #0D1117;
-  --border-dim: #2D333B;
-  --border-card: #30363D;
-  --text-main: #E6EDF3;
-  --text-muted: #8B949E;
-  --trade-up: #00E396;
-  --trade-down: #FF4560;
-  --brand-primus: #00D4FF;
-  --brand-sol: #9945FF;
-}
-
-body {
-  background-color: var(--bg-dark);
-  color: var(--text-main);
-  font-family: var(--font-inter), sans-serif;
-  overflow-x: hidden;
-}
-
-/* The Financial Grid Pattern */
-.financial-grid {
-  background-size: 40px 40px;
-  background-image:
-    linear-gradient(to right, rgba(48, 54, 61, 0.15) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(48, 54, 61, 0.15) 1px, transparent 1px);
-  -webkit-mask-image: radial-gradient(circle at center, black 60%, transparent 100%);
-  mask-image: radial-gradient(circle at center, black 60%, transparent 100%);
-}
-
-/* Force Monospace for Numbers */
-.font-numeric {
-  font-family: var(--font-jetbrains), monospace;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
-}
-```
-
-### C. `tailwind.config.ts`
-Ensure colors extend matches the palette above exactly.
+### Component: `MetricBadge`
+- **Style:** Pill shape. `bg-cyan-500/10 text-cyan-400 border border-cyan-500/20`.
+- **Animation:** `animate-pulse-slow` on the border.
 
 ---
 
-## 3. CORE COMPONENTS (Specs)
+## 3. PAGE LAYOUTS
 
-### Component: MarketTicker (Top Bar)
-- **Location:** Top of page, fixed.
-- **Content:** Infinite scroll of SOL, BTC, JUP, PYTH.
-- **Style:** 32px height, border-bottom, mono font.
+### Landing Page (`/`)
+- **Hero:** NO IMAGES.
+- **Visual:** A massive, full-width `MarketTable` that fades out at the bottom. The "Data" is the hero.
+- **Headline:** Centered. "The Terminal for Solana."
+- **Background:** `div.noise-overlay` + `div.mesh-gradient`.
 
-### Component: MarketTable (The Hero Feature)
-- **Goal:** Mimic Token Terminal's "Daily Active Users / Revenue" table.
-- **Columns:** Asset (Logo+Name), Price, 24h Change, TVL, 24h Revenue, Sparkline (Recharts).
-- **Interactivity:** Hover rows `bg-white/5`.
-
-### Component: TerminalChart (Pro Feature)
-- **Library:** Recharts (AreaChart).
-- **Style:** Minimal axes (hide grid lines), Tooltip custom styled (dark bg, mono font).
-- **Gradient:** Fill with `url(#colorGradient)` opacity 0.2 to 0.
+### Pro Dashboard (`/pro`)
+- **Grid:** 12-column Bento Grid. Gap-4.
+- **Density:** High. Font size 12px for data.
+- **Headers:** Minimal. No big "Dashboard" titles. Just the data.
 
 ---
 
-## 4. PAGE ARCHITECTURE
-
-### Route: `/` (Landing)
-- **Ticker:** Top bar.
-- **Nav:** Logo (Left), Links (Center), "Launch Terminal" Button (Right).
-- **Hero:** Text Left ("The Financial Terminal for Solana"), MarketTable Right (Immediate Value).
-- **Metrics Strip:** Total Volume, Entities Labeled, Latency.
-
-### Route: `/pro` (The App)
-- **Layout:** Bento Grid (Grid CSS).
-- **Panels:**
-  - ProtocolRevenue (Table)
-  - TvlChart (Graph)
-  - AiSignals (List with Confidence Score)
-  - LiquidationHeatmap (Risk visualization)
-  - WhaleFlows (Live transactions table)
-- **Paywall:** ProGate component with glassmorphic backdrop, blur-[2px] on terminal content when `isProMember = false`.
+## 4. CRITICAL IMPLEMENTATION DETAILS
+- **Tailwind Config:** Must extend `backgroundImage` for the noise and mesh patterns.
+- **Recharts:** Must use `<defs><linearGradient>` for chart fills. Solid fills look cheap.
+- **Icons:** `lucide-react` stroke width `1.5px`. 2px is too clumsy.
+- **Font Weights:** Inter 400 (regular) and 500 (medium) only. Never use 700 (bold) except for critical CTAs.
+- **Spacing:** Tight. Use `gap-4` for grids, `py-2` for table rows, `px-4` for panels.
 
 ---
 
 ## 5. EXECUTION RULES FOR CLAUDE
 
-1. **Always use `lucide-react` for icons.**
-2. **Always use `recharts` for data viz.**
+1. **Always use `lucide-react` for icons with `strokeWidth={1.5}`.**
+2. **Always use `recharts` for data viz with gradient fills.**
 3. **Never use `<img>` placeholders; build the UI with CSS/Divs.**
 4. **Always verify `globals.css` is imported in `layout.tsx`.**
 5. **Strictly adhere to the color palette. No random blues or purples.**
-6. **All numbers must use JetBrains Mono font (`font-numeric` class).**
-7. **All financial data must use trading colors: green (#00E396) for up, red (#FF4560) for down.**
+6. **All numbers must use JetBrains Mono font with `tabular-nums`.**
+7. **All financial data must use trading colors: green (#00E396) for up, red (#FF2E50) for down.**
 8. **Never commit to localhost - always push to Vercel production.**
+9. **Add noise texture overlay to all pages for film grain effect.**
+10. **Use glassmorphic cards with `backdrop-blur` for all panels.**
 
 ---
 
@@ -156,15 +101,19 @@ Ensure colors extend matches the palette above exactly.
 - ✅ MarketTable component with sparkline charts
 - ✅ Financial grid background
 - ✅ Scrolling ticker with live prices
-- ✅ Bloomberg/Terminal color scheme
+- ✅ Tailwind CSS properly installed and configured
 - ✅ Font system (Inter + JetBrains Mono)
 
-### Known Issues:
-- Landing page styling may not be fully consistent with terminal
-- Need to verify Tailwind is scanning all component directories
+### Upgrade in Progress:
+- 🔄 High-fidelity "Tier 1" visual treatment
+- 🔄 Noise texture overlays
+- 🔄 Ambient lighting gradients
+- 🔄 Premium glassmorphic card styles
+- 🔄 Typography refinement (lighter weights, tighter tracking)
 
 ### Next Steps:
+- Connect to live Solana data APIs
 - Implement Stripe checkout integration
 - Create /pricing page
 - Add real authentication for Pro tier
-- Connect to live Solana data APIs
+- Make tables sortable and interactive

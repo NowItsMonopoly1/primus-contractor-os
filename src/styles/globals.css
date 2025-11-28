@@ -3,6 +3,8 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ========== TIER 1 FINTECH UI/UX SYSTEM ========== */
+
 /* Import fonts */
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
@@ -26,18 +28,33 @@
    ============================================ */
 
 :root {
-  /* Bloomberg/Terminal Palette - PRIMARY */
-  --bg-dark: #0B0E11;       /* Deepest Black/Blue */
-  --bg-panel: #151A21;      /* Panel Background */
-  --border-dim: #2D333B;    /* Subtle Border */
-  --text-main: #E6EDF3;     /* Primary Text */
-  --text-muted: #8B949E;    /* Secondary Text */
+  /* TIER 1 FINTECH PALETTE - Sophisticated Dark */
+  --bg-deep: #020408;       /* Deepest Void */
+  --bg-void: #0B101B;       /* Secondary Void */
+  --bg-card: #161B26;       /* Card/Panel Surface */
 
-  /* Trading Colors */
-  --trade-up: #00E396;      /* Finance Green */
-  --trade-down: #FF4560;    /* Finance Red */
-  --brand-sol: #9945FF;     /* Solana Purple (Accents only) */
-  --brand-primus: #00D4FF;  /* Primus Cyan */
+  /* Borders - Gradient Ready */
+  --border-subtle: rgba(255, 255, 255, 0.05);
+  --border-highlight: rgba(255, 255, 255, 0.1);
+
+  /* Typography */
+  --text-main: #E6EDF3;     /* High Contrast */
+  --text-secondary: #C9D1D9; /* Medium Contrast */
+  --text-muted: #64748B;    /* Slate-500 */
+
+  /* Financial Signals - Controlled Neon */
+  --signal-cyan: #00F0FF;   /* Alpha/Active */
+  --risk-red: #FF2E50;      /* Liquidations/Danger */
+  --profit-green: #00E396;  /* P&L Positive */
+
+  /* Legacy Support */
+  --bg-dark: #0B0E11;
+  --bg-panel: #151A21;
+  --border-dim: #2D333B;
+  --trade-up: #00E396;
+  --trade-down: #FF4560;
+  --brand-sol: #9945FF;
+  --brand-primus: #00D4FF;
 
   /* Core Background Palette */
   --pq-bg: #05060b;
@@ -323,4 +340,116 @@ button {
 .font-mono-numbers {
   font-family: var(--font-jetbrains), monospace;
   font-variant-numeric: tabular-nums;
+}
+
+/* ========== TIER 1 PREMIUM VISUAL EFFECTS ========== */
+
+/* 1. FILM GRAIN NOISE TEXTURE (Removes flat digital look) */
+.noise-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* 2. AMBIENT ATMOSPHERIC LIGHTING */
+.ambient-light {
+  position: absolute;
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, rgba(0, 240, 255, 0.05) 0%, rgba(0,0,0,0) 70%);
+  top: -200px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 3. PREMIUM GLASSMORPHIC CARD SYSTEM */
+.glass-card {
+  position: relative;
+  background: rgba(11, 16, 27, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow:
+    0 0 0 1px rgba(0,0,0,1),
+    0 4px 20px rgba(0,0,0,0.5),
+    inset 0 1px 0 rgba(255,255,255,0.05);
+}
+
+/* Inner highlight for 3D depth */
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  pointer-events: none;
+}
+
+/* 4. REFINED TYPOGRAPHY */
+.font-mono-tight {
+  font-family: var(--font-jetbrains), monospace;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.text-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* 5. SOPHISTICATED HOVER STATES */
+.hover-lift {
+  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+
+.hover-lift:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 0 0 1px rgba(0,0,0,1),
+    0 8px 30px rgba(0,0,0,0.6),
+    inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+/* 6. GRADIENT BORDERS (The Secret Sauce) */
+.border-gradient {
+  position: relative;
+  border: none;
+}
+
+.border-gradient::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.1), rgba(255,255,255,0.02));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* 7. SUBTLE PULSE ANIMATION FOR LIVE DATA */
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 3s ease-in-out infinite;
 }
