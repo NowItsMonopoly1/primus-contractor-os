@@ -482,3 +482,90 @@ tr:hover td {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--red-30);
 }
+
+/* ============================================
+   PRIMUSQUANT NEON THEME - TOKEN TERMINAL STYLE
+   ============================================ */
+
+/* PrimusQuant core palette – extracted from brand image */
+:root {
+  --primus-bg: #05060b;
+  --primus-bg-elevated: #0b0d16;
+  --primus-bg-soft: #101324;
+  --primus-pink: #ff2f7d;
+  --primus-pink-soft: #ff2f7d33;
+  --primus-cyan: #33d6ff;
+  --primus-red: #ff3355;
+  --primus-grid: #25263a;
+  --primus-border-subtle: #1b1e2d;
+  --primus-border-strong: #ff2f7d66;
+  --primus-text-main: #f7f7ff;
+  --primus-text-muted: #9a9db8;
+  --primus-text-soft: #6b6e88;
+  --primus-glow-soft: 0 0 24px rgba(255, 47, 125, 0.25);
+}
+
+/* Global body enhancement */
+body.primus-theme {
+  background: radial-gradient(
+      circle at top,
+      rgba(255, 47, 125, 0.13),
+      transparent 55%
+    ),
+    radial-gradient(circle at bottom right, #061021, #05060b 60%);
+}
+
+/* Utility classes for Primus look */
+.primus-bg {
+  background-color: var(--primus-bg);
+}
+
+.primus-panel {
+  background: linear-gradient(145deg, var(--primus-bg-elevated), #060713);
+  border-radius: 16px;
+  border: 1px solid var(--primus-border-subtle);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.65);
+}
+
+.primus-panel-outline {
+  border-color: var(--primus-border-strong);
+}
+
+.primus-glow {
+  box-shadow: var(--primus-glow-soft);
+}
+
+.primus-grid-bg {
+  background-image: linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 1px
+    );
+  background-size: 38px 38px;
+}
+
+.text-primus-pink {
+  color: var(--primus-pink);
+}
+
+.text-primus-cyan {
+  color: var(--primus-cyan);
+}
+
+.text-primus-muted {
+  color: var(--primus-text-muted);
+}
+
+.badge-soft {
+  border-radius: 999px;
+  border: 1px solid var(--primus-border-subtle);
+  padding: 2px 8px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
