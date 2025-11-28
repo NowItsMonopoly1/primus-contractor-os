@@ -11,6 +11,8 @@ export default function GlobalNav() {
     { label: "Overview", href: "/" },
     { label: "Entities", href: "/entities" },
     { label: "Markets", href: "/markets" },
+    { label: "Compare", href: "/compare" },
+    { label: "Dashboards", href: "/dashboards" },
     { label: "Analytics", href: "/analytics" },
   ];
 

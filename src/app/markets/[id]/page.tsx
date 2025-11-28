@@ -2,6 +2,7 @@
 import { notFound } from "next/navigation";
 import PageShell from "@/src/components/layout/PageShell";
 import MarketTabs from "@/src/components/markets/MarketTabs";
+import MarketCharts from "@/src/components/markets/MarketCharts";
 import { getMarketSnapshot } from "@/src/lib/markets/getMarket";
 
 type Props = {
@@ -138,19 +139,8 @@ export default async function MarketDetailPage({ params }: Props) {
           </div>
         </div>
 
-        {/* Liquidation Heatmap Placeholder */}
-        {market.liquidations24h && (
-          <div className="primus-panel p-6">
-            <h3 className="text-sm font-bold text-[--primus-text-main] uppercase tracking-wide mb-4">
-              Liquidation Heatmap
-            </h3>
-            <div className="h-48 flex items-center justify-center border border-[--primus-border-subtle] rounded bg-[--primus-bg-soft]">
-              <p className="text-xs text-[--primus-text-soft]">
-                Chart component placeholder • ${(market.liquidations24h / 1000000).toFixed(1)}M liquidated in 24h
-              </p>
-            </div>
-          </div>
-        )}
+        {/* Market Charts */}
+        <MarketCharts symbol={id} showLiquidations={!!market.liquidations24h} />
       </div>
     </PageShell>
   );

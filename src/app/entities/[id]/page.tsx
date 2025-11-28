@@ -2,6 +2,7 @@
 import { notFound } from "next/navigation";
 import PageShell from "@/src/components/layout/PageShell";
 import EntityTabs from "@/src/components/entities/EntityTabs";
+import EntityCharts from "@/src/components/entities/EntityCharts";
 import { getEntityProfile } from "@/src/lib/entities/getEntity";
 import { buildFingerprint } from "@/src/lib/entities/fingerprint";
 import { computeSmartMoneyScore, getScoreTier } from "@/src/lib/entities/score";
@@ -132,6 +133,7 @@ export default async function EntityDetailPage({ params }: Props) {
               />
             </div>
           </div>
+{/* Entity Charts */}        <EntityCharts entityId={id} />
         </div>
       </div>
     </PageShell>
