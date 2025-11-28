@@ -11,6 +11,7 @@ import {
   Zap
 } from 'lucide-react';
 import { AreaChart, Area, ResponsiveContainer, YAxis, XAxis, Tooltip } from 'recharts';
+import ProGate from '@/src/components/pro/ProGate';
 
 export const dynamic = 'force-dynamic';
 
@@ -66,8 +67,12 @@ const Panel = ({ title, children, className = '', accent = 'neutral' }: any) => 
 // --- MAIN PAGE ---
 
 export default function ProPage() {
+  const isProMember = false; // Simulate non-pro user for paywall demo
+
   return (
-    <div className="min-h-screen bg-[var(--pro-bg)] text-sm text-[var(--pro-text)] p-2 md:p-4">
+    <div className="relative min-h-screen bg-[var(--pro-bg)] text-sm text-[var(--pro-text)] p-2 md:p-4 overflow-hidden">
+      {!isProMember && <ProGate />}
+      <div className={!isProMember ? "blur-[2px] pointer-events-none select-none" : ""}>
 
       {/* HEADER: Terminal Status Bar */}
       <header className="flex flex-col md:flex-row justify-between items-start md:items-end mb-4 gap-4 border-b border-[var(--pro-border)] pb-4">
@@ -248,6 +253,7 @@ export default function ProPage() {
           </div>
         </Panel>
 
+      </div>
       </div>
     </div>
   );
