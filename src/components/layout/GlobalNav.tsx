@@ -7,13 +7,13 @@ import { usePathname } from "next/navigation";
 export default function GlobalNav() {
   const pathname = usePathname();
 
-  const navLinks = [
-    { label: "Overview", href: "/" },
-    { label: "Entities", href: "/entities" },
-    { label: "Markets", href: "/markets" },
-    { label: "Compare", href: "/compare" },
+  const MAIN_LINKS = [
     { label: "Dashboards", href: "/dashboards" },
-    { label: "Analytics", href: "/analytics" },
+    { label: "Markets", href: "/markets" },
+    { label: "Entities", href: "/entities" },
+    { label: "Compare", href: "/compare" },
+    { label: "Reports", href: "/reports" },
+    { label: "API", href: "/settings/api-keys" },
   ];
 
   return (
@@ -30,9 +30,9 @@ export default function GlobalNav() {
           </Link>
 
           {/* Main Nav */}
-          <div className="flex items-center gap-8">
-            {navLinks.map((link) => {
-              const isActive = pathname === link.href;
+          <div className="flex items-center gap-6">
+            {MAIN_LINKS.map((link) => {
+              const isActive = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href));
               return (
                 <Link
                   key={link.href}
@@ -40,7 +40,7 @@ export default function GlobalNav() {
                   className={`text-xs font-medium uppercase tracking-wider transition-colors ${
                     isActive
                       ? "text-[--primus-pink]"
-                      : "text-[--primus-text-soft] hover:text-[--primus-text-main]"
+                      : "text-[--primus-text-muted] hover:text-[--primus-text-main]"
                   }`}
                 >
                   {link.label}
@@ -49,19 +49,19 @@ export default function GlobalNav() {
             })}
           </div>
 
-          {/* CTA */}
-          <div className="flex items-center gap-3">
+          {/* Secondary Actions */}
+          <div className="flex items-center gap-4">
             <Link
-              href="/research"
+              href="/pricing"
               className="text-xs text-[--primus-text-soft] hover:text-[--primus-text-main] transition-colors"
             >
-              Research
+              Pricing
             </Link>
             <Link
-              href="/pro"
-              className="px-4 py-1.5 bg-[--primus-pink] text-white text-xs font-semibold uppercase tracking-wide rounded hover:shadow-[0_0_20px_rgba(255,47,125,0.5)] transition-shadow"
+              href="/settings"
+              className="text-xs text-[--primus-text-soft] hover:text-[--primus-text-main] transition-colors"
             >
-              Go Pro
+              Settings
             </Link>
           </div>
         </div>

@@ -3,88 +3,93 @@ import PageShell from "@/src/components/layout/PageShell";
 
 export default function Home() {
   return (
-    <PageShell showSecondaryGrid={true}>
-      {/* Hero Section */}
-      <section className="relative py-16 md:py-24">
-        <div className="text-center space-y-8">
+    <PageShell showSecondaryGrid={false}>
+      {/* Hero Section - Clean and Focused */}
+      <section className="relative py-20 md:py-32">
+        <div className="max-w-4xl mx-auto text-center space-y-8">
           {/* Main Headline */}
           <h1
-            className="text-5xl md:text-7xl font-extrabold text-[--primus-pink] tracking-tight uppercase"
+            className="text-6xl md:text-8xl font-extrabold text-[--primus-pink] tracking-tight uppercase leading-tight"
             style={{ fontFamily: "Neue Machina, sans-serif" }}
           >
-            PrimusQuant
+            The Solana Quant Intelligence Terminal
           </h1>
 
           {/* Subheadline */}
-          <p className="text-xl md:text-3xl text-[--primus-cyan] font-medium max-w-3xl mx-auto">
-            Institutional Intelligence Terminal for Solana
+          <p className="text-lg md:text-xl text-[--primus-text-main] max-w-2xl mx-auto leading-relaxed">
+            Institutional-grade dashboards for smart money tracking, derivatives risk, and macro regime analysis.
           </p>
 
-          {/* Value Props */}
-          <p className="text-base md:text-lg text-[--primus-text-muted] max-w-2xl mx-auto leading-relaxed">
-            Labeled whale flows • Behavioral fingerprinting • AI alpha signals • 84% confidence
-          </p>
-
-          {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-6">
+          {/* Single CTA */}
+          <div className="pt-8">
             <Link
-              href="/pro"
-              className="px-8 py-3 bg-[--primus-pink] text-white text-sm font-bold uppercase tracking-wider rounded hover:shadow-[0_0_30px_rgba(255,47,125,0.6)] transition-all"
+              href="/dashboards"
+              className="inline-block px-10 py-4 bg-[--primus-pink] text-white text-sm font-bold uppercase tracking-wider rounded hover:shadow-[0_0_40px_rgba(255,47,125,0.7)] transition-all"
             >
-              Access Pro Terminal – $99/mo
-            </Link>
-            <Link
-              href="/research"
-              className="px-8 py-3 border border-[--primus-cyan] text-[--primus-cyan] text-sm font-bold uppercase tracking-wider rounded hover:bg-[--primus-cyan]/10 transition-all"
-            >
-              Try Free Research Terminal
+              View Dashboards
             </Link>
           </div>
 
           {/* Social Proof */}
-          <p className="text-sm text-[--primus-text-soft] pt-8">
-            Used by Jump Trading, Galaxy Digital, and 487 serious allocators this week.
+          <p className="text-xs text-[--primus-text-soft] pt-4">
+            Trusted by Jump Trading, Galaxy Digital, and 487 institutional allocators.
           </p>
         </div>
       </section>
 
-      {/* Feature Grid */}
-      <section className="grid md:grid-cols-3 gap-4 mt-12">
+      {/* Quick Access Cards */}
+      <section className="max-w-5xl mx-auto grid md:grid-cols-3 gap-6 py-12">
         {[
           {
-            title: "Entity Intelligence",
-            desc: "Track a16z, Jump, Saylor with behavioral fingerprinting",
-            href: "/entities",
+            title: "Smart Money Radar",
+            desc: "Track whale wallets and entity behavior patterns",
+            href: "/dashboards/smart-money",
           },
           {
-            title: "Market Snapshots",
-            desc: "Real-time SOL, BTC, ETH with liquidation cascades",
-            href: "/markets",
+            title: "Derivatives Console",
+            desc: "Monitor funding rates, OI, and liquidation cascades",
+            href: "/dashboards/derivatives",
           },
           {
-            title: "AI Alpha Signals",
-            desc: "84% confidence directional calls backed by on-chain flows",
-            href: "/analytics",
+            title: "Macro Regime",
+            desc: "Solana market structure and AI regime detection",
+            href: "/dashboards/macro",
           },
-        ].map((feature) => (
+        ].map((card) => (
           <Link
-            key={feature.title}
-            href={feature.href}
-            className="primus-panel p-6 hover:border-[--primus-pink] transition-all group"
+            key={card.title}
+            href={card.href}
+            className="primus-panel p-6 hover:border-[--primus-pink] transition-all group text-left"
           >
-            <h3 className="text-lg font-bold text-[--primus-text-main] mb-2 uppercase tracking-wide">
-              {feature.title}
+            <h3 className="text-base font-bold text-[--primus-text-main] mb-2 uppercase tracking-wide group-hover:text-[--primus-pink] transition-colors">
+              {card.title}
             </h3>
-            <p className="text-sm text-[--primus-text-muted] group-hover:text-[--primus-text-main] transition-colors">
-              {feature.desc}
+            <p className="text-sm text-[--primus-text-muted] leading-relaxed">
+              {card.desc}
             </p>
           </Link>
         ))}
       </section>
 
-      {/* Footer */}
-      <footer className="mt-16 pt-8 border-t border-[--primus-border-subtle] text-center text-xs text-[--primus-text-soft]">
-        © {new Date().getFullYear()} Primus Systems LLC • Solana Intelligence for Institutions
+      {/* Minimal Footer */}
+      <footer className="mt-20 pt-8 border-t border-[--primus-border-subtle] text-center">
+        <div className="flex justify-center gap-6 text-xs text-[--primus-text-soft] mb-4">
+          <Link href="/pricing" className="hover:text-[--primus-text-main] transition-colors">
+            Pricing
+          </Link>
+          <Link href="/reports" className="hover:text-[--primus-text-main] transition-colors">
+            Reports
+          </Link>
+          <Link href="/settings/api-keys" className="hover:text-[--primus-text-main] transition-colors">
+            API
+          </Link>
+          <Link href="/status" className="hover:text-[--primus-text-main] transition-colors">
+            Status
+          </Link>
+        </div>
+        <p className="text-xs text-[--primus-text-soft]">
+          © {new Date().getFullYear()} Primus Systems LLC
+        </p>
       </footer>
     </PageShell>
   );
