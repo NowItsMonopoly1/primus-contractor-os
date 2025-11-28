@@ -2,8 +2,46 @@
 
 import { ArrowRight, Activity, TrendingUp, Layers, Zap } from 'lucide-react';
 import Link from 'next/link';
+import { useEffect, useState } from 'react';
+
+interface SolPriceData {
+  price: number;
+  change24h: number;
+  marketCap: number;
+  volume24h: number;
+  lastUpdated: string;
+}
 
 export default function Home() {
+  const [solPrice, setSolPrice] = useState<SolPriceData | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function fetchSolPrice() {
+      try {
+        const response = await fetch('/api/indicators/sol-price');
+        const data = await response.json();
+        setSolPrice(data);
+      } catch (error) {
+        console.error('Error fetching SOL price:', error);
+        // Use fallback data if fetch fails
+        setSolPrice({
+          price: 185.42,
+          change24h: 4.2,
+          marketCap: 0,
+          volume24h: 0,
+          lastUpdated: new Date().toISOString(),
+        });
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchSolPrice();
+    // Refresh price every 60 seconds
+    const interval = setInterval(fetchSolPrice, 60000);
+    return () => clearInterval(interval);
+  }, []);
   return (
     <div className="min-h-screen relative overflow-hidden selection:bg-cyan-500/30 selection:text-cyan-200 bg-[#020408]">
 
@@ -97,7 +135,18 @@ export default function Home() {
                       <div className="relative z-10">
                          <div className="text-label mb-2">SOL/USD PERPETUAL</div>
                          <div className="text-4xl font-mono-tight text-white mb-4">
-                           $185.42 <span className="text-lg text-emerald-400">+4.2%</span>
+                           {loading ? (
+                             <span className="animate-pulse-subtle">$---.--</span>
+                           ) : solPrice ? (
+                             <>
+                               ${solPrice.price.toFixed(2)}{' '}
+                               <span className={`text-lg ${solPrice.change24h >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
+                                 {solPrice.change24h >= 0 ? '+' : ''}{solPrice.change24h.toFixed(2)}%
+                               </span>
+                             </>
+                           ) : (
+                             <span>$185.42 <span className="text-lg text-emerald-400">+4.2%</span></span>
+                           )}
                          </div>
 
                          {/* CSS Chart Visualization */}

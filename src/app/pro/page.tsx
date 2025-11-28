@@ -12,8 +12,17 @@ import {
 } from 'lucide-react';
 import { AreaChart, Area, ResponsiveContainer, YAxis, XAxis, Tooltip } from 'recharts';
 import ProGate from '@/src/components/pro/ProGate';
+import { useEffect, useState } from 'react';
 
 export const dynamic = 'force-dynamic';
+
+interface SolPriceData {
+  price: number;
+  change24h: number;
+  marketCap: number;
+  volume24h: number;
+  lastUpdated: string;
+}
 
 // --- MOCK DATA ---
 const priceData = Array.from({ length: 40 }, (_, i) => ({
@@ -76,6 +85,34 @@ const Panel = ({ title, children, className = '', accent = 'neutral' }: PanelPro
 export default function ProPage() {
   const isProMember = false; // Simulate non-pro user for paywall demo
 
+  const [solPrice, setSolPrice] = useState<SolPriceData | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function fetchSolPrice() {
+      try {
+        const response = await fetch('/api/indicators/sol-price');
+        const data = await response.json();
+        setSolPrice(data);
+      } catch (error) {
+        console.error('Error fetching SOL price:', error);
+        setSolPrice({
+          price: 185.20,
+          change24h: 2.1,
+          marketCap: 0,
+          volume24h: 0,
+          lastUpdated: new Date().toISOString(),
+        });
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchSolPrice();
+    const interval = setInterval(fetchSolPrice, 60000);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <div className="relative min-h-screen bg-[var(--pro-bg)] text-sm text-[var(--pro-text)] p-2 md:p-4 overflow-hidden">
       {!isProMember && <ProGate />}
@@ -96,7 +133,9 @@ export default function ProPage() {
         <div className="flex gap-6 font-mono text-xs">
           <div className="text-right">
             <div className="text-[var(--pro-muted)]">SOL PRICE</div>
-            <div className="text-[var(--pro-cyan)] font-bold text-lg">$185.20</div>
+            <div className="text-[var(--pro-cyan)] font-bold text-lg">
+              {loading ? '$---.--' : solPrice ? `$${solPrice.price.toFixed(2)}` : '$185.20'}
+            </div>
           </div>
           <div className="text-right hidden md:block">
             <div className="text-[var(--pro-muted)]">TPS (LIVE)</div>
