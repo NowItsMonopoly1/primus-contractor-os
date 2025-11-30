@@ -5,6 +5,7 @@ import WhaleTrackerModule from './WhaleTrackerModule';
 import LiquidityAnalyzerModule from './LiquidityAnalyzerModule';
 import RiskMetricsModule from './RiskMetricsModule';
 import FundingBasisModule from './FundingBasisModule';
+import AlphaSignalsModule from './AlphaSignalsModule';
 
 const PrimusQuantTerminal = () => {
   const [activeSection, setActiveSection] = useState('MACRO');
@@ -159,8 +160,13 @@ const PrimusQuantTerminal = () => {
               <FundingBasisModule />
             )}
 
+            {/* VIEW: ALPHA SIGNALS */}
+            {activeSection === 'ALPHA' && (
+              <AlphaSignalsModule />
+            )}
+
             {/* LOCKED MODULES */}
-            {activeSection !== 'MACRO' && activeSection !== 'SMART' && activeSection !== 'LIQUIDITY' && activeSection !== 'RISK' && activeSection !== 'FUNDING' && (
+            {activeSection !== 'MACRO' && activeSection !== 'SMART' && activeSection !== 'LIQUIDITY' && activeSection !== 'RISK' && activeSection !== 'FUNDING' && activeSection !== 'ALPHA' && (
               <div className="h-64 flex flex-col items-center justify-center border border-dashed border-gray-800 rounded-lg text-gray-600 font-mono text-sm bg-[#0a0a0a]">
                 <Lock size={32} className="mb-3 opacity-20" />
                 <span>MODULE LOCKED // REQUIRES TIER 2 ACCESS</span>
