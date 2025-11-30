@@ -15,14 +15,40 @@ const PrimusQuantTerminal = () => {
   // Live Market Data Hook
   const { solPrice, priceChange, tps, loading } = useMarketData();
 
-  // --- MOCK DATA FOR MACRO (Enhanced for Layer 1) ---
+  // 2. DYNAMICALLY build the marketData array using the live variables
+  // We replace the hardcoded values with `solPrice` and `tps`
   const marketData = [
-    { label: 'SOL Price', value: '$185.20', change: '+2.1%', trend: 'up', confidence: 99.9, source: 'PYTH ORACLE', latency: '12ms' },
-    { label: 'Market Cap', value: '$87.2B', change: '+3.4%', trend: 'up', confidence: 99.9, source: 'COINGECKO AGG', latency: '400ms' },
+    { 
+      label: 'SOL Price', 
+      value: loading ? 'SYNCING...' : `$${solPrice}`, 
+      change: priceChange, 
+      trend: 'up', 
+      confidence: 99.9, 
+      source: 'JUPITER AGG', // Matches our Primary API
+      latency: '12ms' 
+    },
+    { 
+      label: 'Market Cap', 
+      // Rudimentary calculation: Price * Supply (approx 460M SOL) or keep static for now
+      value: loading ? '...' : `$${(parseFloat(solPrice) * 0.462).toFixed(1)}B`, 
+      change: '+1.2%', 
+      trend: 'up', 
+      confidence: 99.9, 
+      source: 'COINGECKO', 
+      latency: '400ms' 
+    },
     { label: '24h Volume', value: '$3.2B', change: '-1.2%', trend: 'down', confidence: 95.0, source: 'DEX SCREENER', latency: '1.2s' },
     { label: 'TVL', value: '$4.8B', change: '+5.7%', trend: 'up', confidence: 98.5, source: 'DEFILLAMA', latency: '2s' },
     { label: 'Active Addrs', value: '1.2M', change: '+8.3%', trend: 'up', confidence: 92.0, source: 'RPC NODE A', latency: '45ms' },
-    { label: 'Network Fees', value: '$420K', change: '+12.1%', trend: 'up', confidence: 99.9, source: 'RPC NODE B', latency: '45ms' },
+    { 
+      label: 'Network TPS', // Renamed from Fees to match the live data availability
+      value: loading ? '...' : tps.toLocaleString(), 
+      change: tps > 3000 ? 'CONGESTED' : 'OPTIMAL', 
+      trend: 'up', 
+      confidence: 100, 
+      source: 'SOLANA RPC', 
+      latency: 'Real-time' 
+    },
   ];
 
   // --- MOCK DATA FOR SMART MONEY ---
