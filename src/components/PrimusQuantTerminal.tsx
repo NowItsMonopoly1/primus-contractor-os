@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Terminal, Activity, ChevronDown, Wallet, ArrowUpRight, ArrowDownRight, Zap, Layers, BarChart3, Lock, Copy, ExternalLink, Filter } from 'lucide-react';
 import QuantMetricCard from './QuantMetricCard';
+import WhaleTrackerModule from './WhaleTrackerModule';
 
 const PrimusQuantTerminal = () => {
   const [activeSection, setActiveSection] = useState('MACRO');
@@ -137,79 +138,7 @@ const PrimusQuantTerminal = () => {
 
             {/* VIEW: SMART MONEY FLOWS */}
             {activeSection === 'SMART' && (
-              <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
-                
-                {/* Module Header */}
-                <div className="flex items-center justify-between mb-4">
-                  <h2 className="text-white font-light flex items-center gap-2">
-                    <Wallet size={18} className="text-green-400" />
-                    LIVE WHALE TRACKER
-                  </h2>
-                  <div className="flex gap-2">
-                    <button className="px-3 py-1 bg-[#0f0f0f] border border-gray-800 text-xs font-mono text-gray-400 hover:text-white rounded flex items-center gap-2">
-                      <Filter size={12} /> FILTER
-                    </button>
-                    <button className="px-3 py-1 bg-[#0f0f0f] border border-gray-800 text-xs font-mono text-gray-400 hover:text-white rounded">
-                      EXPORT CSV
-                    </button>
-                  </div>
-                </div>
-
-                {/* Data Table */}
-                <div className="border border-gray-800 rounded-lg overflow-hidden bg-[#0a0a0a]">
-                  <table className="w-full text-left border-collapse">
-                    <thead>
-                      <tr className="bg-[#111] border-b border-gray-800 text-gray-500 text-xs font-mono uppercase">
-                        <th className="p-3">Time</th>
-                        <th className="p-3">Wallet</th>
-                        <th className="p-3">Type</th>
-                        <th className="p-3">Token</th>
-                        <th className="p-3 text-right">Value (USD)</th>
-                        <th className="p-3">Impact</th>
-                        <th className="p-3">Action</th>
-                      </tr>
-                    </thead>
-                    <tbody className="font-mono text-xs">
-                      {whaleData.map((row, idx) => (
-                        <tr key={idx} className="border-b border-gray-800/50 hover:bg-gray-900 transition-colors">
-                          <td className="p-3 text-gray-400">{row.time}</td>
-                          <td className="p-3 text-blue-400 cursor-pointer hover:underline flex items-center gap-1">
-                            {row.wallet} <ExternalLink size={10} />
-                          </td>
-                          <td className="p-3">
-                            <span className={`px-2 py-0.5 rounded text-[10px] border ${
-                              row.type === 'BUY' 
-                                ? 'bg-green-500/10 border-green-500/20 text-green-400' 
-                                : 'bg-red-500/10 border-red-500/20 text-red-400'
-                            }`}>
-                              {row.type}
-                            </span>
-                          </td>
-                          <td className="p-3 text-white font-bold">{row.token}</td>
-                          <td className="p-3 text-right text-gray-300">{row.amount}</td>
-                          <td className="p-3">
-                            <div className="flex items-center gap-1">
-                              <div className={`w-1.5 h-1.5 rounded-full ${
-                                row.impact === 'CRITICAL' ? 'bg-purple-500 animate-pulse' : 
-                                row.impact === 'HIGH' ? 'bg-red-500' : 'bg-gray-600'
-                              }`}></div>
-                              <span className={row.impact === 'CRITICAL' ? 'text-purple-400' : 'text-gray-500'}>
-                                {row.impact}
-                              </span>
-                            </div>
-                          </td>
-                          <td className="p-3 text-gray-500 hover:text-white cursor-pointer">
-                             <Copy size={14} />
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                  <div className="p-2 text-center text-[10px] text-gray-600 font-mono bg-[#0c0c0c]">
-                    Monitoring 15,402 labeled smart money wallets
-                  </div>
-                </div>
-              </div>
+              <WhaleTrackerModule />
             )}
 
             {/* LOCKED MODULES */}
