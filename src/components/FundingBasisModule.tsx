@@ -1,12 +1,24 @@
 import React, { useState } from 'react';
 import { Percent, Clock, ArrowRightLeft, TrendingUp, DollarSign, BarChart3, Globe, Zap } from 'lucide-react';
+import { useFundingRates } from '../hooks/useQuantData';
 
 const FundingBasisModule = () => {
   const [capital, setCapital] = useState(50000);
 
-  // Mock Data: Cross-Venue Opportunities
+  // Live Funding Rates
+  const { driftApr, loading } = useFundingRates();
+
+  // Cross-Venue Opportunities
   const venues = [
-    { name: 'Drift Protocol', type: 'DEX', fundingRate: '0.018%', predicted: '0.022%', apr: '18.5%', basis: '+0.15%', status: 'OPPORTUNITY' },
+    { 
+      name: 'Drift Protocol', 
+      type: 'DEX', 
+      fundingRate: 'VAR', 
+      predicted: '...', 
+      apr: loading ? 'Syncing...' : driftApr, // <--- LIVE DATA
+      basis: '+0.15%', 
+      status: 'OPPORTUNITY' 
+    },
     { name: 'Hyperliquid', type: 'DEX', fundingRate: '0.012%', predicted: '0.012%', apr: '12.4%', basis: '+0.08%', status: 'NEUTRAL' },
     { name: 'Binance', type: 'CEX', fundingRate: '0.008%', predicted: '0.005%', apr: '8.2%', basis: '-0.02%', status: 'NEGATIVE' }, // Negative means shorts pay longs
     { name: 'Bybit', type: 'CEX', fundingRate: '0.015%', predicted: '0.014%', apr: '15.9%', basis: '+0.11%', status: 'NEUTRAL' },
@@ -108,15 +120,15 @@ const FundingBasisModule = () => {
             <div className="space-y-2 pt-4 border-t border-gray-800">
                <div className="flex justify-between items-center">
                  <span className="text-[10px] text-gray-500 font-mono">BEST APR (DRIFT)</span>
-                 <span className="text-sm text-green-400 font-mono">18.5%</span>
+                 <span className="text-sm text-green-400 font-mono">{driftApr}</span>
                </div>
                <div className="flex justify-between items-center">
                  <span className="text-[10px] text-gray-500 font-mono">DAILY PAYOUT</span>
-                 <span className="text-sm text-white font-mono">+${((capital * 0.185) / 365).toFixed(2)}</span>
+                 <span className="text-sm text-white font-mono">+${((capital * (parseFloat(driftApr) / 100)) / 365).toFixed(2)}</span>
                </div>
                <div className="flex justify-between items-center">
                  <span className="text-[10px] text-gray-500 font-mono">MONTHLY PAYOUT</span>
-                 <span className="text-sm text-white font-mono">+${((capital * 0.185) / 12).toFixed(2)}</span>
+                 <span className="text-sm text-white font-mono">+${((capital * (parseFloat(driftApr) / 100)) / 12).toFixed(2)}</span>
                </div>
             </div>
 

@@ -1,8 +1,12 @@
 import React, { useState } from 'react';
 import { Layers, Droplets, ArrowLeftRight, Zap, AlertTriangle, ShieldAlert, Crosshair, TrendingUp } from 'lucide-react';
+import { useOrderbook } from '../hooks/useQuantData';
 
 const LiquidityAnalyzerModule = () => {
   const [simulateSize, setSimulateSize] = useState(100000); // Default $100k simulation
+
+  // Live Orderbook Data
+  const { asks, bids, loading } = useOrderbook();
 
   // Mock Microstructure Data
   const metrics = {
@@ -16,23 +20,6 @@ const LiquidityAnalyzerModule = () => {
       sell: '0.08%'
     }
   };
-
-  // Mock Orderbook Data (Asks = Red/Sell, Bids = Green/Buy)
-  const asks = [
-    { price: 185.55, size: 450, total: 450, type: 'Retail' },
-    { price: 185.50, size: 1200, total: 1650, type: 'HFT' },
-    { price: 185.45, size: 5000, total: 6650, type: 'Market Maker' },
-    { price: 185.40, size: 850, total: 7500, type: 'Retail' },
-    { price: 185.35, size: 150, total: 7650, type: 'Retail' },
-  ].reverse();
-
-  const bids = [
-    { price: 185.20, size: 5500, total: 5500, type: 'Market Maker' },
-    { price: 185.15, size: 240, total: 5740, type: 'Retail' },
-    { price: 185.10, size: 15000, total: 20740, type: 'Whale Wall', warning: true }, // Large wall
-    { price: 185.05, size: 1200, total: 21940, type: 'HFT' },
-    { price: 185.00, size: 3000, total: 24940, type: 'Inst. Buy' },
-  ];
 
   return (
     <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 h-full">
