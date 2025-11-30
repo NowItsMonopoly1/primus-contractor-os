@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Wallet, ExternalLink, Copy, Filter, AlertTriangle, CheckCircle2, TrendingUp, TrendingDown, MoreHorizontal, Search, ShieldCheck } from 'lucide-react';
+import ForensicEvidenceModal from './ForensicEvidenceModal';
 
 // Layer 1 Data Structure: Rigorous & Verifiable
 interface WhaleTransaction {
@@ -25,6 +26,8 @@ const WhaleTrackerModule = () => {
     { id: '4', time: '10:41:30', wallet: '8sQq...Pz99', label: 'Coinbase Hot Wallet 2', labelConfidence: 100, pnl30d: 'N/A', type: 'TRANSFER', token: 'USDC', value: '$5.2M', impact: 'MED', hash: '2a...' },
     { id: '5', time: '10:40:55', wallet: 'Ep2w...Mn55', label: 'Top 10 Holder', labelConfidence: 85, pnl30d: '+15%', type: 'BUY', token: 'JUP', value: '$1.2M', impact: 'CRITICAL', hash: '1q...' },
   ]);
+
+  const [selectedEntity, setSelectedEntity] = useState<any>(null);
 
   return (
     <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
@@ -81,7 +84,10 @@ const WhaleTrackerModule = () => {
                 {/* Entity & Confidence */}
                 <td className="p-3">
                   <div className="flex flex-col">
-                    <div className="flex items-center gap-1.5 text-blue-400 hover:text-blue-300 cursor-pointer transition-colors">
+                    <div 
+                      onClick={() => setSelectedEntity({ name: row.label, address: row.wallet, confidence: row.labelConfidence, type: row.type })}
+                      className="flex items-center gap-1.5 text-blue-400 hover:text-blue-300 cursor-pointer transition-colors"
+                    >
                       <span className="font-semibold">{row.wallet}</span>
                       <ExternalLink size={10} />
                     </div>
@@ -173,6 +179,15 @@ const WhaleTrackerModule = () => {
           </div>
         </div>
       </div>
+
+      {/* Forensic Evidence Modal */}
+      {selectedEntity && (
+        <ForensicEvidenceModal 
+          isOpen={!!selectedEntity} 
+          onClose={() => setSelectedEntity(null)} 
+          entity={selectedEntity} 
+        />
+      )}
     </div>
   );
 };
