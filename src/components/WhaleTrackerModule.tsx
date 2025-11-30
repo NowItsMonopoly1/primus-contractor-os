@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Wallet, ExternalLink, Copy, Filter, AlertTriangle, CheckCircle2, TrendingUp, TrendingDown, MoreHorizontal, Search, ShieldCheck } from 'lucide-react';
 import ForensicEvidenceModal from './ForensicEvidenceModal';
+import { useWhaleMonitor } from '../hooks/useWhaleMonitor';
 
 // Layer 1 Data Structure: Rigorous & Verifiable
 interface WhaleTransaction {
@@ -18,14 +19,7 @@ interface WhaleTransaction {
 }
 
 const WhaleTrackerModule = () => {
-  // Enhanced Mock Data
-  const [data] = useState<WhaleTransaction[]>([
-    { id: '1', time: '10:42:05', wallet: '9xQe...jk2P', label: 'Wintermute High-Freq', labelConfidence: 99, pnl30d: '+420%', type: 'BUY', token: 'SOL', value: '$245,000', impact: 'HIGH', hash: '5x...' },
-    { id: '2', time: '10:41:58', wallet: 'Dn4o...Lq9s', label: 'Fresh Wallet (Insiders?)', labelConfidence: 45, pnl30d: '0%', type: 'SELL', token: 'BONK', value: '$12,400', impact: 'LOW', hash: '3s...' },
-    { id: '3', time: '10:41:45', wallet: 'Ah9d...mX21', label: 'Known MEV Bot', labelConfidence: 92, pnl30d: '+1,200%', type: 'BUY', token: 'WIF', value: '$850,000', impact: 'CRITICAL', hash: '9d...' },
-    { id: '4', time: '10:41:30', wallet: '8sQq...Pz99', label: 'Coinbase Hot Wallet 2', labelConfidence: 100, pnl30d: 'N/A', type: 'TRANSFER', token: 'USDC', value: '$5.2M', impact: 'MED', hash: '2a...' },
-    { id: '5', time: '10:40:55', wallet: 'Ep2w...Mn55', label: 'Top 10 Holder', labelConfidence: 85, pnl30d: '+15%', type: 'BUY', token: 'JUP', value: '$1.2M', impact: 'CRITICAL', hash: '1q...' },
-  ]);
+  const { whales, loading } = useWhaleMonitor();
 
   const [selectedEntity, setSelectedEntity] = useState<any>(null);
 
@@ -75,8 +69,18 @@ const WhaleTrackerModule = () => {
             </tr>
           </thead>
           <tbody className="font-mono text-xs">
-            {data.map((row) => (
-              <tr key={row.id} className="border-b border-gray-800/50 hover:bg-[#111] transition-colors group">
+            {loading ? 
+              <tr>
+                <td colSpan={8} className="p-8 text-center text-gray-500">
+                  <div className="flex items-center justify-center gap-2">
+                    <div className="w-4 h-4 border-2 border-green-500 border-t-transparent rounded-full animate-spin"></div>
+                    Scanning Chain...
+                  </div>
+                </td>
+              </tr>
+             : 
+              whales.map((row) => (
+                <tr key={row.id} className="border-b border-gray-800/50 hover:bg-[#111] transition-colors group">
                 
                 {/* Time */}
                 <td className="p-3 text-gray-500 whitespace-nowrap">{row.time}</td>
