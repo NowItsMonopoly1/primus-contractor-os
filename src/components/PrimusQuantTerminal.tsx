@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Terminal, Activity, ChevronDown, Wallet, ArrowUpRight, ArrowDownRight, Zap, Layers, BarChart3, Lock, Copy, ExternalLink, Filter } from 'lucide-react';
 import QuantMetricCard from './QuantMetricCard';
 import WhaleTrackerModule from './WhaleTrackerModule';
+import LiquidityAnalyzerModule from './LiquidityAnalyzerModule';
 
 const PrimusQuantTerminal = () => {
   const [activeSection, setActiveSection] = useState('MACRO');
@@ -141,8 +142,13 @@ const PrimusQuantTerminal = () => {
               <WhaleTrackerModule />
             )}
 
+            {/* VIEW: LIQUIDITY & ORDERBOOK */}
+            {activeSection === 'LIQUIDITY' && (
+              <LiquidityAnalyzerModule />
+            )}
+
             {/* LOCKED MODULES */}
-            {activeSection !== 'MACRO' && activeSection !== 'SMART' && (
+            {activeSection !== 'MACRO' && activeSection !== 'SMART' && activeSection !== 'LIQUIDITY' && (
               <div className="h-64 flex flex-col items-center justify-center border border-dashed border-gray-800 rounded-lg text-gray-600 font-mono text-sm bg-[#0a0a0a]">
                 <Lock size={32} className="mb-3 opacity-20" />
                 <span>MODULE LOCKED // REQUIRES TIER 2 ACCESS</span>
