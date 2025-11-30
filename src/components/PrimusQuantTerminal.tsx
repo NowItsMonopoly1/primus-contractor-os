@@ -3,6 +3,7 @@ import { Terminal, Activity, ChevronDown, Wallet, ArrowUpRight, ArrowDownRight, 
 import QuantMetricCard from './QuantMetricCard';
 import WhaleTrackerModule from './WhaleTrackerModule';
 import LiquidityAnalyzerModule from './LiquidityAnalyzerModule';
+import RiskMetricsModule from './RiskMetricsModule';
 
 const PrimusQuantTerminal = () => {
   const [activeSection, setActiveSection] = useState('MACRO');
@@ -147,8 +148,13 @@ const PrimusQuantTerminal = () => {
               <LiquidityAnalyzerModule />
             )}
 
+            {/* VIEW: ON-CHAIN RISK METRICS */}
+            {activeSection === 'RISK' && (
+              <RiskMetricsModule />
+            )}
+
             {/* LOCKED MODULES */}
-            {activeSection !== 'MACRO' && activeSection !== 'SMART' && activeSection !== 'LIQUIDITY' && (
+            {activeSection !== 'MACRO' && activeSection !== 'SMART' && activeSection !== 'LIQUIDITY' && activeSection !== 'RISK' && (
               <div className="h-64 flex flex-col items-center justify-center border border-dashed border-gray-800 rounded-lg text-gray-600 font-mono text-sm bg-[#0a0a0a]">
                 <Lock size={32} className="mb-3 opacity-20" />
                 <span>MODULE LOCKED // REQUIRES TIER 2 ACCESS</span>
