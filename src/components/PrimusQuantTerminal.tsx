@@ -6,10 +6,14 @@ import LiquidityAnalyzerModule from './LiquidityAnalyzerModule';
 import RiskMetricsModule from './RiskMetricsModule';
 import FundingBasisModule from './FundingBasisModule';
 import AlphaSignalsModule from './AlphaSignalsModule';
+import { useMarketData } from '../hooks/useMarketData';
 
 const PrimusQuantTerminal = () => {
   const [activeSection, setActiveSection] = useState('MACRO');
   const [walletConnected, setWalletConnected] = useState(false);
+
+  // Live Market Data Hook
+  const { solPrice, priceChange, tps, loading } = useMarketData();
 
   // --- MOCK DATA FOR MACRO (Enhanced for Layer 1) ---
   const marketData = [
@@ -56,16 +60,30 @@ const PrimusQuantTerminal = () => {
             </span>
           </div>
 
+          {/* Scrolling Ticker Data - NOW LIVE */}
           <div className="hidden md:flex items-center gap-6 font-mono text-xs">
             <div className="flex items-center gap-2">
               <span className="text-gray-500">SOL/USD</span>
-              <span className="text-white">$185.20</span>
-              <span className="text-green-400 flex items-center">▲ 2.1%</span>
+              {loading ? (
+                <span className="text-gray-600 animate-pulse">LOADING...</span>
+              ) : (
+                <>
+                  <span className="text-white">${solPrice}</span>
+                  <span className="text-green-400 flex items-center">▲ {priceChange}</span>
+                </>
+              )}
             </div>
             <div className="w-px h-4 bg-gray-800"></div>
             <div className="flex items-center gap-2">
               <span className="text-gray-500">TPS</span>
-              <span className="text-green-400">2,847</span>
+              <span className={`transition-colors duration-500 ${tps > 2500 ? 'text-green-400' : 'text-yellow-500'}`}>
+                {loading ? '...' : tps.toLocaleString()}
+              </span>
+            </div>
+            <div className="w-px h-4 bg-gray-800"></div>
+            <div className="flex items-center gap-2">
+              <span className="text-gray-500">Whale 24h</span>
+              <span className="text-green-400">+$84M</span> {/* Keeping this mock for now */}
             </div>
           </div>
 
