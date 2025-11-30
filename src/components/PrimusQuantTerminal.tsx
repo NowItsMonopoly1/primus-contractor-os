@@ -1,18 +1,19 @@
 import React, { useState } from 'react';
 import { Terminal, Activity, ChevronDown, Wallet, ArrowUpRight, ArrowDownRight, Zap, Layers, BarChart3, Lock, Copy, ExternalLink, Filter } from 'lucide-react';
+import QuantMetricCard from './QuantMetricCard';
 
 const PrimusQuantTerminal = () => {
   const [activeSection, setActiveSection] = useState('MACRO');
   const [walletConnected, setWalletConnected] = useState(false);
 
-  // --- MOCK DATA FOR MACRO ---
+  // --- MOCK DATA FOR MACRO (Enhanced for Layer 1) ---
   const marketData = [
-    { label: 'SOL Price', value: '$185.20', change: '+2.1%', trend: 'up' },
-    { label: 'Market Cap', value: '$87.2B', change: '+3.4%', trend: 'up' },
-    { label: '24h Volume', value: '$3.2B', change: '-1.2%', trend: 'down' },
-    { label: 'TVL', value: '$4.8B', change: '+5.7%', trend: 'up' },
-    { label: 'Active Addrs', value: '1.2M', change: '+8.3%', trend: 'up' },
-    { label: 'Network Fees', value: '$420K', change: '+12.1%', trend: 'up' },
+    { label: 'SOL Price', value: '$185.20', change: '+2.1%', trend: 'up', confidence: 99.9, source: 'PYTH ORACLE', latency: '12ms' },
+    { label: 'Market Cap', value: '$87.2B', change: '+3.4%', trend: 'up', confidence: 99.9, source: 'COINGECKO AGG', latency: '400ms' },
+    { label: '24h Volume', value: '$3.2B', change: '-1.2%', trend: 'down', confidence: 95.0, source: 'DEX SCREENER', latency: '1.2s' },
+    { label: 'TVL', value: '$4.8B', change: '+5.7%', trend: 'up', confidence: 98.5, source: 'DEFILLAMA', latency: '2s' },
+    { label: 'Active Addrs', value: '1.2M', change: '+8.3%', trend: 'up', confidence: 92.0, source: 'RPC NODE A', latency: '45ms' },
+    { label: 'Network Fees', value: '$420K', change: '+12.1%', trend: 'up', confidence: 99.9, source: 'RPC NODE B', latency: '45ms' },
   ];
 
   // --- MOCK DATA FOR SMART MONEY ---
@@ -119,19 +120,16 @@ const PrimusQuantTerminal = () => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                   {marketData.map((data, idx) => (
-                    <div key={idx} className="bg-[#0f0f0f] border border-gray-800 p-4 rounded-lg hover:border-gray-600 transition-colors group">
-                      <div className="flex justify-between items-start mb-2">
-                        <span className="text-gray-500 text-xs font-mono uppercase">{data.label}</span>
-                        {data.trend === 'up' 
-                          ? <ArrowUpRight size={16} className="text-green-500 opacity-50 group-hover:opacity-100" />
-                          : <ArrowDownRight size={16} className="text-red-500 opacity-50 group-hover:opacity-100" />
-                        }
-                      </div>
-                      <div className="text-xl font-medium text-white font-mono tracking-tight">{data.value}</div>
-                      <div className={`text-xs font-mono mt-1 ${data.trend === 'up' ? 'text-green-400' : 'text-red-400'}`}>
-                        {data.change}
-                      </div>
-                    </div>
+                    <QuantMetricCard 
+                      key={idx}
+                      label={data.label}
+                      value={data.value}
+                      change={data.change}
+                      trend={data.trend as 'up' | 'down'}
+                      confidence={data.confidence}
+                      source={data.source}
+                      latency={data.latency}
+                    />
                   ))}
                 </div>
               </div>
