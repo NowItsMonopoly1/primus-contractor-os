@@ -6,6 +6,7 @@ import LiquidityAnalyzerModule from './LiquidityAnalyzerModule';
 import RiskMetricsModule from './RiskMetricsModule';
 import FundingBasisModule from './FundingBasisModule';
 import AlphaSignalsModule from './AlphaSignalsModule';
+import SystemStatus from './SystemStatus'; // <--- IMPORT
 import { useMarketData } from '../hooks/useMarketData';
 
 const PrimusQuantTerminal = () => {
@@ -221,6 +222,10 @@ const PrimusQuantTerminal = () => {
           </div>
         </div>
       </main>
+
+      {/* FOOTER: SYSTEM STATUS */}
+      <SystemStatus />  {/* <--- ADD THIS AT THE BOTTOM */}
+
     </div>
   );
 };
