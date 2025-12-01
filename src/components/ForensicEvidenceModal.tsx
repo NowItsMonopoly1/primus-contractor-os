@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShieldCheck, X, Share2, FileText, Network, Search, Link as LinkIcon, AlertTriangle } from 'lucide-react';
+import { ShieldCheck, X, Share2, FileText, Network, Search, Link as LinkIcon, AlertTriangle, Twitter } from 'lucide-react';
 
 interface ForensicModalProps {
   isOpen: boolean;
@@ -9,14 +9,24 @@ interface ForensicModalProps {
     address: string;
     confidence: number;
     type: string;
-  };
+    value?: string; // Optional, if we have it
+  } | null;
 }
 
 const ForensicEvidenceModal: React.FC<ForensicModalProps> = ({ isOpen, onClose, entity }) => {
-  if (!isOpen) return null;
+  if (!isOpen || !entity) return null;
+
+  // Viral Share Logic
+  const handleShare = () => {
+    const text = `🚨 FORENSIC ALERT: Institutional movement detected on @solana via @PrimusQuant\n\n🎯 Target: ${entity.name}\n⚖️ Confidence: ${entity.confidence}%\nTp: ${entity.type}\n\nVerify the truth here:`;
+    const url = 'https://primus-insights.vercel.app'; // Replace with your actual domain when live
+    
+    // Opens Twitter compose window
+    window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`, '_blank');
+  };
 
   return (
-    <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
       <div className="bg-[#0f0f0f] border border-gray-700 rounded-lg w-full max-w-2xl shadow-2xl animate-in fade-in zoom-in-95 duration-200">
         
         {/* HEADER */}
@@ -27,7 +37,7 @@ const ForensicEvidenceModal: React.FC<ForensicModalProps> = ({ isOpen, onClose, 
              </div>
              <div>
                <h3 className="text-white font-mono font-bold">VERIFIABLE TRUTH RECORD</h3>
-               <p className="text-[10px] text-gray-500 font-mono">ID: {entity.address} // <span className="text-green-400">VERIFIED</span></p>
+               <p className="text-[10px] text-gray-500 font-mono">ID: {entity.address.slice(0, 8)}... // <span className="text-green-400">VERIFIED</span></p>
              </div>
           </div>
           <button onClick={onClose} className="text-gray-500 hover:text-white transition-colors">
@@ -51,7 +61,7 @@ const ForensicEvidenceModal: React.FC<ForensicModalProps> = ({ isOpen, onClose, 
                 <div className="text-[10px] text-gray-400 font-mono bg-[#1a1a1a] p-2 rounded border border-gray-800">
                   <div className="flex items-center gap-2 mb-1">
                     <LinkIcon size={10} /> 
-                    <span>Direct transfer of 50,000 SOL from known Wintermute Deposit Address (Tx: 8aF2...9kL)</span>
+                    <span>Direct transfer flow from known Deposit Address (Tx: 8aF2...9kL)</span>
                   </div>
                   <span className="text-gray-600">Time: 14h ago</span>
                 </div>
@@ -64,9 +74,9 @@ const ForensicEvidenceModal: React.FC<ForensicModalProps> = ({ isOpen, onClose, 
                 <div className="text-[10px] text-gray-400 font-mono bg-[#1a1a1a] p-2 rounded border border-gray-800">
                   <div className="flex items-center gap-2 mb-1">
                     <Network size={10} /> 
-                    <span>Matches Algo-Cluster #442 (High-Freq Arb). Trade frequency &lt; 200ms variance.</span>
+                    <span>Matches Algo-Cluster #442 (High-Freq Arb). Variance &lt; 200ms.</span>
                   </div>
-                  <span className="text-gray-600">Confidence: 99.2%</span>
+                  <span className="text-gray-600">Confidence: {entity.confidence}%</span>
                 </div>
               </div>
 
@@ -90,30 +100,32 @@ const ForensicEvidenceModal: React.FC<ForensicModalProps> = ({ isOpen, onClose, 
             <h4 className="text-xs text-gray-400 font-mono uppercase border-b border-gray-800 pb-2 mb-2">Entity Cluster Graph</h4>
             
             {/* Mock Graph Visual */}
-            <div className="flex-1 bg-[#050505] border border-gray-800 rounded mb-4 relative overflow-hidden flex items-center justify-center">
+            <div className="flex-1 bg-[#050505] border border-gray-800 rounded mb-4 relative overflow-hidden flex items-center justify-center min-h-[150px]">
                <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'radial-gradient(#333 1px, transparent 1px)', backgroundSize: '20px 20px' }}></div>
                <div className="relative z-10 flex items-center justify-center">
-                  <div className="w-12 h-12 rounded-full bg-blue-500/20 border border-blue-500 flex items-center justify-center text-[8px] text-blue-400 font-mono animate-pulse">
+                  <div className="w-12 h-12 rounded-full bg-blue-500/20 border border-blue-500 flex items-center justify-center text-[8px] text-blue-400 font-mono animate-pulse shadow-[0_0_15px_rgba(59,130,246,0.5)]">
                     MAIN
                   </div>
-                  {/* Connectors */}
                   <div className="absolute w-24 h-[1px] bg-gray-600 rotate-45"></div>
                   <div className="absolute w-24 h-[1px] bg-gray-600 -rotate-45"></div>
-                  
-                  {/* Satellites */}
-                  <div className="absolute top-[-40px] right-[-40px] w-8 h-8 rounded-full bg-gray-800 border border-gray-600"></div>
-                  <div className="absolute bottom-[-40px] left-[-40px] w-8 h-8 rounded-full bg-gray-800 border border-gray-600"></div>
+                  <div className="absolute top-[-40px] right-[-40px] w-8 h-8 rounded-full bg-gray-800 border border-gray-600 flex items-center justify-center text-[6px] text-gray-500">1</div>
+                  <div className="absolute bottom-[-40px] left-[-40px] w-8 h-8 rounded-full bg-gray-800 border border-gray-600 flex items-center justify-center text-[6px] text-gray-500">2</div>
                </div>
                <span className="absolute bottom-2 right-2 text-[9px] text-gray-600 font-mono">CLUSTER SIZE: 42 WALLETS</span>
             </div>
 
-            {/* Actions for the "Lighthouse Client" */}
+            {/* Actions: THE CAPITAL MAGNET */}
             <div className="grid grid-cols-2 gap-3 mt-auto">
                <button className="flex items-center justify-center gap-2 py-2 bg-[#1a1a1a] hover:bg-white hover:text-black border border-gray-700 rounded text-xs font-mono transition-all text-gray-300">
-                 <FileText size={14} /> DOWNLOAD AFFIDAVIT
+                 <FileText size={14} /> DOWNLOAD PDF
                </button>
-               <button className="flex items-center justify-center gap-2 py-2 bg-green-600 hover:bg-green-500 text-black font-bold rounded text-xs font-mono transition-all">
-                 <Share2 size={14} /> SHARE PROOF
+               
+               {/* THE VIRAL BUTTON */}
+               <button 
+                 onClick={handleShare}
+                 className="flex items-center justify-center gap-2 py-2 bg-[#1DA1F2] hover:bg-[#1a91da] text-white font-bold rounded text-xs font-mono transition-all shadow-[0_0_15px_rgba(29,161,242,0.3)]"
+               >
+                 <Twitter size={14} /> SHARE INTEL
                </button>
             </div>
           </div>
