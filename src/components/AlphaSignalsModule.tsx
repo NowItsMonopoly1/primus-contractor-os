@@ -1,7 +1,9 @@
 import React from 'react';
 import { Brain, Zap, TrendingUp, Activity, BarChart2, GitBranch, Lock, Crosshair, Cpu } from 'lucide-react';
+import { useMarketRegime } from '../hooks/useQuantData';
 
 const AlphaSignalsModule = () => {
+  const regimeData = useMarketRegime();
   // Mock Active Strategies
   const strategies = [
     { name: 'Primus Momentum v4', type: 'TREND', signal: 'LONG', confidence: 94, sharpe: 3.2, pnl: '+14.2%', regime: 'OPTIMAL' },
@@ -30,10 +32,15 @@ const AlphaSignalsModule = () => {
             MULTI-STRATEGY ENGINE // AI NARRATIVE ANALYSIS
           </p>
         </div>
-        <div className="flex items-center gap-2 px-3 py-1 bg-yellow-900/10 border border-yellow-500/30 rounded text-xs font-mono">
-           <Cpu size={12} className="text-yellow-400" /> 
-           <span className="text-yellow-500">REGIME:</span>
-           <span className="text-white font-bold">HIGH VOLATILITY TREND</span>
+        {/* DYNAMIC REGIME INDICATOR */}
+        <div className={`flex items-center gap-2 px-3 py-1 border rounded text-xs font-mono transition-colors duration-500 ${
+           regimeData.score >= 50 
+             ? 'bg-green-900/10 border-green-500/30 text-green-400' 
+             : 'bg-red-900/10 border-red-500/30 text-red-400'
+        }`}>
+           <Cpu size={12} /> 
+           <span className="opacity-70">REGIME:</span>
+           <span className="font-bold uppercase">{regimeData.label} ({regimeData.score})</span>
         </div>
       </div>
 

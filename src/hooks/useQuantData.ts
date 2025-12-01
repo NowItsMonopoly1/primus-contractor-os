@@ -50,3 +50,27 @@ export const useFundingRates = () => {
 
   return { driftApr, loading };
 };
+
+// Hook for Market Regime (Fear & Greed)
+export const useMarketRegime = () => {
+  const [regime, setRegime] = useState({ score: 50, sentiment: 'Neutral', label: 'ANALYZING...' });
+  
+  useEffect(() => {
+    const fetchRegime = async () => {
+      try {
+        const res = await fetch('/api/quant?type=regime');
+        const data = await res.json();
+        if (data.regime) {
+          setRegime({
+            score: data.score,
+            sentiment: data.sentiment,
+            label: data.regime
+          });
+        }
+      } catch (e) { console.error(e); }
+    };
+    fetchRegime();
+  }, []);
+
+  return regime;
+};
