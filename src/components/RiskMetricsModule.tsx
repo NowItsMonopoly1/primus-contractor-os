@@ -1,107 +1,80 @@
 import React from 'react';
-import { ShieldAlert, Activity, Flame, Skull, AlertTriangle, TrendingDown, Gauge, Lock } from 'lucide-react';
+import { ShieldAlert, Flame, Skull, Lock, Activity } from 'lucide-react';
+import { useRiskData } from '../hooks/useRiskData'; // Import Hook
 
 const RiskMetricsModule = () => {
-  // Mock Data for Leverage Cascades
-  const liquidationLevels = [
-    { price: 184.50, volume: '$12.5M', leverage: '50x', danger: 'EXTREME' },
-    { price: 182.10, volume: '$45.2M', leverage: '20x', danger: 'CRITICAL' },
-    { price: 178.00, volume: '$120M', leverage: '10x', danger: 'HIGH' },
-    { price: 165.50, volume: '$350M', leverage: '5x', danger: 'MED' },
-  ];
+  const { data, loading } = useRiskData();
 
-  // Mock Protocol Health
-  const protocols = [
-    { name: 'Kamino Lend', health: 98, risk: 'LOW', tvl: '$1.2B', utilization: '45%' },
-    { name: 'MarginFi', health: 92, risk: 'LOW', tvl: '$850M', utilization: '62%' },
-    { name: 'Drift Perp', health: 88, risk: 'MED', tvl: '$420M', utilization: '88%' }, // High utilization = Risk
-  ];
+  // Fallback Mock if loading (prevents layout shift)
+  const protocols = data ? [
+    { name: 'Solend (Main)', health: 100 - parseFloat(data.solend.utilization), risk: data.solend.risk, util: data.solend.utilization + '%' },
+    { name: 'Kamino Lend', health: 100 - parseFloat(data.kamino.utilization), risk: data.kamino.risk, util: data.kamino.utilization + '%' },
+  ] : [];
 
   return (
     <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 h-full">
-      
+
       {/* HEADER */}
       <div className="flex items-center justify-between mb-6">
         <div>
           <h2 className="text-white font-light flex items-center gap-2">
             <ShieldAlert size={18} className="text-green-400" />
-            SYSTEMIC RISK & LIQUIDATIONS
+            SYSTEMIC RISK MONITOR
           </h2>
           <p className="text-[10px] text-gray-500 font-mono mt-1">
-            GLOBAL MARGIN MONITOR // INSOLVENCY DETECTION
+            LENDING PROTOCOL SOLVENCY // REAL-TIME UTILIZATION
           </p>
         </div>
-        <div className="flex items-center gap-2 px-3 py-1 bg-gray-900 border border-gray-800 rounded text-xs font-mono">
-           <Gauge size={12} className="text-purple-400" /> IMPLIED VOLATILITY: <span className="text-purple-400 font-bold">65% (HIGH)</span>
+        <div className={`flex items-center gap-2 px-3 py-1 border rounded text-xs font-mono ${
+          data?.system_risk.includes('CRITICAL') ? 'bg-red-900/20 border-red-500 text-red-500 animate-pulse' : 'bg-gray-900 border-gray-800 text-gray-400'
+        }`}>
+           <Activity size={12} />
+           <span>SYSTEM STATUS:</span>
+           <span className="text-white font-bold">{loading ? 'SCANNING...' : data?.system_risk}</span>
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-        {/* LEFT: LIQUIDATION HEATMAP */}
+        {/* LEFT: SOLVENCY GAUGE */}
         <div className="col-span-1 lg:col-span-2 space-y-4">
-          <div className="bg-[#0f0f0f] border border-gray-800 rounded-lg p-4">
-             <div className="flex justify-between items-center mb-4">
-               <h3 className="text-xs text-gray-400 font-mono flex items-center gap-2">
-                 <Flame size={12} className="text-orange-500" /> LONG LIQUIDATION CASCADES
-               </h3>
-               <span className="text-[9px] bg-orange-900/20 text-orange-400 border border-orange-500/20 px-2 py-0.5 rounded">
-                 PREDICTED CRASH ZONES
-               </span>
-             </div>
+          <div className="bg-[#0f0f0f] border border-gray-800 rounded-lg p-6 flex flex-col items-center justify-center text-center h-64">
+             {loading ? (
+               <div className="text-gray-500 font-mono text-xs animate-pulse">ESTABLISHING CONNECTION TO SOLEND...</div>
+             ) : (
+               <>
+                 <div className="text-xs text-gray-400 font-mono uppercase mb-4">Solend Main Pool Utilization</div>
 
-             {/* Visualization of Levels */}
-             <div className="space-y-3">
-               {liquidationLevels.map((lvl, i) => (
-                 <div key={i} className="relative group">
-                   <div className="flex justify-between text-[10px] font-mono text-gray-500 mb-1 z-10 relative">
-                     <span>SOL @ <span className="text-white font-bold">${lvl.price.toFixed(2)}</span></span>
-                     <span className={lvl.danger === 'EXTREME' ? 'text-red-500 animate-pulse font-bold' : 'text-orange-400'}>
-                        {lvl.danger} RISK ({lvl.leverage})
-                     </span>
-                   </div>
-                   
-                   {/* The Heat Bar */}
-                   <div className="w-full bg-gray-800 h-6 rounded overflow-hidden relative border border-gray-700/50">
-                     <div 
-                       className={`h-full absolute left-0 transition-all duration-1000 ${
-                         lvl.danger === 'EXTREME' ? 'bg-gradient-to-r from-red-900 via-red-600 to-orange-600' :
-                         lvl.danger === 'CRITICAL' ? 'bg-gradient-to-r from-orange-900 via-orange-600 to-yellow-600' :
-                         'bg-gray-600'
-                       }`}
-                       style={{ width: lvl.danger === 'EXTREME' ? '90%' : lvl.danger === 'CRITICAL' ? '75%' : lvl.danger === 'HIGH' ? '50%' : '25%' }}
-                     ></div>
-                     
-                     {/* Text overlay on bar */}
-                     <div className="absolute inset-0 flex items-center justify-end px-3 text-[10px] font-bold text-white shadow-black drop-shadow-md">
-                        POTENTIAL LIQ: {lvl.volume}
-                     </div>
-                   </div>
+                 {/* The Big Number */}
+                 <div className="text-6xl font-bold text-white font-mono mb-2">
+                   {data.solend.utilization}%
                  </div>
-               ))}
-             </div>
 
-             <div className="mt-4 p-3 bg-[#1a1a1a] border border-gray-800 rounded flex gap-3 items-start">
-               <Skull size={16} className="text-red-500 mt-0.5" />
-               <div>
-                 <div className="text-xs text-red-400 font-bold font-mono">CASCADING FAILURE WARNING</div>
-                 <p className="text-[10px] text-gray-500 font-mono mt-1 leading-relaxed">
-                   High concentration of 50x longs detected at <span className="text-white">$184.50</span>. 
-                   A wick to this level triggers <span className="text-white">$12.5M</span> in forced selling, likely pushing price to <span className="text-white">$182.10</span> instantly.
-                 </p>
-               </div>
-             </div>
+                 <div className={`text-xs px-2 py-1 rounded border ${
+                   parseFloat(data.solend.utilization) > 85 ? 'text-red-500 border-red-500 bg-red-900/10' : 'text-green-500 border-green-500 bg-green-900/10'
+                 }`}>
+                   {parseFloat(data.solend.utilization) > 85 ? 'SUPPLY SQUEEZE DETECTED' : 'HEALTHY LIQUIDITY'}
+                 </div>
+
+                 <div className="mt-6 w-full max-w-md h-2 bg-gray-800 rounded-full overflow-hidden">
+                   <div
+                     className={`h-full transition-all duration-1000 ${parseFloat(data.solend.utilization) > 80 ? 'bg-red-500' : 'bg-green-500'}`}
+                     style={{ width: `${data.solend.utilization}%` }}
+                   />
+                 </div>
+               </>
+             )}
           </div>
         </div>
 
-        {/* RIGHT: PROTOCOL HEALTH MONITOR */}
+        {/* RIGHT: PROTOCOL LIST */}
         <div className="col-span-1 bg-[#0a0a0a] border border-gray-800 rounded-lg p-4">
           <h3 className="text-xs text-gray-400 font-mono mb-4 flex items-center gap-2">
-            <Lock size={12} /> LENDING PROTOCOL HEALTH
+            <Lock size={12} /> LENDING MARKETS
           </h3>
 
           <div className="space-y-4">
-            {protocols.map((proto, i) => (
+            {loading ? [1,2].map(i => <div key={i} className="h-16 bg-gray-900 animate-pulse rounded"/>) : protocols.map((proto, i) => (
               <div key={i} className="p-3 bg-[#111] border border-gray-800 rounded hover:border-gray-600 transition-colors">
                 <div className="flex justify-between items-center mb-2">
                   <span className="text-sm text-white font-mono">{proto.name}</span>
@@ -111,34 +84,28 @@ const RiskMetricsModule = () => {
                     RISK: {proto.risk}
                   </span>
                 </div>
-                
-                <div className="grid grid-cols-2 gap-2 text-[10px] font-mono text-gray-500">
-                  <div>TVL: <span className="text-gray-300">{proto.tvl}</span></div>
-                  <div>UTIL: <span className={parseInt(proto.utilization) > 80 ? 'text-yellow-500' : 'text-gray-300'}>{proto.utilization}</span></div>
+
+                <div className="flex justify-between text-[10px] font-mono text-gray-500">
+                  <span>UTILIZATION</span>
+                  <span className="text-white">{proto.util}</span>
                 </div>
 
                 {/* Health Bar */}
                 <div className="mt-2 h-1 w-full bg-gray-800 rounded-full overflow-hidden">
-                  <div 
-                    className={`h-full ${proto.health > 90 ? 'bg-green-500' : 'bg-yellow-500'}`} 
-                    style={{ width: `${proto.health}%` }} 
+                  <div
+                    className={`h-full ${proto.health > 50 ? 'bg-green-500' : 'bg-red-500'}`}
+                    style={{ width: `${proto.health}%` }}
                   />
                 </div>
               </div>
             ))}
           </div>
 
-          <div className="mt-6 pt-4 border-t border-gray-800">
-            <div className="flex items-center justify-between text-[10px] font-mono text-gray-500 mb-1">
-              <span>SOLANA NETWORK STABILITY</span>
-              <span className="text-green-400">OPERATIONAL</span>
-            </div>
-            <div className="flex gap-0.5 mt-1">
-              {[...Array(20)].map((_, i) => (
-                <div key={i} className={`h-2 flex-1 rounded-sm ${i > 18 ? 'bg-green-500 animate-pulse' : 'bg-green-900/50'}`} />
-              ))}
-            </div>
+          <div className="mt-4 p-3 bg-blue-900/10 border border-blue-500/20 rounded text-[10px] text-blue-400 font-mono">
+            <Flame size={12} className="inline mr-1" />
+            LIVE DATA: Connected to Solend V1 Contract State.
           </div>
+
         </div>
 
       </div>
