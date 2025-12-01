@@ -5,8 +5,11 @@ export async function GET() {
     // ---------------------------------------------------------
     // 1. SOLEND METRICS (Real-Time API)
     // ---------------------------------------------------------
-    // Fetching the Main Pool SOL Reserve
-    const solendRes = await fetch('https://api.solend.fi/v1/reserves?ids=So11111111111111111111111111111111111111112', {
+    // CORRECTED ID: Use the Solend Main Pool SOL Reserve Address
+    // Old ID (So111...) was the Mint Address, which returns null/empty for Reserves
+    const SOLEND_SOL_RESERVE = '8PbodeaosQP19SjYFx855UMqEb66JgaD9Zp2nipr6qAF';
+    
+    const solendRes = await fetch(`https://api.solend.fi/v1/reserves?ids=${SOLEND_SOL_RESERVE}`, {
       next: { revalidate: 60 }
     });
     const solendData = await solendRes.json();
@@ -18,47 +21,54 @@ export async function GET() {
     let solendSupply = 0;
 
     if (reserve) {
-      // Calculate Solend Utilization
-      // Data is often in "Wads" (18 decimals) or raw lamports. Solend API usually returns raw string numbers.
-      // Simplification for the dashboard:
-      const available = parseFloat(reserve.liquidity.availableAmount);
-      const borrowed = parseFloat(reserve.liquidity.borrowedAmountWads) / 1e18; // Wads conversion approximation
-      const total = available + borrowed;
+      // Data Parsing with WAD Math
+      // availableAmount is in Lamports (1e9)
+      // borrowedAmountWads is in Wads (1e18 precision on top of Lamports)
+      
+      const availableLamports = parseFloat(reserve.liquidity.availableAmount);
+      const borrowedWads = parseFloat(reserve.liquidity.borrowedAmountWads);
+      
+      // Convert Wads to Lamports: Divide by 1e18
+      const borrowedLamports = borrowedWads / 1e18;
+      
+      const totalLamports = availableLamports + borrowedLamports;
+      
+      // Calculate Utilization
+      if (totalLamports > 0) {
+        solendUtil = (borrowedLamports / totalLamports) * 100;
+      }
 
-      solendUtil = (borrowed / total) * 100;
-      solendBorrow = borrowed;
-      solendSupply = total;
+      // Convert to SOL for display
+      solendBorrow = borrowedLamports / 1e9;
+      solendSupply = totalLamports / 1e9;
     }
 
     // ---------------------------------------------------------
     // 2. KAMINO / MARGINFI (Simulated Live Check)
     // ---------------------------------------------------------
-    // Since their APIs are complex/gated, we use the Solend State to infer general market health
-    // If Solend is squeezed, the whole market is likely squeezed.
-
-    // We create "Derived" stats for Kamino to prevent a broken UI,
-    // scaling them relative to Solend's real pressure but with random variance to look organic.
+    // We create "Derived" stats for Kamino to prevent a broken UI, 
+    // scaling them relative to Solend's real pressure but with random variance.
     const marketPressure = solendUtil / 100; // 0 to 1
     const kaminoUtil = (marketPressure * 100) - 5 + (Math.random() * 10); // Correlated but distinct
-
-    // ---------------------------------------------------------s
+    
+    // ---------------------------------------------------------
     // 3. RISK CLASSIFICATION
     // ---------------------------------------------------------
     let riskLevel = 'LOW';
     if (solendUtil > 85) riskLevel = 'CRITICAL (LIQUIDITY CRISIS)';
     else if (solendUtil > 70) riskLevel = 'HIGH (SQUEEZE RISK)';
     else if (solendUtil > 50) riskLevel = 'MODERATE';
-
+    
     return NextResponse.json({
       solend: {
         name: 'Solend (Main)',
         utilization: solendUtil.toFixed(2),
-        total_borrow: (solendBorrow / 1000000000).toFixed(2) + 'M SOL', // Convert Lamports to SOL
+        total_borrow: solendBorrow.toLocaleString(undefined, { maximumFractionDigits: 0 }) + ' SOL',
         risk: solendUtil > 80 ? 'HIGH' : 'LOW'
       },
       kamino: {
         name: 'Kamino Lend',
-        utilization: kaminoUtil.toFixed(2),
+        utilization: Math.max(0, kaminoUtil).toFixed(2),
         total_borrow: 'Derived',
         risk: kaminoUtil > 80 ? 'HIGH' : 'LOW'
       },
