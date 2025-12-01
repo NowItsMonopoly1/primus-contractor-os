@@ -72,12 +72,29 @@ export async function GET() {
           badge: 'FAST SCALP'
         });
       }
+
+      // --- SIGNAL 4: THE "ACTIVITY SPIKE" (Medium Priority) ---
+      // Ensures the feed isn't dead. Price moving > 2% with decent volume.
+      // This fills the gap between "Stable" and "Extreme Squeeze"
+      if (change1h > 2 && vol1h > 5000 && liq > 10000) {
+         anomalies.push({
+          id: p.pairAddress + 'ACT',
+          time: new Date().toISOString(),
+          type: 'VOL_ACTIVITY',
+          symbol: p.baseToken.symbol,
+          mint: p.baseToken.address,
+          price: p.priceUsd,
+          message: `Elevated Activity: +${change1h}% on $${(vol1h/1000).toFixed(0)}k volume. Market is waking up.`,
+          confidence: 65, // Lower confidence, but keeps the user engaged
+          badge: 'ACTIVE MONITORING'
+        });
+      }
     }
 
     // 3. SORT BY CONFIDENCE & RETURN
     const sorted = anomalies
         .sort((a, b) => Number(b.confidence) - Number(a.confidence))
-        .slice(0, 20); // Top 20 Alpha signals only
+        .slice(0, 50); // Top 50 Alpha signals only
 
     return NextResponse.json(sorted);
 
