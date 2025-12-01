@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-import { Terminal, Activity, ChevronDown, Wallet, ArrowUpRight, ArrowDownRight, Zap, Layers, BarChart3, Lock, Copy, ExternalLink, Filter } from 'lucide-react';
+import { Terminal, Activity, ChevronDown, Wallet, ArrowUpRight, ArrowDownRight, Zap, Layers, BarChart3, Lock, Copy, ExternalLink, Filter, Crosshair } from 'lucide-react';
 import QuantMetricCard from './QuantMetricCard';
 import WhaleTrackerModule from './WhaleTrackerModule';
 import LiquidityAnalyzerModule from './LiquidityAnalyzerModule';
 import RiskMetricsModule from './RiskMetricsModule';
 import FundingBasisModule from './FundingBasisModule';
 import AlphaSignalsModule from './AlphaSignalsModule';
+import TokenTerminalModule from './TokenTerminalModule';
 import SystemStatus from './SystemStatus'; // <--- IMPORT
 import { useMarketData } from '../hooks/useMarketData';
 
@@ -64,6 +65,7 @@ const PrimusQuantTerminal = () => {
   ];
 
   const menuItems = [
+    { id: 'TOKEN_TERMINAL', label: 'TOKEN SNIPER', icon: <Crosshair size={16} /> },
     { id: 'MACRO', label: 'MACRO OVERVIEW', icon: <Activity size={16} /> },
     { id: 'FUNDING', label: 'FUNDING & BASIS', icon: <BarChart3 size={16} /> },
     { id: 'SMART', label: 'SMART MONEY FLOWS', icon: <Wallet size={16} /> },
@@ -210,8 +212,13 @@ const PrimusQuantTerminal = () => {
               <AlphaSignalsModule />
             )}
 
+            {/* VIEW: TOKEN SNIPER TERMINAL */}
+            {activeSection === 'TOKEN_TERMINAL' && (
+              <TokenTerminalModule />
+            )}
+
             {/* LOCKED MODULES */}
-            {activeSection !== 'MACRO' && activeSection !== 'SMART' && activeSection !== 'LIQUIDITY' && activeSection !== 'RISK' && activeSection !== 'FUNDING' && activeSection !== 'ALPHA' && (
+            {activeSection !== 'MACRO' && activeSection !== 'SMART' && activeSection !== 'LIQUIDITY' && activeSection !== 'RISK' && activeSection !== 'FUNDING' && activeSection !== 'ALPHA' && activeSection !== 'TOKEN_TERMINAL' && (
               <div className="h-64 flex flex-col items-center justify-center border border-dashed border-gray-800 rounded-lg text-gray-600 font-mono text-sm bg-[#0a0a0a]">
                 <Lock size={32} className="mb-3 opacity-20" />
                 <span>MODULE LOCKED // REQUIRES TIER 2 ACCESS</span>
