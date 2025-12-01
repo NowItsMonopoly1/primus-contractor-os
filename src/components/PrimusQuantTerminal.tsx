@@ -12,11 +12,19 @@ import SystemStatus from './SystemStatus'; // <--- IMPORT
 import { useMarketData } from '../hooks/useMarketData';
 
 const PrimusQuantTerminal = () => {
-  const [activeSection, setActiveSection] = useState('MACRO');
+  const [activeSection, setActiveSection] = useState('GENESIS_SCANNER'); // Default to Scanner
   const [walletConnected, setWalletConnected] = useState(false);
+  // NEW: State to hold the selected token CA
+  const [selectedToken, setSelectedToken] = useState('So11111111111111111111111111111111111111112');
 
   // Live Market Data Hook
   const { solPrice, priceChange, tps, loading } = useMarketData();
+
+  // The "Director" Function
+  const handleSelectToken = (address: string) => {
+    setSelectedToken(address);      // 1. Set the CA
+    setActiveSection('TOKEN_TERMINAL'); // 2. Auto-switch to Sniper View
+  };
 
   // 2. DYNAMICALLY build the marketData array using the live variables
   // We replace the hardcoded values with `solPrice` and `tps`
@@ -216,12 +224,12 @@ const PrimusQuantTerminal = () => {
 
             {/* VIEW: TOKEN SNIPER TERMINAL */}
             {activeSection === 'TOKEN_TERMINAL' && (
-              <TokenTerminalModule />
+              <TokenTerminalModule initialAddress={selectedToken} />
             )}
 
             {/* VIEW: GENESIS SCANNER */}
             {activeSection === 'GENESIS_SCANNER' && (
-              <GenesisScannerModule />
+              <GenesisScannerModule onSelectToken={handleSelectToken} />
             )}
 
             {/* LOCKED MODULES */}
