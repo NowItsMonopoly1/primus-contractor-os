@@ -2,38 +2,87 @@ import { NextResponse } from 'next/server';
 
 export async function GET() {
   try {
-    // 1. Fetch Real Token List (Jupiter Strict) to get valid tickers/mints
-    const res = await fetch('https://token.jup.ag/strict');
-    const tokens = await res.json();
+    // 1. FETCH REAL DATA (DexScreener Solana Feed)
+    const res = await fetch('https://api.dexscreener.com/latest/dex/pairs/solana', {
+      next: { revalidate: 10 } // Fresh data every 10s
+    });
+    const data = await res.json();
+    const pairs = data.pairs || [];
 
-    // Pick random high-quality tokens to simulate "Alpha Events"
-    const targets = ['JUP', 'WIF', 'BONK', 'PYTH', 'JTO', 'RAY', 'RENDER', 'HNT', 'POPCAT', 'CLOUD'];
-    const candidates = tokens.filter((t: any) => targets.includes(t.symbol));
+    // 2. THE QUANT LOGIC (Finding The Needle in the Haystack)
+    const anomalies = [];
 
-    // 2. Generate "Quant Signals" (The Value Prop)
-    // In a real app, this would come from your backend analyzing Helius webhooks.
-    const signals = Array.from({ length: 15 }).map((_, i) => {
-      const token = candidates[Math.floor(Math.random() * candidates.length)];
-      const type = Math.random() > 0.5 ? 'WHALE_ACCUMULATION' : 'INSIDER_MINT';
+    for (const p of pairs) {
+      // Basic Hygiene: Ignore dead pools
+      if (!p.liquidity?.usd || p.liquidity.usd < 5000) continue;
 
-      return {
-        id: Math.random().toString(36),
-        time: new Date(Date.now() - (i * 1000 * 60 * Math.random() * 5)).toISOString(), // Staggered times
-        type: type,
-        symbol: token.symbol,
-        mint: token.address,
-        price: (Math.random() * 10).toFixed(4),
-        // The Narrative (Why should I buy?)
-        message: type === 'WHALE_ACCUMULATION'
-          ? `Smart Wallet (Win Rate: 82%) added $${(10 + Math.random()*50).toFixed(1)}k position.`
-          : `Fresh Wallet funded by Coinbase just bought 2.5% of supply.`,
-        confidence: Math.floor(80 + Math.random() * 19), // 80-99%
-        source: 'HELIUS_RPC'
-      };
-    }).sort((a, b) => new Date(b.time).getTime() - new Date(a.time).getTime());
+      const liq = p.liquidity.usd;
+      const vol1h = p.volume?.h1 || 0;
+      const vol24h = p.volume?.h24 || 0;
+      const fdv = p.fdv || 0;
+      const change1h = p.priceChange?.h1 || 0;
+      const change5m = p.priceChange?.m5 || 0;
+      const buys = p.txns?.h1?.buys || 0;
+      const sells = p.txns?.h1?.sells || 0;
 
-    return NextResponse.json(signals);
+      // --- SIGNAL 1: THE "MOMENTUM SQUEEZE" ---
+      // Volume in last hour is > 50% of total liquidity. Buying pressure is high.
+      if (vol1h > (liq * 0.5) && change1h > 5) {
+        anomalies.push({
+          id: p.pairAddress + 'SQZ',
+          time: new Date().toISOString(),
+          type: 'VOL_SQUEEZE',
+          symbol: p.baseToken.symbol,
+          mint: p.baseToken.address,
+          price: p.priceUsd,
+          message: `High Velocity: $${(vol1h/1000).toFixed(1)}k Vol (1h) is ${(vol1h/liq*100).toFixed(0)}% of Liq. Buy Pressure dominating.`,
+          confidence: Math.min(85 + (change1h / 2), 99).toFixed(0),
+          badge: 'HIGH MOMENTUM'
+        });
+      }
+
+      // --- SIGNAL 2: THE "HEAVY ACCUMULATION" ---
+      // Huge buy imbalance (2x more buys than sells) in a liquid pair
+      if (buys > (sells * 2.5) && buys > 100 && liq > 50000) {
+        anomalies.push({
+          id: p.pairAddress + 'ACC',
+          time: new Date().toISOString(),
+          type: 'WHALE_ACCUMULATION',
+          symbol: p.baseToken.symbol,
+          mint: p.baseToken.address,
+          price: p.priceUsd,
+          message: `Order Flow Imbalance: ${buys} Buys vs ${sells} Sells (1h). Smart money is absorbing supply.`,
+          confidence: 92,
+          badge: 'INSTITUTIONAL FLOW'
+        });
+      }
+
+      // --- SIGNAL 3: THE "GOLDEN CROSS" (Breakout) ---
+      // Price up >3% in 5m with solid volume
+      if (change5m > 3 && vol1h > 10000) {
+         anomalies.push({
+          id: p.pairAddress + 'BRK',
+          time: new Date().toISOString(),
+          type: 'BREAKOUT_DETECTED',
+          symbol: p.baseToken.symbol,
+          mint: p.baseToken.address,
+          price: p.priceUsd,
+          message: `Volatility Spike: +${change5m}% in 5m. Momentum algo triggered on $${(vol1h/1000).toFixed(0)}k volume.`,
+          confidence: 88,
+          badge: 'FAST SCALP'
+        });
+      }
+    }
+
+    // 3. SORT BY CONFIDENCE & RETURN
+    const sorted = anomalies
+        .sort((a, b) => Number(b.confidence) - Number(a.confidence))
+        .slice(0, 20); // Top 20 Alpha signals only
+
+    return NextResponse.json(sorted);
+
   } catch (error) {
+    console.error(error);
     return NextResponse.json([], { status: 500 });
   }
 }
