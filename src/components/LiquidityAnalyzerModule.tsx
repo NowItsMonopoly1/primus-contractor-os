@@ -6,7 +6,7 @@ const LiquidityAnalyzerModule = () => {
   const [simulateSize, setSimulateSize] = useState(100000); // Default $100k simulation
 
   // Live Orderbook Data
-  const { asks, bids, loading } = useOrderbook();
+  const { asks, bids, source, loading } = useOrderbook();
 
   // Mock Microstructure Data
   const metrics = {
@@ -109,7 +109,9 @@ const LiquidityAnalyzerModule = () => {
         <div className="col-span-1 lg:col-span-2 bg-[#0a0a0a] border border-gray-800 rounded-lg p-4 font-mono text-xs">
           <div className="flex justify-between text-gray-500 mb-2 px-2 text-[10px] uppercase">
             <span>Market Depth</span>
-            <span>Aggregated (Binance + Coinbase + Raydium)</span>
+            <span className={source === 'SYNTHETIC' ? 'text-yellow-500' : 'text-gray-500'}>
+              SOURCE: {source || 'BINANCE'} {source === 'SYNTHETIC' ? '(FAILSAFE)' : ''}
+            </span>
           </div>
 
           {/* ASKS (Sellers) */}
