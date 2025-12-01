@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 export const useOrderbook = () => {
   const [asks, setAsks] = useState<any[]>([]);
   const [bids, setBids] = useState<any[]>([]);
+  const [spread, setSpread] = useState<number | null>(null);
   const [source, setSource] = useState<string>('BINANCE');
   const [loading, setLoading] = useState(true);
 
@@ -14,6 +15,7 @@ export const useOrderbook = () => {
         const data = await res.json();
         if (data.asks) setAsks(data.asks);
         if (data.bids) setBids(data.bids);
+        if (data.spread) setSpread(data.spread);
         if (data.source) setSource(data.source);
         setLoading(false);
       } catch (e) {
@@ -25,7 +27,7 @@ export const useOrderbook = () => {
     return () => clearInterval(interval);
   }, []);
 
-  return { asks, bids, source, loading };
+  return { asks, bids, spread, source, loading };
 };
 
 // Hook for Funding Rates

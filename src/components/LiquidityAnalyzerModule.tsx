@@ -6,7 +6,7 @@ const LiquidityAnalyzerModule = () => {
   const [simulateSize, setSimulateSize] = useState(100000); // Default $100k simulation
 
   // Live Orderbook Data
-  const { asks, bids, source, loading } = useOrderbook();
+  const { asks, bids, spread, source, loading } = useOrderbook();
 
   // Mock Microstructure Data
   const metrics = {
@@ -130,10 +130,15 @@ const LiquidityAnalyzerModule = () => {
             ))}
           </div>
 
-          {/* SPREAD INDICATOR */}
+          {/* SPREAD INDICATOR - NOW DYNAMIC */}
           <div className="py-2 flex justify-center items-center gap-2 border-y border-gray-800 my-1 bg-[#111]">
             <span className="text-gray-500">SPREAD</span>
-            <span className="text-white font-bold">185.20</span>
+            
+            {/* USE THE LIVE SPREAD VARIABLE */}
+            <span className="text-white font-bold">
+              {spread ? spread.toFixed(2) : '...'}
+            </span>
+            
             <ArrowLeftRight size={12} className="text-gray-600" />
           </div>
 
