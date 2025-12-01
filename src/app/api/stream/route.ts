@@ -27,7 +27,8 @@ export async function GET() {
 
       // --- SIGNAL 1: THE "MOMENTUM SQUEEZE" ---
       // Volume in last hour is > 50% of total liquidity. Buying pressure is high.
-      if (vol1h > (liq * 0.5) && change1h > 5) {
+      // Smart Money Filter: Require at least 10 buy transactions (multiple wallets)
+      if (vol1h > (liq * 0.5) && change1h > 5 && buys > 10) {
         anomalies.push({
           id: p.pairAddress + 'SQZ',
           time: new Date().toISOString(),
@@ -35,15 +36,16 @@ export async function GET() {
           symbol: p.baseToken.symbol,
           mint: p.baseToken.address,
           price: p.priceUsd,
-          message: `High Velocity: $${(vol1h/1000).toFixed(1)}k Vol (1h) is ${(vol1h/liq*100).toFixed(0)}% of Liq. Buy Pressure dominating.`,
+          message: `High Velocity: $${(vol1h/1000).toFixed(1)}k Vol (1h) is ${(vol1h/liq*100).toFixed(0)}% of Liq. Smart money driving momentum.`,
           confidence: Math.min(85 + (change1h / 2), 99).toFixed(0),
           badge: 'HIGH MOMENTUM'
         });
       }
 
       // --- SIGNAL 2: THE "HEAVY ACCUMULATION" ---
-      // Huge buy imbalance (2x more buys than sells) in a liquid pair
-      if (buys > (sells * 2.5) && buys > 100 && liq > 50000) {
+      // Huge buy imbalance (3x more buys than sells) in a liquid pair
+      // Smart Money Filter: Require at least 200 buy transactions (whale participation)
+      if (buys > (sells * 3) && buys > 200 && liq > 50000) {
         anomalies.push({
           id: p.pairAddress + 'ACC',
           time: new Date().toISOString(),
@@ -59,7 +61,8 @@ export async function GET() {
 
       // --- SIGNAL 3: THE "GOLDEN CROSS" (Breakout) ---
       // Price up >3% in 5m with solid volume
-      if (change5m > 3 && vol1h > 10000) {
+      // Smart Money Filter: Require at least 20 buy transactions
+      if (change5m > 3 && vol1h > 10000 && buys > 20) {
          anomalies.push({
           id: p.pairAddress + 'BRK',
           time: new Date().toISOString(),
@@ -67,7 +70,7 @@ export async function GET() {
           symbol: p.baseToken.symbol,
           mint: p.baseToken.address,
           price: p.priceUsd,
-          message: `Volatility Spike: +${change5m}% in 5m. Momentum algo triggered on $${(vol1h/1000).toFixed(0)}k volume.`,
+          message: `Volatility Spike: +${change5m}% in 5m. Momentum algo triggered on $${(vol1h/1000).toFixed(0)}k volume. Smart money breakout.`,
           confidence: 88,
           badge: 'FAST SCALP'
         });
@@ -76,7 +79,8 @@ export async function GET() {
       // --- SIGNAL 4: THE "ACTIVITY SPIKE" (Medium Priority) ---
       // Ensures the feed isn't dead. Price moving > 2% with decent volume.
       // This fills the gap between "Stable" and "Extreme Squeeze"
-      if (change1h > 2 && vol1h > 5000 && liq > 10000) {
+      // Smart Money Filter: Require at least 5 buy transactions
+      if (change1h > 2 && vol1h > 5000 && liq > 10000 && buys > 5) {
          anomalies.push({
           id: p.pairAddress + 'ACT',
           time: new Date().toISOString(),
@@ -84,7 +88,7 @@ export async function GET() {
           symbol: p.baseToken.symbol,
           mint: p.baseToken.address,
           price: p.priceUsd,
-          message: `Elevated Activity: +${change1h}% on $${(vol1h/1000).toFixed(0)}k volume. Market is waking up.`,
+          message: `Elevated Activity: +${change1h}% on $${(vol1h/1000).toFixed(0)}k volume. Smart money waking up the market.`,
           confidence: 65, // Lower confidence, but keeps the user engaged
           badge: 'ACTIVE MONITORING'
         });
