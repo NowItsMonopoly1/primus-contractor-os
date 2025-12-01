@@ -49,8 +49,8 @@ export async function GET() {
       // === TIER 1: INSTITUTIONAL SIGNALS (Kraken-Verified Assets) ===
       
       // --- SIGNAL: "INSTITUTIONAL BREAKOUT" ---
-      // Verified token with significant move and volume
-      if (isVerified && change1h > 3 && vol1h > 100000) {
+      // Verified token with significant move and volume (LOWERED THRESHOLD)
+      if (isVerified && change1h > 1.5 && vol1h > 50000) {
         anomalies.push({
           id: p.pairAddress + 'INST',
           time: new Date().toISOString(),
@@ -59,15 +59,15 @@ export async function GET() {
           mint: p.baseToken.address,
           price: p.priceUsd,
           message: `KRAKEN VERIFIED: +${change1h.toFixed(1)}% move on $${(vol1h/1000).toFixed(0)}k volume. Major liquidity inflow detected.`,
-          confidence: 95,
+          confidence: Math.min(90 + (change1h * 2), 95),
           badge: 'VERIFIED ASSET',
           tier: 'INSTITUTIONAL'
         });
       }
 
       // --- SIGNAL: "INSTITUTIONAL ACCUMULATION" ---
-      // Verified token with strong buy pressure
-      if (isVerified && buys > (sells * 2) && buys > 100 && vol1h > 50000) {
+      // Verified token with strong buy pressure (LOWERED THRESHOLD)
+      if (isVerified && buys > (sells * 1.8) && buys > 50 && vol1h > 25000) {
         anomalies.push({
           id: p.pairAddress + 'IACC',
           time: new Date().toISOString(),
@@ -76,7 +76,7 @@ export async function GET() {
           mint: p.baseToken.address,
           price: p.priceUsd,
           message: `BLUE CHIP ACCUMULATION: ${buys} Buys vs ${sells} Sells. Institutional flow confirmed on verified asset.`,
-          confidence: 93,
+          confidence: 88 + Math.min((buys / sells) * 2, 5),
           badge: 'SMART MONEY',
           tier: 'INSTITUTIONAL'
         });
@@ -85,8 +85,8 @@ export async function GET() {
       // === TIER 2: DEGEN SIGNALS (Unverified / New Pairs) ===
       
       // --- SIGNAL: "GENESIS VOLATILITY" ---
-      // New/unverified token with volume exceeding liquidity (extreme speculation)
-      if (!isVerified && vol1h > liq && change1h > 10 && liq > 5000) {
+      // New/unverified token with volume exceeding liquidity (LOWERED THRESHOLD)
+      if (!isVerified && vol1h > (liq * 0.8) && change1h > 5 && liq > 3000) {
         anomalies.push({
           id: p.pairAddress + 'GEN',
           time: new Date().toISOString(),
@@ -94,16 +94,16 @@ export async function GET() {
           symbol: p.baseToken.symbol,
           mint: p.baseToken.address,
           price: p.priceUsd,
-          message: `NEW PAIR: Volume ($${(vol1h/1000).toFixed(0)}k) exceeds Liquidity ($${(liq/1000).toFixed(0)}k). High velocity degen speculation.`,
-          confidence: 72,
+          message: `NEW PAIR: Volume ($${(vol1h/1000).toFixed(0)}k) is ${(vol1h/liq*100).toFixed(0)}% of Liquidity ($${(liq/1000).toFixed(0)}k). High velocity degen speculation.`,
+          confidence: 68 + Math.min(change1h, 10),
           badge: 'HIGH RISK / REWARD',
           tier: 'DEGEN'
         });
       }
 
       // --- SIGNAL: "MOMENTUM SQUEEZE" ---
-      // Volume > 50% of liquidity with strong price action
-      if (vol1h > (liq * 0.5) && change1h > 5 && buys > 10 && liq > 5000) {
+      // Volume > 35% of liquidity with price action (LOWERED THRESHOLD)
+      if (vol1h > (liq * 0.35) && change1h > 2.5 && buys > 5 && liq > 3000) {
         anomalies.push({
           id: p.pairAddress + 'SQZ',
           time: new Date().toISOString(),
@@ -112,7 +112,7 @@ export async function GET() {
           mint: p.baseToken.address,
           price: p.priceUsd,
           message: `High Velocity: $${(vol1h/1000).toFixed(1)}k Vol (1h) is ${(vol1h/liq*100).toFixed(0)}% of Liq. ${isVerified ? 'Verified asset momentum.' : 'Smart money driving pressure.'}`,
-          confidence: isVerified ? 90 : Math.min(85 + (change1h / 2), 89),
+          confidence: isVerified ? 85 + Math.min(change1h, 8) : Math.min(78 + (change1h / 2), 87),
           badge: 'HIGH MOMENTUM',
           tier: isVerified ? 'INSTITUTIONAL' : 'HYBRID'
         });
@@ -121,8 +121,8 @@ export async function GET() {
       // === TIER 3: UNIVERSAL SIGNALS (Both Verified & Unverified) ===
 
       // --- SIGNAL: "WHALE ACCUMULATION" ---
-      // Strong buy imbalance across any token class
-      if (buys > (sells * 2.5) && buys > 150 && liq > 25000) {
+      // Buy imbalance across any token class (LOWERED THRESHOLD)
+      if (buys > (sells * 1.8) && buys > 80 && liq > 15000) {
         anomalies.push({
           id: p.pairAddress + 'ACC',
           time: new Date().toISOString(),
@@ -131,15 +131,15 @@ export async function GET() {
           mint: p.baseToken.address,
           price: p.priceUsd,
           message: `BID PRESSURE: ${buys} Buys vs ${sells} Sells. ${isVerified ? 'Institutional' : 'Whale'} accumulation active.`,
-          confidence: isVerified ? 91 : 86,
+          confidence: isVerified ? 86 + Math.min((buys/sells), 7) : 80 + Math.min((buys/sells), 6),
           badge: isVerified ? 'INSTITUTIONAL FLOW' : 'WHALE ACTIVITY',
           tier: isVerified ? 'INSTITUTIONAL' : 'HYBRID'
         });
       }
 
       // --- SIGNAL: "FAST BREAKOUT" ---
-      // Rapid 5m price spike with volume confirmation
-      if (change5m > 3 && vol1h > 10000 && buys > 20) {
+      // Rapid 5m price spike with volume confirmation (LOWERED THRESHOLD)
+      if (change5m > 1.5 && vol1h > 5000 && buys > 10) {
          anomalies.push({
           id: p.pairAddress + 'BRK',
           time: new Date().toISOString(),
@@ -148,15 +148,15 @@ export async function GET() {
           mint: p.baseToken.address,
           price: p.priceUsd,
           message: `Volatility Spike: +${change5m.toFixed(1)}% in 5m on $${(vol1h/1000).toFixed(0)}k volume. ${isVerified ? 'Verified asset breakout.' : 'Momentum algo triggered.'}`,
-          confidence: isVerified ? 89 : 82,
+          confidence: isVerified ? 84 + Math.min(change5m, 8) : 76 + Math.min(change5m, 8),
           badge: 'FAST SCALP',
           tier: isVerified ? 'INSTITUTIONAL' : 'DEGEN'
         });
       }
 
-      // --- SIGNAL: "ACTIVITY SPIKE" (Heartbeat / Medium Priority) ---
-      // Keeps feed alive during quiet markets
-      if (change1h > 2 && vol1h > 5000 && liq > 10000 && buys > 5) {
+      // --- SIGNAL: "ACTIVITY SPIKE" (FALSE FLOOR - Keeps Feed Alive) ---
+      // Ensures screen is NEVER empty during quiet markets
+      if (change1h > 1 && vol1h > 3000 && liq > 5000 && buys > 3) {
          anomalies.push({
           id: p.pairAddress + 'ACT',
           time: new Date().toISOString(),
@@ -165,7 +165,7 @@ export async function GET() {
           mint: p.baseToken.address,
           price: p.priceUsd,
           message: `Elevated Activity: +${change1h.toFixed(1)}% on $${(vol1h/1000).toFixed(0)}k volume. ${isVerified ? 'Verified asset waking up.' : 'Market activity detected.'}`,
-          confidence: isVerified ? 70 : 62,
+          confidence: isVerified ? 65 + Math.min(change1h * 2, 8) : 58 + Math.min(change1h * 2, 7),
           badge: 'ACTIVE MONITORING',
           tier: isVerified ? 'INSTITUTIONAL' : 'HYBRID'
         });
