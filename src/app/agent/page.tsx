@@ -4,7 +4,7 @@ import { LayoutGrid, ArrowLeft, Cpu } from 'lucide-react';
 import Link from 'next/link';
 
 // Import our components
-import SignalStreamModule from '../../components/SignalStreamModule';
+import AlphaRadar from '../../components/AlphaRadar';
 import TerminalWalletButton from '../../components/TerminalWalletButton';
 import TradeWidget from '../../components/TradeWidget';
 import AgentTitleManager from '../../components/AgentTitleManager';
@@ -138,13 +138,8 @@ export default function AgentPage() {
       </div>
 
       {/* THE STREAM (Main Interface) */}
-      <main className="flex-1 max-w-5xl mx-auto w-full p-4 md:p-6 flex flex-col min-h-0 relative z-10">
-         <div className="flex-1 border border-gray-800 rounded-xl overflow-hidden shadow-2xl bg-[#0a0a0a] relative">
-            {/* Ambient Background Glow */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-32 bg-green-900/5 blur-[100px] pointer-events-none"></div>
-            
-            <SignalStreamModule onTrade={handleTrade} />
-         </div>
+      <main className="flex-1 w-full max-w-[1920px] mx-auto min-h-0 flex flex-col">
+        <AlphaRadar onTrade={handleTrade} />
       </main>
 
       {/* FOOTER */}

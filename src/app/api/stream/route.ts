@@ -186,23 +186,32 @@ export async function GET() {
       }
     }
 
-    // 3. FAIL-SAFE GENERATOR: Inject heartbeat signals if feed is empty
-    // Guarantees screen is NEVER empty, even if APIs fail or rate limit
-    if (anomalies.length < 5) {
-      const backups = ['SOL', 'JUP', 'WIF', 'BONK', 'RAY'];
-      for (let i = 0; i < 5; i++) {
+    // 3. FAIL-SAFE: TRENDING BACKUP (Never show "Stable")
+    // If anomalies < 10, fill the rest with Trending Tokens
+    if (anomalies.length < 10) {
+      // We already fetched 'rawPairs' from DexScreener (which returns trending by default)
+      // Let's take the top 10 trending that aren't already in anomalies
+      const existingIds = new Set(anomalies.map(a => a.mint));
+      
+      for (const p of rawPairs) {
+        if (anomalies.length >= 20) break; // Cap at 20
+        if (existingIds.has(p.baseToken.address)) continue;
+        if (p.liquidity?.usd < 10000) continue;
+
         anomalies.push({
-          id: `HEARTBEAT_${i}_${Date.now()}`,
+          id: p.pairAddress + 'TRND',
           time: new Date().toISOString(),
-          type: 'MARKET_HEARTBEAT',
-          symbol: backups[i],
-          mint: 'SYSTEM',
-          price: '0.00',
-          message: `System Heartbeat: Scanning order books. Market liquidity stable.`,
-          confidence: 60,
-          badge: 'SYSTEM SCAN',
+          type: 'TRENDING_MOMENTUM',
+          symbol: p.baseToken.symbol,
+          mint: p.baseToken.address,
+          price: p.priceUsd,
+          // Narrative: Why is it trending?
+          message: `High Volume (${(p.volume.h1/1000).toFixed(0)}k). Trending on DexScreener.`,
+          confidence: 60 + (Math.random() * 10), // Lower confidence than anomalies
+          badge: 'TRENDING',
           tier: 'HYBRID'
         });
+        existingIds.add(p.baseToken.address);
       }
     }
 
