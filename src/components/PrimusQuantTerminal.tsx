@@ -1,6 +1,7 @@
 'use client';
 import React, { useState } from 'react';
-import { LayoutGrid } from 'lucide-react';
+import { LayoutGrid, Cpu } from 'lucide-react';
+import Link from 'next/link';
 import SignalStreamModule from './SignalStreamModule'; // <--- NEW CORE
 import SystemStatus from './SystemStatus';
 import BurnStats from './BurnStats';
@@ -40,8 +41,15 @@ const PrimusQuantTerminal = () => {
            <BurnStats />
         </div>
 
-        {/* RIGHT: SYSTEM ACCESS */}
-        <div>
+        {/* RIGHT: SYSTEM ACCESS + AGENT LAUNCH */}
+        <div className="flex items-center gap-3">
+           <Link 
+             href="/agent" 
+             className="flex items-center gap-2 px-3 py-1.5 bg-[#111] hover:bg-green-900/10 text-green-500 border border-green-900/30 hover:border-green-500 rounded-sm transition-all text-[10px] font-mono font-bold shadow-[0_0_10px_rgba(34,197,94,0.1)] hover:shadow-[0_0_15px_rgba(34,197,94,0.2)]"
+           >
+             <Cpu size={12} className="animate-pulse" />
+             AGENT
+           </Link>
            <TerminalWalletButton />
         </div>
       </header>
