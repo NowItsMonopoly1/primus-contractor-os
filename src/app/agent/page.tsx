@@ -7,6 +7,7 @@ import Link from 'next/link';
 import SignalStreamModule from '../../components/SignalStreamModule';
 import TerminalWalletButton from '../../components/TerminalWalletButton';
 import TradeWidget from '../../components/TradeWidget';
+import AgentTitleManager from '../../components/AgentTitleManager';
 
 const AgentThoughtLog = () => {
   const thoughts = [
@@ -72,10 +73,30 @@ export default function AgentPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#050505] text-gray-300 font-sans flex flex-col selection:bg-green-900/50">
+    <div className="min-h-screen bg-[#050505] text-gray-300 font-sans flex flex-col selection:bg-green-900/50 relative overflow-hidden">
       
+      {/* DYNAMIC BROWSER TITLE */}
+      <AgentTitleManager />
+      
+      {/* RETINAL SCAN OVERLAY */}
+      <div className="scan-overlay"></div>
+      
+      {/* NEURAL MESH BACKGROUND */}
+      <div className="absolute inset-0 z-0 pointer-events-none">
+         <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_500px_at_50%_200px,#111,transparent)]"></div>
+         <svg className="absolute inset-0 w-full h-full neural-grid" xmlns="http://www.w3.org/2000/svg">
+           <defs>
+             <pattern id="neural-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+               <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(34, 197, 94, 0.08)" strokeWidth="1"/>
+             </pattern>
+           </defs>
+           <rect width="100%" height="100%" fill="url(#neural-grid)" />
+         </svg>
+         <div className="data-stream-bg absolute inset-0 opacity-30"></div>
+      </div>
+
       {/* AGENT HEADER */}
-      <header className="h-14 border-b border-gray-800 bg-[#080808] flex items-center px-6 justify-between shrink-0 z-20 shadow-2xl">
+      <header className="h-14 border-b border-gray-800 bg-[#080808]/90 backdrop-blur-sm flex items-center px-6 justify-between shrink-0 z-20 shadow-2xl relative">
         <div className="flex items-center gap-6">
            {/* Back to Home Link */}
            <Link href="/" className="p-2 hover:bg-[#111] rounded-full text-gray-500 hover:text-white transition-colors">
@@ -112,10 +133,12 @@ export default function AgentPage() {
       </header>
 
       {/* THE BRAIN (Thought Log) */}
-      <AgentThoughtLog />
+      <div className="relative z-10">
+        <AgentThoughtLog />
+      </div>
 
       {/* THE STREAM (Main Interface) */}
-      <main className="flex-1 max-w-5xl mx-auto w-full p-4 md:p-6 flex flex-col min-h-0">
+      <main className="flex-1 max-w-5xl mx-auto w-full p-4 md:p-6 flex flex-col min-h-0 relative z-10">
          <div className="flex-1 border border-gray-800 rounded-xl overflow-hidden shadow-2xl bg-[#0a0a0a] relative">
             {/* Ambient Background Glow */}
             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-32 bg-green-900/5 blur-[100px] pointer-events-none"></div>
@@ -125,7 +148,7 @@ export default function AgentPage() {
       </main>
 
       {/* FOOTER */}
-      <div className="shrink-0">
+      <div className="shrink-0 relative z-10">
          <SystemStatus />
       </div>
 
