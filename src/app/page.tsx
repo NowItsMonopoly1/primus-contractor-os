@@ -4,6 +4,7 @@ import PrimusQuantTerminal from '../components/PrimusQuantTerminal';
 import ManifestoLoader from '../components/ManifestoLoader';
 import LegalModal from '../components/LegalModal'; // <--- IMPORT
 import { Zap } from 'lucide-react';
+import Link from 'next/link';
 
 export default function Home() {
   const [showLoader, setShowLoader] = useState(true);
@@ -47,9 +48,9 @@ export default function Home() {
                 <li>✓ 3 signals per day</li>
                 <li>✓ Email-only support</li>
               </ul>
-              <button className="w-full py-2 bg-gray-800 hover:bg-gray-700 text-gray-100 font-mono font-bold rounded transition-colors">
+              <Link href="/signup?plan=starter" className="block w-full py-2 bg-gray-800 hover:bg-gray-700 text-gray-100 font-mono font-bold rounded transition-colors text-center">
                 Start Free Trial
-              </button>
+              </Link>
             </div>
 
             {/* PRO */}
@@ -64,9 +65,9 @@ export default function Home() {
                 <li>✓ Private Discord support</li>
                 <li className="text-gray-500">⏳ Coming: automated alerts</li>
               </ul>
-              <button className="w-full py-2 bg-green-600 hover:bg-green-500 text-black font-mono font-bold rounded transition-colors">
+              <Link href="/signup?plan=pro" className="block w-full py-2 bg-green-600 hover:bg-green-500 text-black font-mono font-bold rounded transition-colors text-center">
                 Start Free Trial
-              </button>
+              </Link>
             </div>
           </div>
 
