@@ -45,6 +45,51 @@ export default function ContractorsPage() {
     }
   };
 
+  const handleApproveAndGeneratePDF = async (draft: ChangeOrderDraft) => {
+    setLoading(true);
+    try {
+      // Step 1: Call MCP to log approval
+      const approveRes = await fetch('http://localhost:8080/change-order-approve', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          draftId: draft.id,
+          projectId: draft.projectId,
+          approvedBy: 'ui:user',
+          draftSnapshot: draft
+        })
+      });
+
+      if (!approveRes.ok) throw new Error('Failed to approve draft');
+
+      // Step 2: Generate PDF
+      const pdfRes = await fetch('/api/change-order/pdf', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ draft })
+      });
+
+      if (!pdfRes.ok) throw new Error('Failed to generate PDF');
+
+      // Step 3: Download PDF
+      const blob = await pdfRes.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `change-order-${draft.id.substring(0, 8)}.pdf`;
+      a.click();
+      URL.revokeObjectURL(url);
+
+      setSelectedDraft(null);
+      alert('Change order approved and PDF generated!');
+    } catch (error) {
+      console.error('Error approving draft:', error);
+      alert('Failed to approve and generate PDF. Is MCP server running?');
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <main className="bg-[#050505] min-h-screen p-6">
       <div className="max-w-6xl mx-auto">
@@ -217,9 +262,21 @@ export default function ContractorsPage() {
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-gray-800">
-                  <p className="text-xs text-yellow-500 font-mono">
-                    ⚠️ Draft-Only Mode: This change order requires manual approval before submission
+                <div className="pt-4 border-t border-gray-800 space-y-3">
+                  <button
+                    onClick={() => handleApproveAndGeneratePDF(selectedDraft)}
+                    disabled={loading}
+                    className={`w-full py-3 rounded font-mono font-bold transition-colors ${
+                      loading
+                        ? 'bg-gray-800 text-gray-600 cursor-not-allowed'
+                        : 'bg-green-600 hover:bg-green-500 text-black'
+                    }`}
+                  >
+                    {loading ? 'Processing...' : 'Approve & Generate PDF'}
+                  </button>
+                  
+                  <p className="text-xs text-yellow-500 font-mono text-center">
+                    ⚠️ This will log approval in MCP and generate a GC-ready PDF
                   </p>
                 </div>
               </div>
