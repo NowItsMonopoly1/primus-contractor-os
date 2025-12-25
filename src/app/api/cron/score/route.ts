@@ -1,8 +1,8 @@
 export const runtime = 'nodejs';
 
 import { NextResponse } from 'next/server';
-import { kvSet } from '@/src/lib/kv';
-import { curate } from '@/src/lib/curation';
+import { kvSet } from '@/lib/kv';
+import { curate } from '@/lib/curation';
 
 /** Fallback SAMPLE data when ClickHouse is not configured */
 const SAMPLE = [
@@ -12,7 +12,7 @@ const SAMPLE = [
 ];
 
 async function fetchFromClickHouse() {
-  const { ch } = await import('@/src/lib/db');
+  const { ch } = await import('@/lib/db');
 
   try {
     const client = ch();

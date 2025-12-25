@@ -1,5 +1,5 @@
-import ReportCard from '@/src/components/pro/ReportCard';
-import AINarrativeFeed from '@/src/components/pro/AINarrativeFeed';
+import ReportCard from '@/components/pro/ReportCard';
+import AINarrativeFeed from '@/components/pro/AINarrativeFeed';
 import Link from 'next/link';
 
 export const metadata = {

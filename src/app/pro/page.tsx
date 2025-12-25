@@ -11,7 +11,7 @@ import {
   Zap
 } from 'lucide-react';
 import { AreaChart, Area, ResponsiveContainer, YAxis, XAxis, Tooltip } from 'recharts';
-import ProGate from '@/src/components/pro/ProGate';
+import ProGate from '@/components/pro/ProGate';
 import { useEffect, useState } from 'react';
 
 export const dynamic = 'force-dynamic';

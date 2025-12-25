@@ -1,12 +1,12 @@
 // src/app/entities/[id]/page.tsx
 import { notFound } from "next/navigation";
-import PageShell from "@/src/components/layout/PageShell";
-import EntityTabs from "@/src/components/entities/EntityTabs";
-import EntityCharts from "@/src/components/entities/EntityCharts";
-import { getEntityProfile } from "@/src/lib/entities/getEntity";
-import { buildFingerprint } from "@/src/lib/entities/fingerprint";
-import { computeSmartMoneyScore, getScoreTier } from "@/src/lib/entities/score";
-import { getEntityFlows } from "@/src/lib/entities/getEntityFlows";
+import PageShell from "@/components/layout/PageShell";
+import EntityTabs from "@/components/entities/EntityTabs";
+import EntityCharts from "@/components/entities/EntityCharts";
+import { getEntityProfile } from "@/lib/entities/getEntity";
+import { buildFingerprint } from "@/lib/entities/fingerprint";
+import { computeSmartMoneyScore, getScoreTier } from "@/lib/entities/score";
+import { getEntityFlows } from "@/lib/entities/getEntityFlows";
 
 type Props = {
   params: Promise<{ id: string }>;

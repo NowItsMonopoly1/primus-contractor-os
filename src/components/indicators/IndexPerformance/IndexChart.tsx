@@ -1,7 +1,7 @@
 'use client';
 
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
-import type { IndexPerformance } from '@/src/lib/indicatorsApi';
+import type { IndexPerformance } from '@/lib/indicatorsApi';
 
 type Props = {
   data: IndexPerformance[];

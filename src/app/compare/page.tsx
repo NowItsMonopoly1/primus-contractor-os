@@ -1,8 +1,8 @@
 // src/app/compare/page.tsx
 import { Suspense } from "react";
-import PageShell from "@/src/components/layout/PageShell";
-import CompareSelector from "@/src/components/compare/CompareSelector";
-import CompareChartPanel from "@/src/components/compare/CompareChartPanel";
+import PageShell from "@/components/layout/PageShell";
+import CompareSelector from "@/components/compare/CompareSelector";
+import CompareChartPanel from "@/components/compare/CompareChartPanel";
 
 export const metadata = {
   title: "Market Comparison | PrimusQuant",

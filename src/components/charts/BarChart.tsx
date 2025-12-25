@@ -11,7 +11,7 @@ import {
   CartesianGrid,
 } from "recharts";
 
-import { primusChartColors } from "@/src/lib/charts/theme";
+import { primusChartColors } from "@/lib/charts/theme";
 
 export default function BarChart({ data }: { data: any[] }) {
   return (

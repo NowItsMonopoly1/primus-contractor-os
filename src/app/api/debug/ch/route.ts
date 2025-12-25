@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { ch } from '@/src/lib/db';
+import { ch } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
 

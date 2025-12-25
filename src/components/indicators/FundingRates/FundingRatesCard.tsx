@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useReducer } from 'react';
-import { fetchFundingRates, type FundingRate } from '@/src/lib/indicatorsApi';
+import { fetchFundingRates, type FundingRate } from '@/lib/indicatorsApi';
 import FundingRatesChart from './FundingRatesChart';
 
 // Reducer for robust state management

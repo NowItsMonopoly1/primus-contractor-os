@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { fetchWhaleActivity, type WhaleActivity } from '@/src/lib/indicatorsApi';
+import { fetchWhaleActivity, type WhaleActivity } from '@/lib/indicatorsApi';
 import WhaleActivityChart from './WhaleActivityChart';
 
 type Props = {

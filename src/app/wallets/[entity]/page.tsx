@@ -1,14 +1,14 @@
 // app/wallets/[entity]/page.tsx
 
-import { getEntityProfile } from "@/src/lib/entities/getEntity";
-import { getEntityFlows } from "@/src/lib/entities/getEntityFlows";
-import { buildFingerprint } from "@/src/lib/entities/fingerprint";
-import { computeSmartMoneyScore } from "@/src/lib/entities/score";
-import { getEntityTimeline } from "@/src/lib/entities/getEntityTimeline";
-import EntityHeader from "@/src/components/pro/wallets/EntityHeader";
-import EntityBehaviorFingerprint from "@/src/components/pro/wallets/EntityBehaviorFingerprint";
-import EntityTimeline from "@/src/components/pro/wallets/EntityTimeline";
-import TopBarPro from "@/src/components/pro/TopBarPro";
+import { getEntityProfile } from "@/lib/entities/getEntity";
+import { getEntityFlows } from "@/lib/entities/getEntityFlows";
+import { buildFingerprint } from "@/lib/entities/fingerprint";
+import { computeSmartMoneyScore } from "@/lib/entities/score";
+import { getEntityTimeline } from "@/lib/entities/getEntityTimeline";
+import EntityHeader from "@/components/pro/wallets/EntityHeader";
+import EntityBehaviorFingerprint from "@/components/pro/wallets/EntityBehaviorFingerprint";
+import EntityTimeline from "@/components/pro/wallets/EntityTimeline";
+import TopBarPro from "@/components/pro/TopBarPro";
 
 export const dynamic = "force-dynamic";
 

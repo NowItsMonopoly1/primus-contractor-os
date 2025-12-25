@@ -3,7 +3,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useMemo, useCallback } from "react";
-import { useAutoRefresh } from "@/src/lib/hooks/useAutoRefresh";
+import { useAutoRefresh } from "@/lib/hooks/useAutoRefresh";
 import {
   ResponsiveContainer,
   LineChart,
@@ -14,7 +14,7 @@ import {
   CartesianGrid,
   Legend,
 } from "recharts";
-import { primusChartColors } from "@/src/lib/charts/theme";
+import { primusChartColors } from "@/lib/charts/theme";
 
 type Point = { time: string; [symbol: string]: number | string };
 

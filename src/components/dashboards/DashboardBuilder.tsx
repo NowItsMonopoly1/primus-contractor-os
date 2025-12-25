@@ -2,10 +2,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import BaseChartWrapper from "@/src/components/charts/BaseChart";
-import LineChart from "@/src/components/charts/LineChart";
-import AreaChart from "@/src/components/charts/AreaChart";
-import BarChart from "@/src/components/charts/BarChart";
+import BaseChartWrapper from "@/components/charts/BaseChart";
+import LineChart from "@/components/charts/LineChart";
+import AreaChart from "@/components/charts/AreaChart";
+import BarChart from "@/components/charts/BarChart";
 
 type PanelType = "price" | "funding" | "whales" | "volume";
 

@@ -1,6 +1,6 @@
 // src/app/api/markets/compare/route.ts
 import { NextResponse } from "next/server";
-import { getMarketSnapshot } from "@/src/lib/markets/getMarket";
+import { getMarketSnapshot } from "@/lib/markets/getMarket";
 
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { fetchPolymarketData, type PolymarketEvent } from '@/src/lib/indicatorsApi';
+import { fetchPolymarketData, type PolymarketEvent } from '@/lib/indicatorsApi';
 import PredictionChart from './PredictionChart';
 
 type Props = {

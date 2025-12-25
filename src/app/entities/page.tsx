@@ -1,8 +1,8 @@
 // src/app/entities/page.tsx
 import Link from "next/link";
-import PageShell from "@/src/components/layout/PageShell";
-import SidebarEntities from "@/src/components/entities/SidebarEntities";
-import { getAllEntities } from "@/src/lib/entities/getEntity";
+import PageShell from "@/components/layout/PageShell";
+import SidebarEntities from "@/components/entities/SidebarEntities";
+import { getAllEntities } from "@/lib/entities/getEntity";
 
 export const metadata = {
   title: "Entities | PrimusQuant",

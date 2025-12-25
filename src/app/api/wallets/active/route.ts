@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
-import { kvGet, kvSet } from '@/src/lib/kv';
-import { curate } from '@/src/lib/curation';
+import { kvGet, kvSet } from '@/lib/kv';
+import { curate } from '@/lib/curation';
 
 export const revalidate = 0;
 
@@ -15,7 +15,7 @@ const SAMPLE = [
 
 async function fetchFromClickHouse() {
   // Import dynamically to avoid errors when CH not configured
-  const { ch } = await import('@/src/lib/db');
+  const { ch } = await import('@/lib/db');
 
   try {
     const client = ch();

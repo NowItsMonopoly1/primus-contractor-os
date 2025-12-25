@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
 import {
   getLiveIndicatorSnapshot,
   getLiveNarratives,
-} from "@/src/lib/ai/narratives";
+} from "@/lib/ai/narratives";
 
 export const dynamic = "force-dynamic";
 

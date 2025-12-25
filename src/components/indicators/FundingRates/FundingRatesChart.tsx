@@ -1,7 +1,7 @@
 'use client';
 
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
-import type { FundingRate } from '@/src/lib/indicatorsApi';
+import type { FundingRate } from '@/lib/indicatorsApi';
 
 type Props = {
   data: FundingRate[];

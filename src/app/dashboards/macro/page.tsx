@@ -1,11 +1,11 @@
 // src/app/dashboards/macro/page.tsx
 "use client";
 
-import PageShell from "@/src/components/layout/PageShell";
-import BaseChartWrapper from "@/src/components/charts/BaseChart";
-import LineChart from "@/src/components/charts/LineChart";
-import AreaChart from "@/src/components/charts/AreaChart";
-import BarChart from "@/src/components/charts/BarChart";
+import PageShell from "@/components/layout/PageShell";
+import BaseChartWrapper from "@/components/charts/BaseChart";
+import LineChart from "@/components/charts/LineChart";
+import AreaChart from "@/components/charts/AreaChart";
+import BarChart from "@/components/charts/BarChart";
 
 // Mock data generators
 function generatePriceStructure() {

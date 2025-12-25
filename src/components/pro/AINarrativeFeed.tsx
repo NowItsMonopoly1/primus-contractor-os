@@ -1,6 +1,6 @@
 // src/components/pro/AINarrativeFeed.tsx
 
-import { getLiveNarratives } from '@/src/lib/ai/narratives';
+import { getLiveNarratives } from '@/lib/ai/narratives';
 
 export const dynamic = 'force-dynamic'; // ensure fresh data on each load
 

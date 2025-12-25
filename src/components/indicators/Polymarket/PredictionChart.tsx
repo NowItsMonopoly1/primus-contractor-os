@@ -1,7 +1,7 @@
 'use client';
 
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
-import type { PolymarketEvent } from '@/src/lib/indicatorsApi';
+import type { PolymarketEvent } from '@/lib/indicatorsApi';
 
 type Props = {
   data: PolymarketEvent[];

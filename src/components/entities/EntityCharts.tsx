@@ -1,11 +1,11 @@
 // src/components/entities/EntityCharts.tsx
 "use client";
 
-import BaseChartWrapper from "@/src/components/charts/BaseChart";
-import LineChart from "@/src/components/charts/LineChart";
-import AreaChart from "@/src/components/charts/AreaChart";
-import BarChart from "@/src/components/charts/BarChart";
-import ScatterPlot from "@/src/components/charts/ScatterPlot";
+import BaseChartWrapper from "@/components/charts/BaseChart";
+import LineChart from "@/components/charts/LineChart";
+import AreaChart from "@/components/charts/AreaChart";
+import BarChart from "@/components/charts/BarChart";
+import ScatterPlot from "@/components/charts/ScatterPlot";
 
 type Props = {
   entityId: string;

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { fetchIndexPerformance, type IndexPerformance } from '@/src/lib/indicatorsApi';
+import { fetchIndexPerformance, type IndexPerformance } from '@/lib/indicatorsApi';
 import IndexChart from './IndexChart';
 
 type Props = {

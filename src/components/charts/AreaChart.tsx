@@ -11,7 +11,7 @@ import {
   CartesianGrid,
 } from "recharts";
 
-import { primusGradients, primusChartColors } from "@/src/lib/charts/theme";
+import { primusGradients, primusChartColors } from "@/lib/charts/theme";
 
 export default function AreaChart({ data }: { data: any[] }) {
   return (

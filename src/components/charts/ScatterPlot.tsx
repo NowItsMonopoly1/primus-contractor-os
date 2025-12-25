@@ -12,7 +12,7 @@ import {
   CartesianGrid,
 } from "recharts";
 
-import { primusChartColors } from "@/src/lib/charts/theme";
+import { primusChartColors } from "@/lib/charts/theme";
 
 export default function ScatterPlot({ data }: { data: any[] }) {
   return (

@@ -1,7 +1,7 @@
 'use client';
 
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend } from 'recharts';
-import type { WhaleActivity } from '@/src/lib/indicatorsApi';
+import type { WhaleActivity } from '@/lib/indicatorsApi';
 
 type Props = {
   data: WhaleActivity[];

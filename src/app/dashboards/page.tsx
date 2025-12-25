@@ -1,8 +1,8 @@
 // src/app/dashboards/page.tsx
-import PrimusPageShell from "@/src/components/layout/PrimusPageShell";
-import PrimusPanel from "@/src/components/ui/PrimusPanel";
+import PrimusPageShell from "@/components/layout/PrimusPageShell";
+import PrimusPanel from "@/components/ui/PrimusPanel";
 import Link from "next/link";
-import DashboardBuilder from "@/src/components/dashboards/DashboardBuilder";
+import DashboardBuilder from "@/components/dashboards/DashboardBuilder";
 
 export const metadata = {
   title: "Quant Dashboards | PrimusQuant",

@@ -1,6 +1,6 @@
 // src/components/pro/wallets/EntityBehaviorFingerprint.tsx
 
-import { EntityFingerprint } from "@/src/lib/entities/fingerprint";
+import { EntityFingerprint } from "@/lib/entities/fingerprint";
 import { TrendingUp, TrendingDown, Activity, Target, Zap, Clock } from "lucide-react";
 
 type EntityBehaviorFingerprintProps = {

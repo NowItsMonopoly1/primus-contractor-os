@@ -1,7 +1,7 @@
 // src/components/pro/wallets/EntityHeader.tsx
 
-import { EntityProfile } from "@/src/lib/entities/getEntity";
-import { getScoreTier } from "@/src/lib/entities/score";
+import { EntityProfile } from "@/lib/entities/getEntity";
+import { getScoreTier } from "@/lib/entities/score";
 import Link from "next/link";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 

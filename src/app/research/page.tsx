@@ -1,13 +1,13 @@
 'use client';
 
-import TopBar from '@/src/components/research/TopBar';
-import CollapsiblePanel from '@/src/components/research/CollapsiblePanel';
-import MacroOverview from '@/src/components/research/panels/MacroOverview';
-import FundingBasis from '@/src/components/research/panels/FundingBasis';
-import SmartMoneyFlows from '@/src/components/research/panels/SmartMoneyFlows';
-import LiquidityOrderbook from '@/src/components/research/panels/LiquidityOrderbook';
-import OnChainRisk from '@/src/components/research/panels/OnChainRisk';
-import AlphaModules from '@/src/components/research/panels/AlphaModules';
+import TopBar from '@/components/research/TopBar';
+import CollapsiblePanel from '@/components/research/CollapsiblePanel';
+import MacroOverview from '@/components/research/panels/MacroOverview';
+import FundingBasis from '@/components/research/panels/FundingBasis';
+import SmartMoneyFlows from '@/components/research/panels/SmartMoneyFlows';
+import LiquidityOrderbook from '@/components/research/panels/LiquidityOrderbook';
+import OnChainRisk from '@/components/research/panels/OnChainRisk';
+import AlphaModules from '@/components/research/panels/AlphaModules';
 
 export default function ResearchTerminal() {
   return (

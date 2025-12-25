@@ -1,6 +1,6 @@
 // src/app/api/smart-money/route.ts
 import { NextResponse } from "next/server";
-import { validateApiKey } from "@/src/lib/apiKeys";
+import { validateApiKey } from "@/lib/apiKeys";
 
 export const dynamic = "force-dynamic";
 

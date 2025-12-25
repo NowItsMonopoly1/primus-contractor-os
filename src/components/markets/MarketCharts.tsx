@@ -1,12 +1,12 @@
 // src/components/markets/MarketCharts.tsx
 "use client";
 
-import BaseChartWrapper from "@/src/components/charts/BaseChart";
-import LineChart from "@/src/components/charts/LineChart";
-import AreaChart from "@/src/components/charts/AreaChart";
-import BarChart from "@/src/components/charts/BarChart";
-import HeatmapMatrix from "@/src/components/charts/HeatmapMatrix";
-import type { HeatmapPoint } from "@/src/lib/charts/heatmap";
+import BaseChartWrapper from "@/components/charts/BaseChart";
+import LineChart from "@/components/charts/LineChart";
+import AreaChart from "@/components/charts/AreaChart";
+import BarChart from "@/components/charts/BarChart";
+import HeatmapMatrix from "@/components/charts/HeatmapMatrix";
+import type { HeatmapPoint } from "@/lib/charts/heatmap";
 
 type Props = {
   symbol: string;

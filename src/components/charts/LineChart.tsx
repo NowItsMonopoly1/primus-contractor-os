@@ -11,7 +11,7 @@ import {
   CartesianGrid,
 } from "recharts";
 
-import { primusChartColors, primusGradients } from "@/src/lib/charts/theme";
+import { primusChartColors, primusGradients } from "@/lib/charts/theme";
 
 export default function LineChart({ data }: { data: any[] }) {
   return (

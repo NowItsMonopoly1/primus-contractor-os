@@ -1,13 +1,13 @@
 // src/app/dashboards/derivatives/page.tsx
 "use client";
 
-import PageShell from "@/src/components/layout/PageShell";
-import BaseChartWrapper from "@/src/components/charts/BaseChart";
-import BarChart from "@/src/components/charts/BarChart";
-import LineChart from "@/src/components/charts/LineChart";
-import HeatmapMatrix from "@/src/components/charts/HeatmapMatrix";
-import AreaChart from "@/src/components/charts/AreaChart";
-import type { HeatmapPoint } from "@/src/lib/charts/heatmap";
+import PageShell from "@/components/layout/PageShell";
+import BaseChartWrapper from "@/components/charts/BaseChart";
+import BarChart from "@/components/charts/BarChart";
+import LineChart from "@/components/charts/LineChart";
+import HeatmapMatrix from "@/components/charts/HeatmapMatrix";
+import AreaChart from "@/components/charts/AreaChart";
+import type { HeatmapPoint } from "@/lib/charts/heatmap";
 
 // Mock data generators
 function generateFundingRates() {

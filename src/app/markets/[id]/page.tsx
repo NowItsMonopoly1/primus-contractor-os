@@ -1,9 +1,9 @@
 // src/app/markets/[id]/page.tsx
 import { notFound } from "next/navigation";
-import PageShell from "@/src/components/layout/PageShell";
-import MarketTabs from "@/src/components/markets/MarketTabs";
-import MarketCharts from "@/src/components/markets/MarketCharts";
-import { getMarketSnapshot } from "@/src/lib/markets/getMarket";
+import PageShell from "@/components/layout/PageShell";
+import MarketTabs from "@/components/markets/MarketTabs";
+import MarketCharts from "@/components/markets/MarketCharts";
+import { getMarketSnapshot } from "@/lib/markets/getMarket";
 
 type Props = {
   params: Promise<{ id: string }>;

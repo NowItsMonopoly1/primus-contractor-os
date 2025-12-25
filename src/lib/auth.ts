@@ -1,24 +1,66 @@
-// src/lib/auth.ts
+import NextAuth from 'next-auth';
+import CredentialsProvider from 'next-auth/providers/credentials';
+import { PrismaAdapter } from '@auth/prisma-adapter';
+import { prisma } from './prisma';
+import bcrypt from 'bcrypt';
 
-export type PrimusUser = {
-  id: string;
-  email: string;
-};
+export const { handlers, signIn, signOut, auth } = NextAuth({
+  adapter: PrismaAdapter(prisma),
+  session: {
+    strategy: 'jwt',
+  },
+  pages: {
+    signIn: '/login',
+  },
+  providers: [
+    CredentialsProvider({
+      name: 'credentials',
+      credentials: {
+        email: { label: 'Email', type: 'email' },
+        password: { label: 'Password', type: 'password' },
+      },
+      async authorize(credentials) {
+        if (!credentials?.email || !credentials?.password) {
+          return null;
+        }
 
-/**
- * TODO: Wire this to your real auth provider (Clerk, NextAuth, Supabase, etc.)
- * For now it returns a mock user for demo purposes.
- * In production, replace with actual session validation.
- */
-export async function getCurrentUser(): Promise<PrimusUser | null> {
-  // Demo user - replace with real auth
-  return {
-    id: "user_demo_123",
-    email: "trader@primusinsights.com",
-  };
+        const user = await prisma.user.findUnique({
+          where: { email: credentials.email as string },
+        });
 
-  // Real implementation would be something like:
-  // const session = await getServerSession();
-  // if (!session?.user) return null;
-  // return { id: session.user.id, email: session.user.email };
-}
+        if (!user) {
+          return null;
+        }
+
+        const passwordMatch = await bcrypt.compare(
+          credentials.password as string,
+          user.passwordHash
+        );
+
+        if (!passwordMatch) {
+          return null;
+        }
+
+        return {
+          id: user.id,
+          email: user.email,
+          name: user.name,
+        };
+      },
+    }),
+  ],
+  callbacks: {
+    async jwt({ token, user }) {
+      if (user) {
+        token.id = user.id;
+      }
+      return token;
+    },
+    async session({ session, token }) {
+      if (session.user) {
+        session.user.id = token.id as string;
+      }
+      return session;
+    },
+  },
+});

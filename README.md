@@ -1,95 +1,148 @@
-# Primus Insights — Institutional Wallet Intelligence
+# Primus Contractor OS
 
-AI-decoded on-chain intelligence with transparent, investor-grade scoring.
-
-## Project Status: MVP Complete ✅
-
-**Institutional-only SaaS** with emerald + gold enterprise theme, $28 base pricing, and no Discord/Telegram features.
-
-## Features
-
-- **Transparent Wallet Scoring**: Multi-factor ranking with published weights
-- **AI Narrative Generation**: Automated institutional-grade analysis
-- **Real-time Rankings**: Wallet intelligence refreshed every 15 minutes
-- **Clean Architecture**: Next.js 15 + TypeScript + ClickHouse + Vercel KV
-
-## Stack
-
-- **Frontend**: Next.js 15.5.4, React 19, TypeScript 5.9
-- **Backend**: Next.js API Routes (Edge-optimized)
-- **Database**: ClickHouse (analytics) + Vercel KV (cache)
-- **Payments**: Stripe
-- **Deployment**: Vercel with cron jobs
-
-## Local Development
-
-```bash
-# Install dependencies
-npm install
-
-# Copy environment template
-cp .env.local.example .env.local
-# (Fill in your Vercel KV, ClickHouse, and Stripe credentials)
-
-# Start dev server
-npm run dev
-
-# Visit http://localhost:3000
-```
-
-## API Endpoints
-
-- `GET /api/wallets/active` - Latest ranked wallets (cached ~60s)
-- `POST /api/wallets/narrative` - AI narrative generation
-- `GET /api/cron/score` - Internal scoring recompute (auth required)
-
-See [docs/API_OVERVIEW.md](docs/API_OVERVIEW.md) for details.
-
-## Scoring Formula
-
-```
-SCORE = 0.35·Z(vol24h) + 0.25·Z(pnl7d) + 0.15·Z(alpha) +
-        0.10·Z(consistency) + 0.07·Z(velocity) +
-        0.05·Z(efficiency) + 0.03·(1 - entropy)
-```
-
-Where Z() is z-score standardization. See [docs/PRIMUS_SCORING.md](docs/PRIMUS_SCORING.md).
-
-## Deployment
-
-```bash
-# Link to Vercel project
-vercel link
-
-# Pull environment variables
-vercel env pull .env.local
-
-# Deploy to production
-vercel --prod
-```
-
-## Pricing Tiers
-
-- **Analyst**: $28/month - Core wallet intelligence
-- **Quant**: $249/month - Advanced analytics + API access
-- **Enterprise**: Custom - White-label + dedicated infrastructure
-
-## Architecture
-
-```
-Helius/Webhooks → ClickHouse (features) → Score Cron → KV Snapshot → API → UI
-```
-
-Vercel Cron triggers `/api/cron/score` every 15 minutes.
-
-## Next Steps
-
-1. Replace SAMPLE data with real ClickHouse queries
-2. Add confidence classifier (LightGBM/CatBoost)
-3. Implement Stripe checkout flows
-4. Add weight customization UI (persist to KV)
-5. Document ingestion pipeline (Helius → ClickHouse)
+**AI-Powered Change Order Management for Commercial Electricians**
 
 ---
 
-© 2025 Primus Systems
+## What It Does
+
+Primus Contractor OS converts **field notes** into **billable change orders** with AI assistance and human-in-the-loop governance.
+
+```
+Field Notes → MCP AI → Change Order Draft → Human Approval → GC-Ready PDF
+```
+
+### Key Features
+
+- Draft-Only AI: MCP generates proposals, never auto-approves
+- Full Audit Trail: Every approval logged with metadata (userId, jobId, companyId)
+- Multi-User/Company: Role-based access with company and job isolation
+- GC-Ready PDFs: Professional change order documents with pdf-lib
+- Governance First: No automation without explicit human approval
+
+---
+
+## Quick Start
+
+### Prerequisites
+
+- Node.js 18+ and npm
+- PostgreSQL database (local or Supabase)
+- Git
+
+### Installation
+
+```bash
+# Clone repository
+git clone https://github.com/your-username/primus-contractor-os.git
+cd primus-contractor-os
+
+# Install dependencies
+npm install
+
+# Set up environment variables
+cp .env.example .env.local
+# Edit .env.local with your DATABASE_URL and AUTH_SECRET
+
+# Run database migrations
+npx prisma migrate dev
+npx prisma generate
+
+# Start development servers
+npm run dev              # Next.js on :3000
+cd ../MCP && node http-bridge.js  # MCP on :8080
+```
+
+### First-Time Setup
+
+1. Visit http://localhost:3000/register
+2. Create account
+3. Complete company setup (/company/setup)
+4. Complete job setup (/job/setup)
+5. Start creating change orders (/contractors)
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Frontend | Next.js 15 (App Router) + TypeScript + Tailwind CSS |
+| Backend | Next.js API Routes (serverless) |
+| Database | Prisma ORM + PostgreSQL (Supabase) |
+| Auth | Auth.js (NextAuth) with credentials provider |
+| AI Logic | MCP (Model Context Protocol) via HTTP bridge |
+| PDF Engine | pdf-lib |
+| Deployment | Vercel (app) + Supabase (database) |
+
+---
+
+## Security & Governance
+
+### Safety Mechanisms
+
+1. No Auto-Approval: All AI-generated drafts require explicit human approval
+2. Audit Logging: Every approval written to MCP journal with full metadata
+3. Session-Based Auth: Secure cookie-based authentication with bcrypt passwords
+4. Route Protection: Middleware enforces authentication on /contractors and /job/setup
+5. Database Isolation: Users only see data from their companies/jobs
+
+---
+
+## Deployment
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for full deployment guide.
+
+Quick deploy to Vercel + Supabase:
+
+```bash
+# 1. Set up Supabase database
+# 2. Update Prisma schema provider to "postgresql"
+# 3. Run migration: DATABASE_URL="postgresql://..." npx prisma migrate deploy
+# 4. Deploy: vercel
+# 5. Set environment variables in Vercel dashboard
+```
+
+---
+
+## Development
+
+### VS Code Tasks
+
+Press Ctrl+Shift+P → Tasks: Run Task:
+
+- Dev: Start All Servers (Next.js + MCP)
+- DB: Generate Prisma Client
+- DB: Run Migration (Dev)
+- DB: Open Prisma Studio
+- Build: Production Build
+- MCP: View Journal Logs
+
+---
+
+## Roadmap
+
+### Phase A: Stability (Complete)
+- Production build passing
+- MCP approval logging
+- Database persistence
+
+### Phase B: Deployment (In Progress)
+- Deploy to Vercel
+- Migrate to Supabase Postgres
+- Public domain testing
+
+### Phase C: Business Enablement
+- Sales demo environment
+- Pricing UI in app
+- Terms of Use + Risk disclaimer
+
+### Phase D: Expansion
+- AI Daily Logs generator
+- Scope Builder (automated SOW)
+- Material pricing upcharges
+- GC email submission
+
+---
+
+**Built with ❤️ for commercial electricians who need better tools**

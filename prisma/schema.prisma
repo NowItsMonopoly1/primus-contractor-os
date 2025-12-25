@@ -1,0 +1,84 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  passwordHash  String
+  name          String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  companies     CompanyUser[]
+  changeOrders  ChangeOrder[]
+}
+
+model Company {
+  id            String    @id @default(cuid())
+  name          String
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  users         CompanyUser[]
+  jobs          Job[]
+}
+
+model CompanyUser {
+  id         String   @id @default(cuid())
+  userId     String
+  companyId  String
+  role       String   @default("member") // member, admin
+  createdAt  DateTime @default(now())
+
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  company    Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, companyId])
+}
+
+model Job {
+  id            String    @id @default(cuid())
+  companyId     String
+  projectId     String?   // External project ID (e.g., TI-2024-042)
+  name          String
+  description   String?
+  status        String    @default("active") // active, completed, archived
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  company       Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  changeOrders  ChangeOrder[]
+}
+
+model ChangeOrder {
+  id            String    @id @default(cuid())
+  jobId         String
+  userId        String
+  type          String    @default("CHANGE_ORDER_DRAFT")
+  status        String    @default("DRAFT") // DRAFT, APPROVED, REJECTED
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  approvedAt    DateTime?
+  approvedBy    String?
+
+  // JSON payload from MCP
+  summary       String
+  lineItems     String    // JSON stringified array
+  originalNotes String
+
+  job           Job       @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([jobId])
+  @@index([userId])
+  @@index([status])
+}

@@ -1,6 +1,6 @@
 // src/components/pro/wallets/EntityTimeline.tsx
 
-import { TimelineEvent } from "@/src/lib/entities/getEntityTimeline";
+import { TimelineEvent } from "@/lib/entities/getEntityTimeline";
 import {
   TrendingUp,
   TrendingDown,

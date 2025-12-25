@@ -2,13 +2,13 @@
 
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import FundingRatesCard from '@/src/components/indicators/FundingRates/FundingRatesCard';
-import WhaleTrackerCard from '@/src/components/indicators/WhaleTracker/WhaleTrackerCard';
-import PolymarketCard from '@/src/components/indicators/Polymarket/PolymarketCard';
-import IndexPerformanceCard from '@/src/components/indicators/IndexPerformance/IndexPerformanceCard';
-import LiveSolPrice from '@/src/components/LiveSolPrice';
-import CollapsiblePanel from '@/src/components/CollapsiblePanel';
-import type { FundingRate, WhaleActivity, PolymarketEvent, IndexPerformance } from '@/src/lib/indicatorsApi';
+import FundingRatesCard from '@/components/indicators/FundingRates/FundingRatesCard';
+import WhaleTrackerCard from '@/components/indicators/WhaleTracker/WhaleTrackerCard';
+import PolymarketCard from '@/components/indicators/Polymarket/PolymarketCard';
+import IndexPerformanceCard from '@/components/indicators/IndexPerformance/IndexPerformanceCard';
+import LiveSolPrice from '@/components/LiveSolPrice';
+import CollapsiblePanel from '@/components/CollapsiblePanel';
+import type { FundingRate, WhaleActivity, PolymarketEvent, IndexPerformance } from '@/lib/indicatorsApi';
 
 type Props = {
   initialFundingRates: FundingRate[];

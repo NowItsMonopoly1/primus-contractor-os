@@ -11,8 +11,8 @@ import {
   Tooltip,
   Scatter,
 } from "recharts";
-import { HeatmapPoint, normalizeHeat, heatColor } from "@/src/lib/charts/heatmap";
-import { primusChartColors } from "@/src/lib/charts/theme";
+import { HeatmapPoint, normalizeHeat, heatColor } from "@/lib/charts/heatmap";
+import { primusChartColors } from "@/lib/charts/theme";
 
 type Props = { data: HeatmapPoint[] };
 

@@ -1,8 +1,8 @@
 // src/app/markets/page.tsx
 import Link from "next/link";
-import PageShell from "@/src/components/layout/PageShell";
-import SidebarMarkets from "@/src/components/markets/SidebarMarkets";
-import { getAllMarkets } from "@/src/lib/markets/getMarket";
+import PageShell from "@/components/layout/PageShell";
+import SidebarMarkets from "@/components/markets/SidebarMarkets";
+import { getAllMarkets } from "@/lib/markets/getMarket";
 
 export const metadata = {
   title: "Markets | PrimusQuant",

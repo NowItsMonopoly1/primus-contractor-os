@@ -1,12 +1,12 @@
 // src/app/dashboards/smart-money/page.tsx
 "use client";
 
-import PageShell from "@/src/components/layout/PageShell";
-import BaseChartWrapper from "@/src/components/charts/BaseChart";
-import AreaChart from "@/src/components/charts/AreaChart";
-import ScatterPlot from "@/src/components/charts/ScatterPlot";
-import BarChart from "@/src/components/charts/BarChart";
-import LineChart from "@/src/components/charts/LineChart";
+import PageShell from "@/components/layout/PageShell";
+import BaseChartWrapper from "@/components/charts/BaseChart";
+import AreaChart from "@/components/charts/AreaChart";
+import ScatterPlot from "@/components/charts/ScatterPlot";
+import BarChart from "@/components/charts/BarChart";
+import LineChart from "@/components/charts/LineChart";
 
 // Mock data generators
 function generateWhaleNetflows() {
